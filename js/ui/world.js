@@ -143,25 +143,15 @@ function nodeLook(L, st, gi) {
 }
 
 // 월드 만들기. 반환: { el, layout, nodes, update(st), setContent(gi, el), contentOf(gi), setHighlight(gi), updateFlip(rot, contentToo) }
-export function buildWorld(L, st, { labels = true } = {}) {
-  const lay = worldLayout(L);
+// 연결선 경로 (시험에서 호의 각도도 확인한다)
+export function edgePath(L, lay = worldLayout(L)) {
   const { W, H } = NODE;
-  const b = lay.bounds;
-  const el = document.createElement('div');
-  el.className = 'world';
-  // 연결선 (부모 바깥 끝 → 자식 안쪽 끝)
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  const bw = b.maxX - b.minX, bh = b.maxY - b.minY;
-  svg.setAttribute('width', bw); svg.setAttribute('height', bh);
-  svg.setAttribute('viewBox', `${b.minX} ${b.minY} ${bw} ${bh}`);
-  svg.style.left = `${b.minX}px`; svg.style.top = `${b.minY}px`;
-  svg.classList.add('wlinks');
   // 연결선: 부모에서 바깥으로 직선 → 계층 사이의 호를 따라 자식 각도까지 → 자식까지 직선.
   // 부모마다 자기 몫(각도 범위) 안에서만 호를 그리므로 선이 서로 엇갈리지 않는다. 시조 그룹에서는 곧게 뻗는다.
   const f1 = (v) => v.toFixed(1);
   const at = (r, a) => `${f1(r * Math.cos(a))} ${f1(r * Math.sin(a))}`;
   let d = '';
+  const arcs = [];
   L.groups.forEach((g, gi) => {
     if (g.parent < 0) return;
     const p = lay.pos[g.parent], c = lay.pos[gi];
@@ -176,10 +166,31 @@ export function buildWorld(L, st, { labels = true } = {}) {
     const pa = Math.atan2(p.y, p.x);
     const R = lay.arcR[p.depth];
     d += `M${at(p.r + W / 2, pa)}L${at(R, pa)}`;
-    const da = ca - pa;
-    if (Math.abs(da) > 1e-4) d += `A${f1(R)} ${f1(R)} 0 ${Math.abs(da) > Math.PI ? 1 : 0} ${da > 0 ? 1 : 0} ${at(R, ca)}`;
+    // 각도 차이는 (-π, π]로 감싸 짧은 쪽으로 돈다.
+    // (v0.4 오류: 왼쪽 ±π 경계를 사이에 둔 부모·자식은 차이가 약 2π가 되어 고리를 거의 한 바퀴 돌았다)
+    const da = wrapPi(ca - pa);
+    arcs.push({ gi, parent: g.parent, da });
+    if (Math.abs(da) > 1e-4) d += `A${f1(R)} ${f1(R)} 0 0 ${da > 0 ? 1 : 0} ${at(R, ca)}`;
     d += `L${at(cr, ca)}`;
   });
+  return { d, arcs };
+}
+
+export function buildWorld(L, st, { labels = true } = {}) {
+  const lay = worldLayout(L);
+  const { W, H } = NODE;
+  const b = lay.bounds;
+  const el = document.createElement('div');
+  el.className = 'world';
+  // 연결선 (부모 바깥 끝 → 자식 안쪽 끝)
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  const bw = b.maxX - b.minX, bh = b.maxY - b.minY;
+  svg.setAttribute('width', bw); svg.setAttribute('height', bh);
+  svg.setAttribute('viewBox', `${b.minX} ${b.minY} ${bw} ${bh}`);
+  svg.style.left = `${b.minX}px`; svg.style.top = `${b.minY}px`;
+  svg.classList.add('wlinks');
+  const d = edgePath(L, lay).d;
   const path = document.createElementNS(NS, 'path');
   path.setAttribute('d', d);
   svg.append(path);

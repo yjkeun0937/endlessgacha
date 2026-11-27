@@ -179,3 +179,31 @@ test('v0.3: 계통수 노드는 같은 크기이고 서로 겹치지 않는다 (
     assert.equal(overlaps, 0, L.id);
   }
 });
+
+test('v0.5: 연결선의 호는 짧은 쪽으로 돌고, 같은 단계의 다른 부모 호와 겹치지 않는다', async () => {
+  const { worldLayout, edgePath } = await import('../js/ui/world.js');
+  const { makeBigTest } = await import('../js/core/synthetic.js');
+  const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
+  const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
+  const TAU = Math.PI * 2, mod = (a) => ((a % TAU) + TAU) % TAU;
+  for (const L of [prepareLineage(base), big]) {
+    const lay = worldLayout(L);
+    const { arcs } = edgePath(L, lay);
+    // 부모마다 호가 덮는 각도 구간 [s, s+len]
+    const span = new Map();
+    for (const { parent, da } of arcs) {
+      assert.ok(Math.abs(da) < Math.PI, `${L.id}: 호가 너무 길다 ${da}`);
+      const pa = Math.atan2(lay.pos[parent].y, lay.pos[parent].x);
+      const o = span.get(parent) || { lo: 0, hi: 0, pa };
+      o.lo = Math.min(o.lo, da); o.hi = Math.max(o.hi, da);
+      span.set(parent, o);
+    }
+    const list = [...span.entries()].map(([p, o]) => ({ depth: lay.pos[p].depth, s: mod(o.pa + o.lo), len: o.hi - o.lo }));
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const a = list[i], b = list[j];
+      if (a.depth !== b.depth) continue;
+      const hit = mod(b.s - a.s) < a.len - 1e-6 || mod(a.s - b.s) < b.len - 1e-6;
+      assert.ok(!hit, `${L.id}: 단계 ${a.depth}의 호가 겹친다`);
+    }
+  }
+});

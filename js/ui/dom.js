@@ -127,8 +127,16 @@ export function spriteEl(app, L, ci) {
   return el;
 }
 
-export function unknownCard(width) {
-  return h('div', { class: 'card unknown', style: { fontSize: `${width / 10}px` } }, h('div', { class: 'q' }, '?'));
+// 아직 얻지 못한 카드: ? 아래에 태생 성급(별 수와 색, 얻은 카드 위쪽 성급 표시와 같은 크기), 연결 카드는 글자로
+export function unknownCard(width, L, ci) {
+  const c = L && ci != null ? L.cards[ci] : null;
+  const isConn = c && c.c >= 0;
+  const el = h('div', { class: `card unknown${isConn ? ' conn' : ''}`, style: { fontSize: `${width / 10}px` } }, h('div', { class: 'q' }, '?'));
+  if (c) {
+    el.append(isConn ? h('div', { class: 'uk-conn' }, '연결 카드')
+      : h('div', { class: 'uk-stars' }, stars(c.s, { size: width * 0.11, count: c.s, mode: 'card' })));
+  }
+  return el;
 }
 
 // 조각 막대: 현재 성급 s, 조각 sh, (이번에 새로 찬 양 add)

@@ -19,7 +19,7 @@ export function barEl(s, from, to) {
 }
 
 export function slotFor(app, L, ci, s, sh, cw) {
-  const card = s > 0 ? cardEl(app, L, ci, s, { size: cw, variant: cw < 100 ? 'small' : 'full' }) : unknownCard(cw);
+  const card = s > 0 ? cardEl(app, L, ci, s, { size: cw, variant: cw < 100 ? 'small' : 'full' }) : unknownCard(cw, L, ci);
   const status = h('div', { class: 'status' });
   if (s > 0 && L.cards[ci].c < 0) {
     status.append(barEl(s, sh, 0), h('div', { class: 'bartext num' }, s >= 5 ? '' : `${sh}/${NEED[s]}`));
