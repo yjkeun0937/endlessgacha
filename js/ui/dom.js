@@ -1,5 +1,6 @@
 // 화면 공통 부품: 요소 만들기, 아이콘, 별, 카드, 창과 메시지 박스
 import { STAR_COLORS, starTier, NEED } from '../core/rules.js';
+import { coinFullAt, formatFullAt } from '../core/coins.js';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -106,7 +107,7 @@ export function cardEl(app, L, ci, star, opts = {}) {
   if (variant !== 'mini') {
     const tb = h('div', { class: 'tb' });
     if (isConn) tb.append(h('b', {}, '연결 카드'), h('span', {}, L.groups[c.c].n));
-    else tb.append(h('b', {}, `태생 ${c.s}성`), h('span', {}, c.i || ''), h('span', {}, L.groups[c.g].n));
+    else tb.append(h('b', {}, '태생', stars(c.s, { size: width * 0.085, count: c.s, gap: 1 })), h('span', {}, c.i || ''), h('span', {}, L.groups[c.g].n));
     el.append(tb);
     if (variant === 'full') el.append(h('div', { class: 'cr' }, '그림 임시 · 글 자동 생성'));
   }
@@ -140,7 +141,8 @@ export function shardBar(s, sh, add = 0) {
 
 // ------------------------------------------------------------ 창과 메시지 박스
 // 고를 버튼이 없는 메시지 박스는 화면 아무 곳이나 누르면 닫힌다.
-export function openOverlay(app, content, { tapToClose = false, autoClose = 0, clear = false, onClose } = {}) {
+// tapToClose: 어디를 눌러도 닫힘. outside: 상자 바깥(누르기 시작과 뗀 곳이 모두 바깥)을 눌러야 닫힘
+export function openOverlay(app, content, { tapToClose = false, outside = false, autoClose = 0, clear = false, onClose } = {}) {
   const ov = h('div', { class: `overlay${clear ? ' clear' : ''}` });
   ov.append(content);
   let closed = false;
@@ -153,6 +155,11 @@ export function openOverlay(app, content, { tapToClose = false, autoClose = 0, c
     onClose && onClose();
   };
   if (tapToClose) ov.addEventListener('pointerup', (e) => { e.stopPropagation(); close(); });
+  if (outside) {
+    let downOutside = false;
+    ov.addEventListener('pointerdown', (e) => { downOutside = e.target === ov; });
+    ov.addEventListener('pointerup', (e) => { e.stopPropagation(); if (downOutside && e.target === ov) close(); downOutside = false; });
+  }
   if (autoClose) timer = setTimeout(close, autoClose);
   app.stage.append(ov);
   return { el: ov, close };
@@ -186,8 +193,12 @@ export function toast(app, text, ms = 2200) {
 }
 
 // 코인 개수를 누르면 '10초당 1회 충전' 작은 메시지 박스 (3초 또는 바깥을 누르면 닫힘)
-export function coinHint(app, anchor) {
+export function coinHint(app, anchor, { showFull = false } = {}) {
   const pop = h('div', { class: 'popover' }, '10초당 1회 충전');
+  if (showFull) {
+    const at = coinFullAt(app.save.coin);
+    pop.append(h('div', { class: 'num' }, at <= app.now() ? '충전 완료: 가득 참' : `충전 완료: ${formatFullAt(at)}`));
+  }
   const ov = openOverlay(app, pop, { tapToClose: true, autoClose: 3000, clear: true });
   // 회전 상태에서도 맞도록 무대(논리) 좌표로 놓는다: 코인 표시 바로 아래 가운데
   let x = anchor.offsetWidth / 2, y = anchor.offsetHeight, e = anchor;
@@ -198,10 +209,10 @@ export function coinHint(app, anchor) {
   return ov;
 }
 
-export function coinLabel(app, { precise = false, size = 26 } = {}) {
+export function coinLabel(app, { precise = false, size = 26, showFull = false } = {}) {
   const val = h('span', { class: 'num' });
   const box = h('span', { class: 'coinbox' }, icons.coin(size), val, h('span', { class: 'max' }, ` / ${app.fmtMax}`));
-  box.addEventListener('click', () => coinHint(app, box));
+  box.addEventListener('click', () => coinHint(app, box, { showFull }));
   const update = () => { val.textContent = precise ? app.coinPrecise() : app.coinWhole(); };
   update();
   const off = app.onTick(update);

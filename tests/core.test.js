@@ -143,3 +143,15 @@ test('계통 개방: 조각 100개 또는 은색 티켓으로 무작위, 열 계
   assert.equal(openRandom(s, all, 'silver', () => 0), null);
   assert.equal(s.tickets.silver, 2);
 });
+
+test('v0.2: 그룹 카드 배치는 5장까지 한 줄, 6장부터 두 줄로 가장 좁게', async () => {
+  const { groupCols } = await import('../js/screens/process.js');
+  assert.deepEqual([1, 5, 6, 9, 10, 13, 20].map(groupCols), [1, 5, 3, 5, 5, 7, 10]);
+});
+
+test('v0.2: 충전 완료 시각', async () => {
+  const { coinFullAt, formatFullAt } = await import('../js/core/coins.js');
+  const c = { base: COIN_MAX - 100, tick: 1000 };
+  assert.equal(coinFullAt(c), (1000 + 100) * 100); // 10초 뒤
+  assert.equal(formatFullAt(new Date(2026, 11, 3, 14, 2, 20).getTime()), '26.12. 3. 14:02:20');
+});

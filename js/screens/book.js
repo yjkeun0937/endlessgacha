@@ -6,7 +6,7 @@ import { groupStats, convertUnit, maxConvert, shardsTo5, convertDiamonds, shardS
 import { renderTree, makePanZoom } from '../ui/tree.js';
 import { topbar, lineageList } from './common.js';
 import { lockedWindow } from './open.js';
-import { slotFor } from './process.js';
+import { slotFor, groupCols } from './process.js';
 
 export function bookScreen(app, root) {
   const tb = topbar(app);
@@ -44,7 +44,7 @@ export function bookScreen(app, root) {
     const gs = groupStats(L, st, gi);
     const W = right.clientWidth || app.view.W - 344;
     const cw = Math.min(124, Math.floor((W - 60 - 9 * 12) / 10));
-    const grid = h('div', { class: 'groupgrid', style: { gridTemplateColumns: `repeat(${Math.min(10, g.cards.length)}, auto)` } });
+    const grid = h('div', { class: 'groupgrid', style: { gridTemplateColumns: `repeat(${groupCols(g.cards.length)}, auto)` } });
     const slots = new Map();
     for (const ci of g.cards) {
       const s = slotFor(app, L, ci, st.stars[ci], st.shards[ci], cw);
@@ -133,6 +133,7 @@ export function bookScreen(app, root) {
         const r = convertDiamonds(L, st, ci, amt);
         if (!r) return;
         app.persistLin(id);
+        list.refresh(); // 왼쪽 계통 버튼의 다이아몬드 수
         showGroup(gi, ci);
         // 돌파 연출과 연결 카드 성급 메시지 (아래 계층부터)
         if (r.s1 > r.s0) {

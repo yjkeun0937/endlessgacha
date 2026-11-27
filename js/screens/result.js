@@ -84,25 +84,46 @@ export function resultScreen(app, root, { id, res, snapshot }) {
   function showSummary() {
     const s = res.summary;
     const three = h('div', { class: 'three' });
+    dragScroll(app, three);
     if (!s.three.length) three.append(h('div', { style: { color: '#888', fontSize: '20px', alignSelf: 'center' } }, '이번 뽑기에는 3성 카드가 없습니다.'));
     for (const t of s.three) {
       const it = h('div', { class: 'it' }, cardEl(app, L, t.ci, 3, { size: 120, variant: 'small' }),
         h('div', { class: 'cnt num' }, t.cnt > 1 ? `×${t.cnt}` : ''));
-      if (t.isNew) it.append(h('div', { class: 'tag', style: { color: STAR_COLORS[3].line, top: '-8px', right: '-6px' } }, 'NEW'));
+      if (t.isNew) it.append(h('div', { class: 'tag', style: { color: STAR_COLORS[3].line } }, 'NEW'));
       three.append(it);
     }
     const row = (star) => h('div', { class: 'r' }, stars(star, { size: 22, count: star }),
       h('span', { class: 'num', style: { fontWeight: 700 } }, `×${n(s.byStar[star].n)}`),
       h('span', { class: 'num', style: { color: '#6A6A66' } }, `(신규 ${n(s.byStar[star].nw)})`));
-    const d = h('div', { class: 'dialog summary' },
+    let ov;
+    const x = h('button', { class: 'btn xclose', title: '닫기', onclick: () => ov.close() }, '×');
+    const d = h('div', { class: 'dialog summary' }, x,
       h('h2', {}, `뽑기 결과 · ${n(s.n)}회`),
       h('div', { style: { fontSize: '17px', color: '#6A6A66' } }, '이번에 뽑은 3성 카드'),
       three,
       h('div', { class: 'rows' }, row(3), row(2), row(1)),
       s.silver ? h('div', { class: 'disc' }, icons.silver(30), `발견! 은색 티켓 ×${s.silver}`) : null,
-      h('div', { class: 'hint' }, '화면을 누르면 다음으로'));
-    return openOverlay(app, d, { tapToClose: true, onClose: () => app.go('process', { id, res, snapshot }) });
+      h('div', { class: 'hint' }, '닫기(×)나 상자 바깥을 누르면 다음으로'));
+    // 상자 안(3성 카드 목록을 끌어서 넘기기 등)에서는 닫히지 않는다
+    ov = openOverlay(app, d, { outside: true, onClose: () => app.go('process', { id, res, snapshot }) });
+    return ov;
   }
 
   return { destroy: () => { clearTimeout(flipTimer); if (sumOv) sumOv.el.remove(); } };
+}
+
+// 3성 카드 목록: 끌어서 좌우로 넘기기 (마우스·터치, 화면이 돌아간 상태 포함), 휠도 좌우로
+function dragScroll(app, el) {
+  let last = null;
+  el.addEventListener('pointerdown', (e) => { last = { x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', (e) => {
+    if (!last) return;
+    const d = app.view.deltaToStage(e.clientX - last.x, e.clientY - last.y);
+    el.scrollLeft -= d.x;
+    last = { x: e.clientX, y: e.clientY };
+  });
+  const end = () => { last = null; };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); el.scrollLeft += e.deltaY + e.deltaX; }, { passive: false });
 }

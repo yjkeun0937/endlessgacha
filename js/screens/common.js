@@ -1,5 +1,5 @@
 // 뽑기 화면과 도감 화면이 함께 쓰는 부품: 위쪽 막대, 계통 목록(정렬 포함)
-import { h, icons, avgStars, coinLabel } from '../ui/dom.js';
+import { h, icons, avgStars, coinLabel, n } from '../ui/dom.js';
 import { lineageStats } from '../core/game.js';
 import { defaultSort } from '../core/save.js';
 
@@ -47,7 +47,8 @@ export function lineageList(app, which, { onSelect, footer }) {
       const s = lineageStats(L, st);
       const b = h('button', { class: `linbtn${s.allComplete ? ' gold' : ''}${app.save.selected === id ? ' sel' : ''}`, onclick: () => { app.save.selected = id; app.persist(); refresh(); onSelect(id); } },
         h('div', { class: 'nm' }, L.name),
-        h('div', { class: 'row' }, avgStars(s.avg, 20)));
+        h('div', { class: 'row' }, avgStars(s.avg, 16),
+          h('span', { class: 'dia num' }, icons.gem(16), n(st.dia))));
       list.append(b);
     }
   }

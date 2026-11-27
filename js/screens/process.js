@@ -1,9 +1,10 @@
 // 뽑기 후 처리 화면: 이번 뽑기로 변화가 생긴 그룹을 하나씩 돌며 결과를 보여 준다.
-// 계통수 전체를 그려 두고, 그룹마다 확대해 옮겨 간 뒤 2×10 카드 배열로 보여 준다.
+// 계통수 전체를 그려 두고, 그룹마다 확대해 옮겨 간 뒤 그룹의 카드 배열을 보여 준다.
 import { h, icons, cardEl, unknownCard, avgStars, openOverlay, messageBox, n } from '../ui/dom.js';
 import { STAR_COLORS, NEED } from '../core/rules.js';
 import { shardSegments, groupStats, lineageStats } from '../core/game.js';
 import { renderTree, radialLayout } from '../ui/tree.js';
+import { particlesAt, bigBurst, sfxFill, sfxFull } from '../ui/fx.js';
 
 // 연출 시간 (기획서 '연출 시간' 표, 잠정). [▶▶▶]는 모두 3분의 1
 const T = { move: 600, isNew: 300, fill: 1000, bt: 800, conn: 1000, msg: 1500, pause: 400 };
@@ -24,6 +25,11 @@ function barEl(s, from, to) {
   return h('div', { class: 'bar' },
     h('i', { class: 'new', style: { width: `${(to / need) * 100}%` } }),
     h('i', { class: 'old', style: { width: `${(from / need) * 100}%` } }));
+}
+
+// 그룹 카드 배치: 5장까지 한 줄, 6장부터 두 줄로 폭이 가장 좁게 (홀수면 마지막 칸을 비운다)
+export function groupCols(count) {
+  return count <= 5 ? count : Math.ceil(count / 2);
 }
 
 export function gridCardWidth(app) {
@@ -88,7 +94,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
     const g = L.groups[gi];
     title.textContent = g.n;
     grid.innerHTML = '';
-    grid.style.gridTemplateColumns = `repeat(${Math.min(10, g.cards.length)}, auto)`;
+    grid.style.gridTemplateColumns = `repeat(${groupCols(g.cards.length)}, auto)`;
     slots = new Map();
     for (const ci of g.cards) {
       const s = slotFor(app, L, ci, disp.stars[ci], disp.shards[ci], cw);
@@ -109,10 +115,12 @@ export function processScreen(app, root, { id, res, snapshot }) {
     slot.card.replaceWith(nc);
     slot.card = nc;
   }
-  function tag(ci, text, star) {
+  function tag(ci, text, star, fx = true) {
     const slot = slots.get(ci);
     slot.el.querySelectorAll('.tag').forEach((x) => x.remove());
-    slot.el.append(h('div', { class: 'tag', style: { color: STAR_COLORS[star].line } }, text));
+    const t = h('div', { class: 'tag', style: { color: STAR_COLORS[star].line } }, text);
+    slot.el.append(t);
+    if (fx && !hurry) particlesAt(root, t, 0.5, 0.5, { colors: [STAR_COLORS[star].line, STAR_COLORS[star].fill, '#FFD35A'], count: 20, spread: 64, size: 10 });
   }
   function burst(ci, star) {
     const slot = slots.get(ci);
@@ -126,10 +134,11 @@ export function processScreen(app, root, { id, res, snapshot }) {
     slot.status.innerHTML = '';
     slot.status.append(...nodes);
   }
-  function bigMsg(text) {
+  function bigMsg(text, burstFx) {
     const m = h('div', { class: 'bigmsg', style: { '--d': `${T.msg * f()}ms` } }, text);
     m.style.setProperty('--d', `${T.msg * f()}ms`);
     root.append(m);
+    if (burstFx && !hurry) bigBurst(root, W / 2, H / 2, ['#F5B800', '#FFE07A', '#FF9F1C', '#FFFFFF']);
     setTimeout(() => m.remove(), T.msg * f() + 50);
   }
 
@@ -176,15 +185,22 @@ export function processScreen(app, root, { id, res, snapshot }) {
           const txt = h('div', { class: 'bartext num' }, `+${p.c.gain} → ${seg.to}/${seg.need}`);
           setStatus(p.c.ci, [bar, txt]);
           const nb = bar.querySelector('.new');
+          p.bar = bar;
+          // 시작 폭을 먼저 그린 뒤(강제 리플로) 목표 폭으로 바꿔야 차오르는 애니메이션이 보인다
+          void nb.offsetWidth;
           nb.style.transition = `width ${hurry ? 0 : fillMs * f()}ms linear`;
-          requestAnimationFrame(() => { nb.style.width = `${(seg.to / seg.need) * 100}%`; });
+          nb.style.width = `${(seg.to / seg.need) * 100}%`;
           if (seg.breakthrough) anyBt = true;
         }
+        if (!hurry) sfxFill(fillMs * f());
         await wait(fillMs);
         if (anyBt) {
+          if (!hurry) sfxFull();
           for (const p of plans) {
             const seg = p.segs[j];
             if (!seg || !seg.breakthrough) continue;
+            // 게이지 오른쪽 끝에서 입자가 터진다
+            if (!hurry && p.bar) particlesAt(root, p.bar, 1, 0.5, { colors: ['#F2C230', '#FFB020', '#3D7BE0', '#FFE680'], count: 20, spread: 56, size: 9 });
             const ns = seg.star + 1;
             disp.stars[p.c.ci] = ns;
             replaceCard(p.c.ci, ns);
@@ -198,7 +214,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
     }
     finishVisit(v);
     for (const m of v.msgs) {
-      bigMsg(MSG_TEXT[m]);
+      bigMsg(MSG_TEXT[m], m === 'complete');
       await wait(T.msg);
     }
   }
@@ -211,8 +227,8 @@ export function processScreen(app, root, { id, res, snapshot }) {
       if (!slot) continue;
       replaceCard(c.ci, c.s1);
       if (!slot.el.querySelector('.tag')) {
-        if (c.isNew) tag(c.ci, 'NEW', c.s1);
-        else if (c.s1 > c.s0) tag(c.ci, '돌파!', c.s1);
+        if (c.isNew) tag(c.ci, 'NEW', c.s1, false);
+        else if (c.s1 > c.s0) tag(c.ci, '돌파!', c.s1, false);
       }
       if (!c.conn) {
         if (c.s1 >= 5) setStatus(c.ci, [h('div', { class: 'maxtag' }, 'MAX', c.dia ? icons.gem(16) : null, c.dia ? `+${n(c.dia)}` : null)]);
@@ -273,7 +289,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
         r.pieces ? row('계통 뽑기 조각', h('span', { style: { display: 'inline-flex', gap: '8px', alignItems: 'center' } }, icons.piece(26), `+${n(r.pieces)}`)) : null,
         r.silver ? row('은색 티켓', h('span', { style: { display: 'inline-flex', gap: '8px', alignItems: 'center' } }, icons.silver(22), `+${n(r.silver)}`)) : null),
       h('div', { class: 'hint' }, '누르면 뽑기 화면으로 돌아갑니다'));
-    endOv = openOverlay(app, d, { tapToClose: true, autoClose: 4000, onClose: () => back() });
+    endOv = openOverlay(app, d, { tapToClose: true, onClose: () => back() });
   }
   function back() {
     if (dead) return;

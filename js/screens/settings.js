@@ -4,6 +4,7 @@ import { setCoins, coinNow } from '../core/coins.js';
 import { COIN_MAX, COIN_UNIT, DISCOVERY_RATE } from '../core/rules.js';
 import { rollDraws, resolvePull, newLinState, lineageStats } from '../core/game.js';
 import { SAVE_KEY } from '../core/save.js';
+import { setSoundEnabled, sfxFull } from '../ui/fx.js';
 
 export function settingsScreen(app, root) {
   const page = h('div', { class: 'page' });
@@ -32,6 +33,8 @@ export function settingsScreen(app, root) {
     const disc = h('select', {}, [[null, '기본 (0.001%)'], [0.01, '1%'], [0.1, '10%'], [0.5, '50%']].map(([v, t]) =>
       h('option', { value: v === null ? '' : v, selected: (sv.dev.discovery ?? null) === v }, t)));
     disc.addEventListener('change', () => { sv.dev.discovery = disc.value === '' ? null : Number(disc.value); app.persist(); });
+    const sound = h('input', { type: 'checkbox', checked: sv.dev.sound });
+    sound.addEventListener('change', () => { sv.dev.sound = sound.checked; setSoundEnabled(sound.checked); app.persist(); if (sound.checked) sfxFull(); });
     const hideEn = h('input', { type: 'checkbox', checked: sv.dev.hideSmallEn });
     hideEn.addEventListener('change', () => { sv.dev.hideSmallEn = hideEn.checked; app.persist(); });
 
@@ -72,6 +75,7 @@ export function settingsScreen(app, root) {
         h('h3', {}, '화면'),
         row('카드 그림 색 수', pal, h('span', { style: { color: '#6A6A66' } }, '계통 단위 한 장의 공용 팔레트 (16·32·256색 비교)')),
         row('작은 카드의 영문명', h('label', { class: 'toggle' }, hideEn, '카드 폭 70px 이하에서 숨기기')),
+        row('효과음 (시험)', h('label', { class: 'toggle' }, sound, '게이지가 차는 소리와 가득 찼을 때 소리')),
         h('h3', {}, '계통과 저장'),
         row('계통', btn('모든 계통 열기', () => { app.order.forEach((id) => { if (!sv.opened.includes(id)) sv.opened.push(id); }); toast(app, '모든 계통을 열었습니다'); }),
           btn(`선택 계통 초기화 (${L.name})`, async () => {

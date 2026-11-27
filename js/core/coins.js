@@ -39,6 +39,18 @@ export function formatPrecise(units) {
 }
 export const formatMax = () => nf.format(COIN_MAX / COIN_UNIT);
 
+// 최대치가 되는 시각(밀리초). 이미 최대면 기준 시각 이전 값이 나온다
+export function coinFullAt(coin) {
+  return (coin.tick + Math.max(0, COIN_MAX - coin.base)) * TICK_MS;
+}
+
+// '26.12. 3. 14:02:20' 형식 (연 두 자리, 시·분·초 두 자리)
+export function formatFullAt(ms) {
+  const d = new Date(ms);
+  const p2 = (v) => String(v).padStart(2, '0');
+  return `${p2(d.getFullYear() % 100)}.${d.getMonth() + 1}. ${d.getDate()}. ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+}
+
 // 다음 0.1초 경계까지 남은 밀리초 (화면 갱신용)
 export function msToNextTick(nowMs) {
   return TICK_MS - (nowMs % TICK_MS);

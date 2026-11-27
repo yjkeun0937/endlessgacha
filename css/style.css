@@ -70,6 +70,7 @@ button { font-family: inherit; color: inherit; }
 .corner.tl { left: 26px; top: 24px; }
 .corner.tr { right: 26px; top: 24px; }
 .corner.br { right: 26px; bottom: 24px; }
+.corner.tlrow { left: 26px; top: 24px; display: flex; gap: 12px; align-items: center; }
 .corner.bl { left: 26px; bottom: 24px; width: 380px; height: 110px; }
 
 /* ---------- 좌우 패널 화면 (뽑기, 도감) ---------- */
@@ -85,7 +86,8 @@ button { font-family: inherit; color: inherit; }
 .linbtn.gold { border-color: var(--gold); }
 .linbtn.sel { background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent) inset; }
 .linbtn .nm { font-size: 21px; font-weight: 700; }
-.linbtn .row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 17px; color: var(--sub); }
+.linbtn .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 14px; color: var(--sub); }
+.linbtn .dia { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--ink); }
 .addbtns { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid var(--line); }
 .addbtn { text-align: left; border-radius: 14px; border: 2px solid var(--line2); background: #fff; padding: 10px 14px; cursor: pointer; }
 .addbtn .t { font-size: 19px; font-weight: 700; }
@@ -129,12 +131,13 @@ button { font-family: inherit; color: inherit; }
 .card .en { font-size: .78em; color: #555; text-align: center; line-height: 1.3em; height: 1.3em; padding: 0 .4em; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .card .img { width: 4.6em; height: 4.6em; margin-top: .3em; background: #fff; border-radius: .25em; image-rendering: pixelated; image-rendering: crisp-edges; background-repeat: no-repeat; flex: 0 0 auto; }
 .card .tb { margin-top: .45em; width: 88%; flex: 1 1 auto; border-radius: .45em; background: rgba(255,255,255,.85); padding: .3em .5em; font-size: .74em; line-height: 1.28; overflow: hidden; }
-.card .tb span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .tb > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .tb b { display: block; font-size: 1.05em; }
-.card .tb span { display: block; color: #555; }
+.card .tb > span { display: block; color: #555; }
 .card .cr { font-size: .55em; color: #666; height: 1.6em; line-height: 1.6em; }
 .card.small .tb { flex: 0 0 auto; text-align: center; }
-.card.small .tb span, .card.small .cr { display: none; }
+.card.small .tb b { justify-content: center; }
+.card.small .tb > span, .card.small .cr { display: none; }
 .card.small.hide-en .en { visibility: hidden; }
 .card.mini .cs, .card.mini .tb, .card.mini .cr, .card.mini .en { display: none; }
 .card.mini .nm { font-size: 1.15em; height: auto; margin-top: .6em; }
@@ -153,7 +156,7 @@ button { font-family: inherit; color: inherit; }
 .dialog .body { font-size: 21px; line-height: 1.5; }
 .dialog .btns { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
 .dialog .hint { font-size: 15px; color: var(--quiet); text-align: center; margin-top: 18px; }
-.popover { position: absolute; background: #2A2A28; color: #fff; font-size: 18px; padding: 10px 16px; border-radius: 10px; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.2); animation: pop .15s; z-index: 60; }
+.popover { position: absolute; background: #2A2A28; color: #fff; font-size: 18px; line-height: 1.5; padding: 10px 16px; border-radius: 10px; white-space: nowrap; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.2); animation: pop .15s; z-index: 60; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-height: 520px; overflow-y: auto; padding: 4px; min-width: 760px; }
 .grid3 button { height: 74px; border-radius: 14px; border: 2px solid var(--line2); background: #fff; font-size: 20px; font-weight: 700; cursor: pointer; }
 .grid3 button:active { background: var(--accent-soft); }
@@ -175,7 +178,7 @@ button { font-family: inherit; color: inherit; }
 .bar i.new { background: var(--bar-new); }
 .bartext { font-size: 14px; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .maxtag { font-size: 15px; font-weight: 800; color: #F07800; display: flex; gap: 6px; align-items: center; }
-.tag { position: absolute; top: -10px; right: -10px; font-weight: 900; font-size: 18px; padding: 2px 8px; border-radius: 8px; background: #fff; border: 2.5px solid currentColor; z-index: 3; animation: tagin .3s ease-out; }
+.tag { position: absolute; top: -28px; right: -6px; font-weight: 900; font-size: 16px; line-height: 1.2; padding: 1px 7px; border-radius: 8px; background: #fff; border: 2.5px solid currentColor; z-index: 3; animation: tagin .3s ease-out; }
 @keyframes tagin { from { transform: translateY(8px) scale(.6); opacity: 0; } }
 .burst { position: absolute; left: 50%; top: 40%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%,-50%); z-index: 0; pointer-events: none; animation: burst .8s ease-out forwards; }
 @keyframes burst { from { box-shadow: 0 0 0 0 var(--bc, #fff); opacity: 1; } to { box-shadow: 0 0 60px 80px var(--bc, #fff); opacity: 0; } }
@@ -195,7 +198,7 @@ button { font-family: inherit; color: inherit; }
 @keyframes aura { from { transform: scale(.85); opacity: .7; } to { transform: scale(1.15); opacity: 1; } }
 .tapnote { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 18px; color: var(--quiet); animation: blink 1.4s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .35; } }
-.summary .three { display: flex; gap: 16px; overflow-x: auto; padding: 10px 4px 14px; max-width: 1040px; min-height: 230px; }
+.summary .three { display: flex; gap: 16px; overflow-x: auto; padding: 32px 8px 14px; max-width: 1040px; min-height: 250px; touch-action: none; cursor: grab; }
 .summary .three .it { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
 .summary .three .cnt { font-size: 17px; font-weight: 700; }
 .summary .rows { display: flex; gap: 40px; margin-top: 14px; font-size: 22px; align-items: center; flex-wrap: wrap; }
@@ -208,6 +211,7 @@ button { font-family: inherit; color: inherit; }
 .gpanel { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(250,250,247,.94); opacity: 0; transition: opacity .25s; pointer-events: none; }
 .gpanel.show { opacity: 1; }
 .gpanel h2 { margin: 0 0 6px; font-size: 34px; }
+.gpanel .groupgrid { row-gap: 36px; }
 .gpanel .gsub { font-size: 18px; color: var(--sub); margin-bottom: 22px; display: flex; gap: 14px; align-items: center; }
 .ctrl { position: absolute; right: 22px; top: 18px; display: flex; gap: 10px; z-index: 10; }
 .ctrl .btn { height: 48px; min-width: 70px; font-size: 18px; }
@@ -247,3 +251,10 @@ button { font-family: inherit; color: inherit; }
 .toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); background: #2A2A28; color: #fff; padding: 12px 22px; border-radius: 12px; font-size: 18px; z-index: 70; animation: pop .15s; }
 
 .rotate-hint { display: none; }
+
+/* v0.2 */
+.dialog { position: relative; }
+.dialog .xclose { position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; font-size: 24px; padding: 0; border-radius: 12px; }
+.card .tb b { display: flex; align-items: center; gap: .3em; }
+.page a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.logo .mini-card { filter: drop-shadow(0 1px 1px rgba(0,0,0,.15)); }
