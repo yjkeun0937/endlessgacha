@@ -28,7 +28,20 @@ export function processScreen(app, root, { id, res, snapshot }) {
   const W = app.view.W, H = app.view.H;
   const treeMode = app.save.dev.procView !== 'panel';
 
-  const progress = h('div', { class: 'progress num' });
+  // 왼쪽 위: 계통 이름 / 그룹 번호 / 다이아 (다이아는 지금 그룹의 변화와 함께 늘어난다)
+  const pgName = h('div', { class: 'pg-name' }, L.name);
+  const pgCount = h('div', { class: 'pg-count num' });
+  const pgDiaNum = h('span', { class: 'num' }, n(disp.dia));
+  const pgDia = h('div', { class: 'pg-dia' }, icons.gem(18), pgDiaNum);
+  const progress = h('div', { class: 'progress' }, pgName, pgCount, pgDia);
+  const setProgress = (i) => { pgCount.textContent = `그룹 ${i + 1} / ${visits.length}`; };
+  function addDia(c) {
+    if (!c.dia || c.diaShown) return;
+    c.diaShown = true;
+    disp.dia += c.dia;
+    pgDiaNum.textContent = n(disp.dia);
+    pgDia.classList.remove('pop'); void pgDia.offsetWidth; pgDia.classList.add('pop');
+  }
   // 진행: ⏸(처음) = 그룹마다 눌러야 다음으로, ▶ = 자동 진행. 배속 x1·x2·x3은 다음 뽑기에도 유지
   let mode = 'manual'; // manual | auto
   let speed = [1, 2, 3].includes(app.save.procSpeed) ? app.save.procSpeed : 1;
@@ -181,7 +194,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
         const sh = c.isNew ? 0 : c.sh0;
         return { c, segs: shardSegments(s, sh, c.gain) };
       });
-      for (const p of plans) if (!p.segs.length) setStatus(p.c.ci, [maxTag(p.c.dia)]);
+      for (const p of plans) if (!p.segs.length) { setStatus(p.c.ci, [maxTag(p.c.dia)]); addDia(p.c); }
       const stages = Math.max(0, ...plans.map((p) => p.segs.length));
       const fillMs = T.fill / Math.max(1, stages);
       for (let j = 0; j < stages; j++) {
@@ -212,7 +225,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
             replaceCard(p.c.ci, ns);
             burst(p.c.ci, ns);
             tag(p.c.ci, '돌파!', ns);
-            if (ns >= 5) setStatus(p.c.ci, [maxTag(p.c.dia)]);
+            if (ns >= 5) { setStatus(p.c.ci, [maxTag(p.c.dia)]); addDia(p.c); }
           }
           await wait(T.bt);
         }
@@ -229,6 +242,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
   function finishVisit(v) {
     for (const c of v.changes) {
       disp.stars[c.ci] = c.s1; disp.shards[c.ci] = c.sh1;
+      addDia(c);
       const slot = slots().get(c.ci);
       if (!slot) continue;
       replaceCard(c.ci, c.s1);
@@ -259,7 +273,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
       const v = visits[i];
       const next = visits[i + 1];
       hurry = false;
-      progress.textContent = `그룹 ${i + 1} / ${visits.length}`;
+      setProgress(i);
       cur = prepare(v.g);
       layer = cur.el;
       world.setHighlight(v.g);
@@ -283,7 +297,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
     for (let i = 0; i < visits.length && !skipped && !dead; i++) {
       const v = visits[i];
       hurry = false;
-      progress.textContent = `그룹 ${i + 1} / ${visits.length}`;
+      setProgress(i);
       panel.classList.remove('show');
       tree.setHighlight(v.g);
       const p = pos[v.g];
@@ -312,7 +326,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
   let endOv = null;
   function finish() {
     if (dead || endOv) return;
-    progress.textContent = '';
+    progress.style.display = 'none';
     if (world) {
       [...contents.keys()].forEach(clearContent);
       world.setHighlight(-1);

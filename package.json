@@ -1,6 +1,6 @@
 {
   "name": "endlessgacha",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "무한뽑기 (Endless Gacha) 시제품",
   "type": "module",

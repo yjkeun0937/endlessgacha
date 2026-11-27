@@ -1,0 +1,543 @@
+# 무한뽑기 계통 원본: 공룡
+#
+# 형식은 livestock.txt 와 같다. 정보 칸은 '시대와 지역'이고, 카드 글은 "(정보)에 살았던 (그룹)의 공룡."이 된다.
+# 구조: 공룡 → 용반류·조반류 → 수각류·용각형류·장순류·각각류·조각류 → 과·아과 무리 → 속 (기획서 '초기 데이터 후보 · 공룡')
+# 카드 단위는 종이 아니라 속(티라노사우루스, 트리케라톱스)이다. 익룡·어룡·수장룡은 공룡이 아니라서 넣지 않았다.
+# 분류가 아직 다투어지는 속은 널리 쓰는 쪽에 하나만 넣었다.
+# v0.6에서 알려진 자료로 직접 고른 목록(약 480속)이라 기획서 목표(약 1,000속)보다 적고, 이름·분류를 다시 확인해야 한다.
+
+@id dinosaurs
+@name 공룡
+@en Dinosaurs
+@order 4
+@style dino
+@desc 트라이아스기에 나타나 중생대를 누빈 공룡들. 용반류와 조반류로 나누고, 과와 아과의 무리 아래에 속 이름으로 모았다.
+@flavor 뼈 한 조각에서 이름 하나가 생긴다. 지금 이 순간에도 땅속 어딘가에서 새 이름이 기다린다.
+
++ 공룡 | Dinosauria | 트라이아스기 후기에 나타난 파충류 무리, 새가 그 후손이다 @theropod
+  + 초기 공룡 | Early Dinosaurs | 트라이아스기의 원시적인 공룡 @theropod
+    - 에오랍토르 | Eoraptor | 트라이아스기 후기 아르헨티나 @smalltheropod
+    - 헤레라사우루스 | Herrerasaurus | 트라이아스기 후기 아르헨티나 @theropod
+    - 스타우리코사우루스 | Staurikosaurus | 트라이아스기 후기 브라질 @smalltheropod
+    - 산후안사우루스 | Sanjuansaurus | 트라이아스기 후기 아르헨티나 @theropod
+    - 에오드로마이우스 | Eodromaeus | 트라이아스기 후기 아르헨티나 @smalltheropod
+    - 그나토보락스 | Gnathovorax | 트라이아스기 후기 브라질 @theropod
+    - 칠레사우루스 | Chilesaurus | 쥐라기 후기 칠레, 초식을 한 특이한 공룡 @smalltheropod
+    - 니아사사우루스 | Nyasasaurus | 트라이아스기 중기 탄자니아, 가장 이른 공룡 후보 @smalltheropod
+  + 용반류 | Saurischia | 수각류와 용각형류를 묶은 무리 @theropod
+    + 수각류 | Theropoda | 두 발로 걷는 육식 공룡과 그 후손 @theropod
+      + 초기 수각류 | Early Theropods | 코엘로피시스와 딜로포사우루스 같은 원시 수각류 @smalltheropod
+        - 코엘로피시스 | Coelophysis | 트라이아스기 후기 북아메리카 @smalltheropod
+        - 메가프노사우루스 | Megapnosaurus | 쥐라기 전기 아프리카 남부 @smalltheropod
+        - 딜로포사우루스 | Dilophosaurus | 쥐라기 전기 북아메리카 @theropod
+        - 리리엔스테르누스 | Liliensternus | 트라이아스기 후기 독일 @theropod
+        - 고지라사우루스 | Gojirasaurus | 트라이아스기 후기 북아메리카 @theropod
+        - 크리올로포사우루스 | Cryolophosaurus | 쥐라기 전기 남극 @theropod
+        - 타와 | Tawa | 트라이아스기 후기 북아메리카 @smalltheropod
+        - 캄포사우루스 | Camposaurus | 트라이아스기 후기 북아메리카 @smalltheropod
+        - 시노사우루스 | Sinosaurus | 쥐라기 전기 중국 @theropod
+        - 주파이사우루스 | Zupaysaurus | 트라이아스기 후기 아르헨티나 @theropod
+      + 케라토사우루스류 | Ceratosauria | 뿔이나 짧은 팔을 지닌 수각류 무리 @theropod
+        - 케라토사우루스 | Ceratosaurus | 쥐라기 후기 북아메리카·포르투갈 @theropod
+        - 엘라프로사우루스 | Elaphrosaurus | 쥐라기 후기 탄자니아 @smalltheropod
+        - 리무사우루스 | Limusaurus | 쥐라기 후기 중국 @smalltheropod
+        - 마시아카사우루스 | Masiakasaurus | 백악기 후기 마다가스카르 @smalltheropod
+        - 노아사우루스 | Noasaurus | 백악기 후기 아르헨티나 @smalltheropod
+        - 카르노타우루스 | Carnotaurus | 백악기 후기 아르헨티나, 눈 위에 뿔이 있다 @theropod
+        - 마준가사우루스 | Majungasaurus | 백악기 후기 마다가스카르 @theropod
+        - 아벨리사우루스 | Abelisaurus | 백악기 후기 아르헨티나 @theropod
+        - 루곱스 | Rugops | 백악기 후기 니제르 @theropod
+        - 에크리시나토사우루스 | Ekrixinatosaurus | 백악기 후기 아르헨티나 @theropod
+        - 아우카사우루스 | Aucasaurus | 백악기 후기 아르헨티나 @theropod
+        - 스코르피오베나토르 | Skorpiovenator | 백악기 후기 아르헨티나 @theropod
+        - 라자사우루스 | Rajasaurus | 백악기 후기 인도 @theropod
+        - 피크노네모사우루스 | Pycnonemosaurus | 백악기 후기 브라질 @theropod
+        - 게니오덱테스 | Genyodectes | 백악기 전기 아르헨티나 @theropod
+        - 루칼칸 | Llukalkan | 백악기 후기 아르헨티나 @theropod
+      + 메갈로사우루스류 | Megalosauridae | 쥐라기의 큰 수각류 @theropod
+        - 메갈로사우루스 | Megalosaurus | 쥐라기 중기 영국, 처음 이름이 붙은 공룡 @theropod
+        - 토르보사우루스 | Torvosaurus | 쥐라기 후기 북아메리카·포르투갈 @theropod
+        - 에우스트렙토스폰딜루스 | Eustreptospondylus | 쥐라기 중기 영국 @theropod
+        - 아프로베나토르 | Afrovenator | 쥐라기 중기 니제르 @theropod
+        - 두브레우일로사우루스 | Dubreuillosaurus | 쥐라기 중기 프랑스 @theropod
+        - 피아트니츠키사우루스 | Piatnitzkysaurus | 쥐라기 중기 아르헨티나 @theropod
+        - 마르쇼사우루스 | Marshosaurus | 쥐라기 후기 북아메리카 @theropod
+        - 비헨베나토르 | Wiehenvenator | 쥐라기 중기 독일 @theropod
+      + 스피노사우루스류 | Spinosauridae | 악어 같은 주둥이로 물고기를 먹던 수각류 @spino
+        - 스피노사우루스 | Spinosaurus | 백악기 후기 북아프리카, 등에 돛이 있다 @spino
+        - 바리오닉스 | Baryonyx | 백악기 전기 영국 @spino
+        - 수코미무스 | Suchomimus | 백악기 전기 니제르 @spino
+        - 이리타토르 | Irritator | 백악기 전기 브라질 @spino
+        - 이크티오베나토르 | Ichthyovenator | 백악기 전기 라오스 @spino
+        - 시암오사우루스 | Siamosaurus | 백악기 전기 타이 @spino
+        - 옥살라이아 | Oxalaia | 백악기 후기 브라질 @spino
+        - 케라토수콥스 | Ceratosuchops | 백악기 전기 영국 @spino
+        - 리파로베나토르 | Riparovenator | 백악기 전기 영국 @spino
+      + 알로사우루스류 | Allosauroidea | 쥐라기 후기의 대표 포식자와 그 친척 @theropod
+        - 알로사우루스 | Allosaurus | 쥐라기 후기 북아메리카·포르투갈 @theropod
+        - 신랍토르 | Sinraptor | 쥐라기 후기 중국 @theropod
+        - 양추아노사우루스 | Yangchuanosaurus | 쥐라기 후기 중국 @theropod
+        - 메트리아칸토사우루스 | Metriacanthosaurus | 쥐라기 후기 영국 @theropod
+        - 시암오티라누스 | Siamotyrannus | 백악기 전기 타이 @theropod
+        - 네오베나토르 | Neovenator | 백악기 전기 영국 @theropod
+        - 콘카베나토르 | Concavenator | 백악기 전기 스페인, 등에 혹이 있다 @theropod
+        - 아크로칸토사우루스 | Acrocanthosaurus | 백악기 전기 북아메리카 @theropod
+        - 시아츠 | Siats | 백악기 후기 북아메리카 @theropod
+      + 카르카로돈토사우루스류 | Carcharodontosauridae | 상어 이빨 같은 이를 가진 거대 포식자 @theropod
+        - 카르카로돈토사우루스 | Carcharodontosaurus | 백악기 후기 북아프리카 @theropod
+        - 기가노토사우루스 | Giganotosaurus | 백악기 후기 아르헨티나 @theropod
+        - 마푸사우루스 | Mapusaurus | 백악기 후기 아르헨티나 @theropod
+        - 티라노티탄 | Tyrannotitan | 백악기 전기 아르헨티나 @theropod
+        - 에오카르카리아 | Eocarcharia | 백악기 전기 니제르 @theropod
+        - 샤오킬롱 | Shaochilong | 백악기 후기 중국 @theropod
+        - 메라크세스 | Meraxes | 백악기 후기 아르헨티나 @theropod
+        - 타우로베나토르 | Taurovenator | 백악기 후기 아르헨티나 @theropod
+      + 메가랍토르류 | Megaraptora | 앞발에 큰 발톱이 있는 수각류 @theropod
+        - 메가랍토르 | Megaraptor | 백악기 후기 아르헨티나 @theropod
+        - 아에로스테온 | Aerosteon | 백악기 후기 아르헨티나 @theropod
+        - 오스트랄로베나토르 | Australovenator | 백악기 후기 오스트레일리아 @theropod
+        - 푸쿠이랍토르 | Fukuiraptor | 백악기 전기 일본 @theropod
+        - 오르코랍토르 | Orkoraptor | 백악기 후기 아르헨티나 @theropod
+        - 무루스랍토르 | Murusraptor | 백악기 후기 아르헨티나 @theropod
+        - 마이프 | Maip | 백악기 후기 아르헨티나 @theropod
+      + 초기 티라노사우루스류 | Early Tyrannosauroids | 티라노사우루스의 작은 조상과 친척 @theropod
+        - 구안롱 | Guanlong | 쥐라기 후기 중국, 머리에 볏이 있다 @smalltheropod
+        - 딜롱 | Dilong | 백악기 전기 중국, 깃털 흔적이 있다 @smalltheropod
+        - 프로케라토사우루스 | Proceratosaurus | 쥐라기 중기 영국 @smalltheropod
+        - 유티라누스 | Yutyrannus | 백악기 전기 중국, 깃털 달린 큰 공룡 @theropod
+        - 시노티라누스 | Sinotyrannus | 백악기 전기 중국 @theropod
+        - 에오티라누스 | Eotyrannus | 백악기 전기 영국 @smalltheropod
+        - 스토케소사우루스 | Stokesosaurus | 쥐라기 후기 북아메리카 @smalltheropod
+        - 모로스 | Moros | 백악기 후기 북아메리카 @smalltheropod
+        - 티밀렝기아 | Timurlengia | 백악기 후기 우즈베키스탄 @theropod
+        - 시옹관롱 | Xiongguanlong | 백악기 전기 중국 @theropod
+        - 아팔라치오사우루스 | Appalachiosaurus | 백악기 후기 북아메리카 @theropod
+        - 드립토사우루스 | Dryptosaurus | 백악기 후기 북아메리카 @theropod
+      + 티라노사우루스과 | Tyrannosauridae | 거대한 머리와 짧은 팔의 최강 포식자 무리 @theropod
+        - 티라노사우루스 | Tyrannosaurus | 백악기 후기 북아메리카 @theropod
+        - 타르보사우루스 | Tarbosaurus | 백악기 후기 몽골 @theropod
+        - 알베르토사우루스 | Albertosaurus | 백악기 후기 캐나다 @theropod
+        - 고르고사우루스 | Gorgosaurus | 백악기 후기 북아메리카 @theropod
+        - 다스플레토사우루스 | Daspletosaurus | 백악기 후기 북아메리카 @theropod
+        - 리트로낙스 | Lythronax | 백악기 후기 북아메리카 @theropod
+        - 테라토포네우스 | Teratophoneus | 백악기 후기 북아메리카 @theropod
+        - 비스타히에베르소르 | Bistahieversor | 백악기 후기 북아메리카 @theropod
+        - 알리오라무스 | Alioramus | 백악기 후기 몽골 @theropod
+        - 키안조우사우루스 | Qianzhousaurus | 백악기 후기 중국, 피노키오 렉스 @theropod
+        - 주청티라누스 | Zhuchengtyrannus | 백악기 후기 중국 @theropod
+        - 나누크사우루스 | Nanuqsaurus | 백악기 후기 알래스카 @theropod
+        - 타나토테리스테스 | Thanatotheristes | 백악기 후기 캐나다 @theropod
+        - 다이나모테로르 | Dynamoterror | 백악기 후기 북아메리카 @theropod
+        - 나노티라누스 | Nanotyrannus | 백악기 후기 북아메리카 @theropod
+      + 작은 코엘루로사우루스류 | Small Coelurosaurs | 콤프소그나투스처럼 작은 수각류 @smalltheropod
+        - 콤프소그나투스 | Compsognathus | 쥐라기 후기 독일·프랑스 @smalltheropod
+        - 시노사우롭테릭스 | Sinosauropteryx | 백악기 전기 중국, 처음 깃털이 확인된 공룡 @smalltheropod
+        - 주라베나토르 | Juravenator | 쥐라기 후기 독일 @smalltheropod
+        - 스키피오닉스 | Scipionyx | 백악기 전기 이탈리아, 내장이 남은 화석 @smalltheropod
+        - 오르니톨레스테스 | Ornitholestes | 쥐라기 후기 북아메리카 @smalltheropod
+        - 코엘루루스 | Coelurus | 쥐라기 후기 북아메리카 @smalltheropod
+        - 타니콜라그레우스 | Tanycolagreus | 쥐라기 후기 북아메리카 @smalltheropod
+        - 시노칼리옵테릭스 | Sinocalliopteryx | 백악기 전기 중국 @smalltheropod
+        - 화샤그나투스 | Huaxiagnathus | 백악기 전기 중국 @smalltheropod
+      + 오르니토미무스류 | Ornithomimosauria | 타조처럼 날쌘 이빨 없는 공룡 @ornithomimid
+        - 오르니토미무스 | Ornithomimus | 백악기 후기 북아메리카 @ornithomimid
+        - 스트루티오미무스 | Struthiomimus | 백악기 후기 북아메리카 @ornithomimid
+        - 갈리미무스 | Gallimimus | 백악기 후기 몽골 @ornithomimid
+        - 데이노케이루스 | Deinocheirus | 백악기 후기 몽골, 거대한 팔을 가진 공룡 @ornithomimid
+        - 펠레카니미무스 | Pelecanimimus | 백악기 전기 스페인 @ornithomimid
+        - 하르피미무스 | Harpymimus | 백악기 전기 몽골 @ornithomimid
+        - 가루디미무스 | Garudimimus | 백악기 후기 몽골 @ornithomimid
+        - 아르카이오르니토미무스 | Archaeornithomimus | 백악기 후기 중국 @ornithomimid
+        - 시노르니토미무스 | Sinornithomimus | 백악기 후기 중국 @ornithomimid
+        - 안세리미무스 | Anserimimus | 백악기 후기 몽골 @ornithomimid
+        - 드로미케이오미무스 | Dromiceiomimus | 백악기 후기 캐나다 @ornithomimid
+        - 베이산롱 | Beishanlong | 백악기 전기 중국 @ornithomimid
+        - 치우팔롱 | Qiupalong | 백악기 후기 중국 @ornithomimid
+        - 은퀘바사우루스 | Nqwebasaurus | 백악기 전기 남아프리카 @ornithomimid
+      + 알바레즈사우루스류 | Alvarezsauria | 앞발에 굵은 발톱 하나가 있는 작은 공룡 @smalltheropod
+        - 알바레즈사우루스 | Alvarezsaurus | 백악기 후기 아르헨티나 @smalltheropod
+        - 모노니쿠스 | Mononykus | 백악기 후기 몽골 @smalltheropod
+        - 슈부이아 | Shuvuuia | 백악기 후기 몽골 @smalltheropod
+        - 파르비쿠르소르 | Parvicursor | 백악기 후기 몽골 @smalltheropod
+        - 하플로케이루스 | Haplocheirus | 쥐라기 후기 중국 @smalltheropod
+        - 링게누스 | Linhenykus | 백악기 후기 중국 @smalltheropod
+        - 파타고니쿠스 | Patagonykus | 백악기 후기 아르헨티나 @smalltheropod
+        - 시윤니쿠스 | Xiyunykus | 백악기 전기 중국 @smalltheropod
+        - 반니쿠스 | Bannykus | 백악기 전기 중국 @smalltheropod
+      + 테리지노사우루스류 | Therizinosauria | 긴 낫 발톱을 가진 초식 수각류 @therizino
+        - 테리지노사우루스 | Therizinosaurus | 백악기 후기 몽골, 거대한 낫 발톱 @therizino
+        - 베이피아오사우루스 | Beipiaosaurus | 백악기 전기 중국 @therizino
+        - 팔카리우스 | Falcarius | 백악기 전기 북아메리카 @therizino
+        - 알크사사우루스 | Alxasaurus | 백악기 전기 중국 @therizino
+        - 노트로니쿠스 | Nothronychus | 백악기 후기 북아메리카 @therizino
+        - 세그노사우루스 | Segnosaurus | 백악기 후기 몽골 @therizino
+        - 에를리코사우루스 | Erlikosaurus | 백악기 후기 몽골 @therizino
+        - 수즈호우사우루스 | Suzhousaurus | 백악기 전기 중국 @therizino
+        - 난슝고사우루스 | Nanshiungosaurus | 백악기 후기 중국 @therizino
+        - 지안차앙고사우루스 | Jianchangosaurus | 백악기 전기 중국 @therizino
+      + 오비랍토르과 | Oviraptoridae | 볏이 있는 부리 공룡, 알을 품은 화석으로 이름나다 @oviraptor
+        - 오비랍토르 | Oviraptor | 백악기 후기 몽골 @oviraptor
+        - 키티파티 | Citipati | 백악기 후기 몽골, 둥지를 품은 화석 @oviraptor
+        - 콘코랍토르 | Conchoraptor | 백악기 후기 몽골 @oviraptor
+        - 칸 | Khaan | 백악기 후기 몽골 @oviraptor
+        - 헤유아니아 | Heyuannia | 백악기 후기 중국 @oviraptor
+        - 네메그토마이아 | Nemegtomaia | 백악기 후기 몽골 @oviraptor
+        - 코리토랍토르 | Corythoraptor | 백악기 후기 중국 @oviraptor
+        - 울라텔롱 | Wulatelong | 백악기 후기 중국 @oviraptor
+        - 반지 | Banji | 백악기 후기 중국 @oviraptor
+        - 화난사우루스 | Huanansaurus | 백악기 후기 중국 @oviraptor
+        - 율롱 | Yulong | 백악기 후기 중국 @oviraptor
+        - 린체니아 | Rinchenia | 백악기 후기 몽골 @oviraptor
+        - 간저우사우루스 | Ganzhousaurus | 백악기 후기 중국 @oviraptor
+      + 기타 오비랍토르류 | Other Oviraptorosaurs | 카우딥테릭스부터 거대한 기간토랍토르까지 @oviraptor
+        - 카우딥테릭스 | Caudipteryx | 백악기 전기 중국, 꼬리 깃털 부채 @oviraptor
+        - 프로타르카이옵테릭스 | Protarchaeopteryx | 백악기 전기 중국 @oviraptor
+        - 인시시보사우루스 | Incisivosaurus | 백악기 전기 중국, 토끼 같은 앞니 @oviraptor
+        - 기간토랍토르 | Gigantoraptor | 백악기 후기 중국, 가장 큰 오비랍토르류 @oviraptor
+        - 안주 | Anzu | 백악기 후기 북아메리카 @oviraptor
+        - 키로스테노테스 | Chirostenotes | 백악기 후기 캐나다 @oviraptor
+        - 엘미사우루스 | Elmisaurus | 백악기 후기 몽골 @oviraptor
+        - 노밍기아 | Nomingia | 백악기 후기 몽골, 꼬리 끝에 미단골이 있다 @oviraptor
+        - 미크로베나토르 | Microvenator | 백악기 전기 북아메리카 @oviraptor
+        - 아비미무스 | Avimimus | 백악기 후기 몽골 @oviraptor
+      + 스칸소리옵테릭스류 | Scansoriopterygidae | 박쥐 같은 날개막이 있던 작은 공룡 @smalltheropod
+        - 스칸소리옵테릭스 | Scansoriopteryx | 쥐라기 중기~후기 중국 @smalltheropod
+        - 이 | Yi | 쥐라기 중기 중국, 박쥐 같은 날개막 @smalltheropod
+        - 암보프테릭스 | Ambopteryx | 쥐라기 후기 중국 @smalltheropod
+        - 에피덱시프테릭스 | Epidexipteryx | 쥐라기 중기 중국, 리본 같은 꼬리 깃털 @smalltheropod
+      + 트로오돈류 | Troodontidae | 큰 눈과 뇌를 가진 날렵한 공룡 @smalltheropod
+        - 트로오돈 | Troodon | 백악기 후기 북아메리카 @smalltheropod
+        - 스테노니코사우루스 | Stenonychosaurus | 백악기 후기 캐나다 @smalltheropod
+        - 사우로르니토이데스 | Saurornithoides | 백악기 후기 몽골 @smalltheropod
+        - 자나바자르 | Zanabazar | 백악기 후기 몽골 @smalltheropod
+        - 메이 | Mei | 백악기 전기 중국, 잠든 자세의 화석 @smalltheropod
+        - 시노베나토르 | Sinovenator | 백악기 전기 중국 @smalltheropod
+        - 시노르니토이데스 | Sinornithoides | 백악기 전기 중국 @smalltheropod
+        - 비로노사우루스 | Byronosaurus | 백악기 후기 몽골 @smalltheropod
+        - 안키오르니스 | Anchiornis | 쥐라기 후기 중국, 깃털 색이 밝혀진 공룡 @smalltheropod
+        - 샤오팅기아 | Xiaotingia | 쥐라기 후기 중국 @smalltheropod
+        - 에오시노프테릭스 | Eosinopteryx | 쥐라기 후기 중국 @smalltheropod
+        - 진펭고프테릭스 | Jinfengopteryx | 백악기 전기 중국 @smalltheropod
+        - 린헤베나토르 | Linhevenator | 백악기 후기 중국 @smalltheropod
+        - 탈로스 | Talos | 백악기 후기 북아메리카 @smalltheropod
+        - 게미니랍토르 | Geminiraptor | 백악기 전기 북아메리카 @smalltheropod
+      + 드로마이오사우루스과 | Dromaeosauridae | 뒷발에 갈고리 발톱이 있는 랍토르 무리 @raptor
+        - 벨로키랍토르 | Velociraptor | 백악기 후기 몽골 @raptor
+        - 데이노니쿠스 | Deinonychus | 백악기 전기 북아메리카 @raptor
+        - 유타랍토르 | Utahraptor | 백악기 전기 북아메리카, 가장 큰 랍토르 가운데 하나 @raptor
+        - 드로마이오사우루스 | Dromaeosaurus | 백악기 후기 캐나다 @raptor
+        - 아킬로바토르 | Achillobator | 백악기 후기 몽골 @raptor
+        - 차간 | Tsaagan | 백악기 후기 몽골 @raptor
+        - 사우로르니톨레스테스 | Saurornitholestes | 백악기 후기 북아메리카 @raptor
+        - 밤비랍토르 | Bambiraptor | 백악기 후기 북아메리카 @raptor
+        - 아트로키랍토르 | Atrociraptor | 백악기 후기 캐나다 @raptor
+        - 린헤랍토르 | Linheraptor | 백악기 후기 중국 @raptor
+        - 다코타랍토르 | Dakotaraptor | 백악기 후기 북아메리카 @raptor
+        - 피로랍토르 | Pyroraptor | 백악기 후기 프랑스 @raptor
+        - 발라우르 | Balaur | 백악기 후기 루마니아, 발톱이 두 개씩 @raptor
+        - 아다사우루스 | Adasaurus | 백악기 후기 몽골 @raptor
+        - 시노르니토사우루스 | Sinornithosaurus | 백악기 전기 중국 @raptor
+        - 미크로랍토르 | Microraptor | 백악기 전기 중국, 네 날개 공룡 @raptor
+        - 창위랍토르 | Changyuraptor | 백악기 전기 중국 @raptor
+        - 전위안룽 | Zhenyuanlong | 백악기 전기 중국 @raptor
+        - 할슈카랍토르 | Halszkaraptor | 백악기 후기 몽골, 물새처럼 산 랍토르 @raptor
+        - 마하칼라 | Mahakala | 백악기 후기 몽골 @raptor
+      + 우넨라기아류 | Unenlagiinae | 남반구의 주둥이가 긴 랍토르 무리 @raptor
+        - 부이트레랍토르 | Buitreraptor | 백악기 후기 아르헨티나 @raptor
+        - 우넨라기아 | Unenlagia | 백악기 후기 아르헨티나 @raptor
+        - 아우스트로랍토르 | Austroraptor | 백악기 후기 아르헨티나 @raptor
+        - 라호나비스 | Rahonavis | 백악기 후기 마다가스카르 @raptor
+        - 네우켄랍토르 | Neuquenraptor | 백악기 후기 아르헨티나 @raptor
+      + 새의 조상 | Early Birds | 중생대의 원시 새, 오늘날 새로 이어지는 무리 @bird
+        - 아르카이옵테릭스 | Archaeopteryx | 쥐라기 후기 독일, 시조새 @bird
+        - 제홀로르니스 | Jeholornis | 백악기 전기 중국 @bird
+        - 사페오르니스 | Sapeornis | 백악기 전기 중국 @bird
+        - 공자새 | Confuciusornis | 백악기 전기 중국, 처음 부리를 가진 새 무리 @bird
+        - 에난티오르니스 | Enantiornis | 백악기 후기 아르헨티나 @bird
+        - 롱기프테릭스 | Longipteryx | 백악기 전기 중국 @bird
+        - 이베로메소르니스 | Iberomesornis | 백악기 전기 스페인 @bird
+        - 파타고프테릭스 | Patagopteryx | 백악기 후기 아르헨티나, 날지 못한 새 @bird
+        - 헤스페로르니스 | Hesperornis | 백악기 후기 북아메리카, 헤엄치던 새 @bird
+        - 이크티오르니스 | Ichthyornis | 백악기 후기 북아메리카, 이빨 있는 바닷새 @bird
+        - 베가비스 | Vegavis | 백악기 후기 남극, 오리의 먼 친척 @bird
+        - 아스테리오르니스 | Asteriornis | 백악기 후기 벨기에, 원더치킨 @bird
+        - 아우로르니스 | Aurornis | 쥐라기 후기 중국 @bird
+        - 간수스 | Gansus | 백악기 전기 중국 @bird
+    + 용각형류 | Sauropodomorpha | 목이 긴 초식 공룡과 그 조상 @sauropod
+      + 초기 용각형류 | Early Sauropodomorphs | 두 발 또는 네 발로 걷던 원시 용각형류 @prosauropod
+        - 플라테오사우루스 | Plateosaurus | 트라이아스기 후기 유럽 @prosauropod
+        - 마소스폰딜루스 | Massospondylus | 쥐라기 전기 아프리카 남부 @prosauropod
+        - 판파기아 | Panphagia | 트라이아스기 후기 아르헨티나 @prosauropod
+        - 사투르날리아 | Saturnalia | 트라이아스기 후기 브라질 @prosauropod
+        - 부리올레스테스 | Buriolestes | 트라이아스기 후기 브라질, 육식을 한 용각형류 @prosauropod
+        - 테코돈토사우루스 | Thecodontosaurus | 트라이아스기 후기 영국 @prosauropod
+        - 에프라아시아 | Efraasia | 트라이아스기 후기 독일 @prosauropod
+        - 루펜고사우루스 | Lufengosaurus | 쥐라기 전기 중국 @prosauropod
+        - 윤나노사우루스 | Yunnanosaurus | 쥐라기 전기 중국 @prosauropod
+        - 리오하사우루스 | Riojasaurus | 트라이아스기 후기 아르헨티나 @prosauropod
+        - 레셈사우루스 | Lessemsaurus | 트라이아스기 후기 아르헨티나 @prosauropod
+        - 안키사우루스 | Anchisaurus | 쥐라기 전기 북아메리카 @prosauropod
+        - 콜로라디사우루스 | Coloradisaurus | 트라이아스기 후기 아르헨티나 @prosauropod
+        - 멜라노로사우루스 | Melanorosaurus | 트라이아스기 후기 남아프리카 @prosauropod
+        - 레두마하디 | Ledumahadi | 쥐라기 전기 레소토 @prosauropod
+        - 잉엔티아 | Ingentia | 트라이아스기 후기 아르헨티나 @prosauropod
+      + 초기 용각류·마멘키사우루스류 | Early Sauropods and Mamenchisaurids | 쥐라기의 원시 용각류와 목이 아주 긴 마멘키사우루스 무리 @sauropod
+        - 불카노돈 | Vulcanodon | 쥐라기 전기 짐바브웨 @sauropod
+        - 바라파사우루스 | Barapasaurus | 쥐라기 전기 인도 @sauropod
+        - 코타사우루스 | Kotasaurus | 쥐라기 전기 인도 @sauropod
+        - 슈노사우루스 | Shunosaurus | 쥐라기 중기 중국, 꼬리 끝에 곤봉 @sauropod
+        - 체티오사우루스 | Cetiosaurus | 쥐라기 중기 영국 @sauropod
+        - 파타고사우루스 | Patagosaurus | 쥐라기 중기 아르헨티나 @sauropod
+        - 스피노포로사우루스 | Spinophorosaurus | 쥐라기 중기 니제르 @sauropod
+        - 마멘키사우루스 | Mamenchisaurus | 쥐라기 후기 중국, 목이 아주 길다 @sauropod
+        - 오메이사우루스 | Omeisaurus | 쥐라기 중기 중국 @sauropod
+        - 신장티탄 | Xinjiangtitan | 쥐라기 중기 중국 @sauropod
+        - 추안지에사우루스 | Chuanjiesaurus | 쥐라기 중기 중국 @sauropod
+        - 투리아사우루스 | Turiasaurus | 쥐라기 후기 스페인 @sauropod
+        - 로에토사우루스 | Rhoetosaurus | 쥐라기 중기 오스트레일리아 @sauropod
+      + 디플로도쿠스류 | Diplodocoidea | 채찍 같은 꼬리의 길쭉한 용각류 @sauropod
+        - 디플로도쿠스 | Diplodocus | 쥐라기 후기 북아메리카 @sauropod
+        - 아파토사우루스 | Apatosaurus | 쥐라기 후기 북아메리카 @sauropod
+        - 브론토사우루스 | Brontosaurus | 쥐라기 후기 북아메리카 @sauropod
+        - 바로사우루스 | Barosaurus | 쥐라기 후기 북아메리카 @sauropod
+        - 수퍼사우루스 | Supersaurus | 쥐라기 후기 북아메리카 @sauropod
+        - 갈레아모푸스 | Galeamopus | 쥐라기 후기 북아메리카 @sauropod
+        - 카아테도쿠스 | Kaatedocus | 쥐라기 후기 북아메리카 @sauropod
+        - 토르니에리아 | Tornieria | 쥐라기 후기 탄자니아 @sauropod
+        - 하플로칸토사우루스 | Haplocanthosaurus | 쥐라기 후기 북아메리카 @sauropod
+        - 디크라에오사우루스 | Dicraeosaurus | 쥐라기 후기 탄자니아 @sauropod
+        - 아마르가사우루스 | Amargasaurus | 백악기 전기 아르헨티나, 목에 가시 두 줄 @sauropod
+        - 브라키트라켈로판 | Brachytrachelopan | 쥐라기 후기 아르헨티나, 목이 짧은 용각류 @sauropod
+        - 링우롱 | Lingwulong | 쥐라기 중기 중국 @sauropod
+        - 레바키사우루스 | Rebbachisaurus | 백악기 후기 모로코 @sauropod
+        - 니게르사우루스 | Nigersaurus | 백악기 전기 니제르, 이빨이 수백 개 @sauropod
+        - 리마이사우루스 | Limaysaurus | 백악기 후기 아르헨티나 @sauropod
+        - 레잉쿠팔 | Leinkupal | 백악기 전기 아르헨티나 @sauropod
+      + 브라키오사우루스류와 초기 마크로나리아 | Brachiosaurids and Early Macronarians | 앞다리가 길고 콧구멍이 큰 용각류 @sauropod
+        - 브라키오사우루스 | Brachiosaurus | 쥐라기 후기 북아메리카 @sauropod
+        - 기라파티탄 | Giraffatitan | 쥐라기 후기 탄자니아 @sauropod
+        - 카마라사우루스 | Camarasaurus | 쥐라기 후기 북아메리카 @sauropod
+        - 사우로포세이돈 | Sauroposeidon | 백악기 전기 북아메리카 @sauropod
+        - 아브로사우루스 | Abrosaurus | 쥐라기 중기 중국 @sauropod
+        - 에우로파사우루스 | Europasaurus | 쥐라기 후기 독일, 섬에서 작아진 용각류 @sauropod
+        - 소노라사우루스 | Sonorasaurus | 백악기 전기 북아메리카 @sauropod
+        - 아스트로돈 | Astrodon | 백악기 전기 북아메리카 @sauropod
+        - 베네노사우루스 | Venenosaurus | 백악기 전기 북아메리카 @sauropod
+        - 에우헬로푸스 | Euhelopus | 백악기 전기 중국 @sauropod
+        - 차오완롱 | Qiaowanlong | 백악기 전기 중국 @sauropod
+        - 루소티탄 | Lusotitan | 쥐라기 후기 포르투갈 @sauropod
+        - 아틀라사우루스 | Atlasaurus | 쥐라기 중기 모로코 @sauropod
+        - 푸수이사우루스 | Fusuisaurus | 백악기 전기 중국 @sauropod
+      + 남아메리카의 티타노사우루스류 | Titanosaurs of South America | 백악기 남아메리카의 거대 용각류 @sauropod
+        - 아르젠티노사우루스 | Argentinosaurus | 백악기 후기 아르헨티나, 가장 큰 공룡 후보 @sauropod
+        - 파타고티탄 | Patagotitan | 백악기 후기 아르헨티나 @sauropod
+        - 드레드노투스 | Dreadnoughtus | 백악기 후기 아르헨티나 @sauropod
+        - 푸에르타사우루스 | Puertasaurus | 백악기 후기 아르헨티나 @sauropod
+        - 살타사우루스 | Saltasaurus | 백악기 후기 아르헨티나, 등에 골판이 있다 @sauropod
+        - 안타르크토사우루스 | Antarctosaurus | 백악기 후기 아르헨티나 @sauropod
+        - 보나티탄 | Bonatitan | 백악기 후기 아르헨티나 @sauropod
+        - 아에올로사우루스 | Aeolosaurus | 백악기 후기 아르헨티나·브라질 @sauropod
+        - 네우켄사우루스 | Neuquensaurus | 백악기 후기 아르헨티나 @sauropod
+        - 우베라바티탄 | Uberabatitan | 백악기 후기 브라질 @sauropod
+        - 바우루티탄 | Baurutitan | 백악기 후기 브라질 @sauropod
+        - 리가부에사우루스 | Ligabuesaurus | 백악기 전기 아르헨티나 @sauropod
+        - 노토콜로수스 | Notocolossus | 백악기 후기 아르헨티나 @sauropod
+        - 멘도사사우루스 | Mendozasaurus | 백악기 후기 아르헨티나 @sauropod
+        - 사르미엔토사우루스 | Sarmientosaurus | 백악기 후기 아르헨티나 @sauropod
+        - 아라카르 | Arackar | 백악기 후기 칠레 @sauropod
+      + 다른 대륙의 티타노사우루스류 | Titanosaurs of Other Continents | 남아메리카 밖의 티타노사우루스류 @sauropod
+        - 넴게토사우루스 | Nemegtosaurus | 백악기 후기 몽골 @sauropod
+        - 오피스토코엘리카우디아 | Opisthocoelicaudia | 백악기 후기 몽골 @sauropod
+        - 라페토사우루스 | Rapetosaurus | 백악기 후기 마다가스카르 @sauropod
+        - 말라위사우루스 | Malawisaurus | 백악기 전기 말라위 @sauropod
+        - 알라모사우루스 | Alamosaurus | 백악기 후기 북아메리카 @sauropod
+        - 이시사우루스 | Isisaurus | 백악기 후기 인도 @sauropod
+        - 디아만티나사우루스 | Diamantinasaurus | 백악기 후기 오스트레일리아 @sauropod
+        - 사바나사우루스 | Savannasaurus | 백악기 후기 오스트레일리아 @sauropod
+        - 아우스트랄로티탄 | Australotitan | 백악기 후기 오스트레일리아 @sauropod
+        - 마그야로사우루스 | Magyarosaurus | 백악기 후기 루마니아, 섬의 작은 용각류 @sauropod
+        - 암페로사우루스 | Ampelosaurus | 백악기 후기 프랑스 @sauropod
+        - 리라이노사우루스 | Lirainosaurus | 백악기 후기 스페인 @sauropod
+        - 파랄리티탄 | Paralititan | 백악기 후기 이집트 @sauropod
+        - 만수라사우루스 | Mansourasaurus | 백악기 후기 이집트 @sauropod
+        - 다샤티탄 | Daxiatitan | 백악기 전기 중국 @sauropod
+        - 부경고사우루스 | Pukyongosaurus | 백악기 전기 한국 @sauropod
+  + 조반류 | Ornithischia | 새와 닮은 골반을 가진 초식 공룡 무리 @ornithopod
+    + 초기 조반류 | Early Ornithischians | 작고 날쌘 원시 조반류 @ornithopod
+      - 레소토사우루스 | Lesothosaurus | 쥐라기 전기 레소토 @ornithopod
+      - 헤테로돈토사우루스 | Heterodontosaurus | 쥐라기 전기 남아프리카, 송곳니가 있다 @ornithopod
+      - 아브리크토사우루스 | Abrictosaurus | 쥐라기 전기 레소토 @ornithopod
+      - 피사노사우루스 | Pisanosaurus | 트라이아스기 후기 아르헨티나 @ornithopod
+      - 쿨린다드로메우스 | Kulindadromeus | 쥐라기 중기 러시아, 비늘과 깃털 @ornithopod
+      - 티아니울롱 | Tianyulong | 쥐라기 후기 중국, 털 같은 구조 @ornithopod
+      - 프루이타덴스 | Fruitadens | 쥐라기 후기 북아메리카 @ornithopod
+      - 에키노돈 | Echinodon | 백악기 전기 영국 @ornithopod
+      - 마니다엔스 | Manidens | 쥐라기 중기 아르헨티나 @ornithopod
+    + 장순류 | Thyreophora | 등에 골판과 갑옷을 두른 공룡 @stegosaur
+      - 스쿠텔로사우루스 | Scutellosaurus | 쥐라기 전기 북아메리카 @ankylosaur
+      - 스켈리도사우루스 | Scelidosaurus | 쥐라기 전기 영국 @ankylosaur
+      - 에마우사우루스 | Emausaurus | 쥐라기 전기 독일 @ankylosaur
+      + 검룡류 | Stegosauria | 등에 골판이나 가시가 줄지어 난 공룡 @stegosaur
+        - 스테고사우루스 | Stegosaurus | 쥐라기 후기 북아메리카·포르투갈 @stegosaur
+        - 켄트로사우루스 | Kentrosaurus | 쥐라기 후기 탄자니아 @stegosaur
+        - 투오지앙고사우루스 | Tuojiangosaurus | 쥐라기 후기 중국 @stegosaur
+        - 우에르호사우루스 | Wuerhosaurus | 백악기 전기 중국 @stegosaur
+        - 미라가이아 | Miragaia | 쥐라기 후기 포르투갈, 목이 긴 검룡 @stegosaur
+        - 다켄트루루스 | Dacentrurus | 쥐라기 후기 유럽 @stegosaur
+        - 헤스페로사우루스 | Hesperosaurus | 쥐라기 후기 북아메리카 @stegosaur
+        - 기간트스피노사우루스 | Gigantspinosaurus | 쥐라기 후기 중국, 어깨에 큰 가시 @stegosaur
+        - 화양고사우루스 | Huayangosaurus | 쥐라기 중기 중국 @stegosaur
+        - 충킹고사우루스 | Chungkingosaurus | 쥐라기 후기 중국 @stegosaur
+        - 렉소비사우루스 | Lexovisaurus | 쥐라기 중기 영국·프랑스 @stegosaur
+        - 로리카토사우루스 | Loricatosaurus | 쥐라기 중기 영국 @stegosaur
+        - 아드라티클리트 | Adratiklit | 쥐라기 중기 모로코 @stegosaur
+      + 노도사우루스류 | Nodosauridae | 꼬리 곤봉 없이 어깨 가시를 지닌 갑옷 공룡 @ankylosaur
+        - 노도사우루스 | Nodosaurus | 백악기 후기 북아메리카 @ankylosaur
+        - 보레알로펠타 | Borealopelta | 백악기 전기 캐나다, 미라처럼 보존된 화석 @ankylosaur
+        - 사우로펠타 | Sauropelta | 백악기 전기 북아메리카 @ankylosaur
+        - 에드몬토니아 | Edmontonia | 백악기 후기 북아메리카 @ankylosaur
+        - 판플로사우루스 | Panoplosaurus | 백악기 후기 캐나다 @ankylosaur
+        - 가스토니아 | Gastonia | 백악기 전기 북아메리카 @ankylosaur
+        - 폴라칸투스 | Polacanthus | 백악기 전기 영국 @ankylosaur
+        - 힐라에오사우루스 | Hylaeosaurus | 백악기 전기 영국 @ankylosaur
+        - 실비사우루스 | Silvisaurus | 백악기 전기 북아메리카 @ankylosaur
+        - 스트루티오사우루스 | Struthiosaurus | 백악기 후기 유럽 @ankylosaur
+        - 쿤바라사우루스 | Kunbarrasaurus | 백악기 전기 오스트레일리아 @ankylosaur
+        - 민미 | Minmi | 백악기 전기 오스트레일리아 @ankylosaur
+      + 안킬로사우루스과 | Ankylosauridae | 꼬리 끝에 뼈 곤봉을 단 갑옷 공룡 @ankylosaur
+        - 안킬로사우루스 | Ankylosaurus | 백악기 후기 북아메리카 @ankylosaur
+        - 에우오플로케팔루스 | Euoplocephalus | 백악기 후기 캐나다 @ankylosaur
+        - 사이카니아 | Saichania | 백악기 후기 몽골 @ankylosaur
+        - 피나코사우루스 | Pinacosaurus | 백악기 후기 몽골·중국 @ankylosaur
+        - 타르키아 | Tarchia | 백악기 후기 몽골 @ankylosaur
+        - 미노타우라사우루스 | Minotaurasaurus | 백악기 후기 몽골 @ankylosaur
+        - 탈라루루스 | Talarurus | 백악기 후기 몽골 @ankylosaur
+        - 주울 | Zuul | 백악기 후기 북아메리카 @ankylosaur
+        - 스콜로사우루스 | Scolosaurus | 백악기 후기 캐나다 @ankylosaur
+        - 아노도돈토사우루스 | Anodontosaurus | 백악기 후기 캐나다 @ankylosaur
+        - 고비사우루스 | Gobisaurus | 백악기 후기 중국 @ankylosaur
+        - 크리크톤펠타 | Crichtonpelta | 백악기 후기 중국 @ankylosaur
+        - 아카이나케팔루스 | Akainacephalus | 백악기 후기 북아메리카 @ankylosaur
+        - 지아펠타 | Ziapelta | 백악기 후기 북아메리카 @ankylosaur
+    + 각각류 | Marginocephalia | 머리 뒤에 프릴이나 두꺼운 둥근 뼈가 있는 공룡 @ceratopsian
+      + 초기 각룡류 | Early Ceratopsians | 프시타코사우루스와 프로토케라톱스 같은 작은 각룡류 @ceratopsian
+        - 프시타코사우루스 | Psittacosaurus | 백악기 전기 아시아, 앵무새 같은 부리 @ceratopsian
+        - 인롱 | Yinlong | 쥐라기 후기 중국, 가장 이른 각룡류 가운데 하나 @ceratopsian
+        - 리아오케라톱스 | Liaoceratops | 백악기 전기 중국 @ceratopsian
+        - 아르카이오케라톱스 | Archaeoceratops | 백악기 전기 중국 @ceratopsian
+        - 레프토케라톱스 | Leptoceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 프로토케라톱스 | Protoceratops | 백악기 후기 몽골 @ceratopsian
+        - 바가케라톱스 | Bagaceratops | 백악기 후기 몽골 @ceratopsian
+        - 몬타노케라톱스 | Montanoceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 주니케라톱스 | Zuniceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 코리아케라톱스 | Koreaceratops | 백악기 전기 한국 @ceratopsian
+        - 아퀼롭스 | Aquilops | 백악기 전기 북아메리카 @ceratopsian
+        - 그라킬리케라톱스 | Graciliceratops | 백악기 후기 몽골 @ceratopsian
+        - 우다노케라톱스 | Udanoceratops | 백악기 후기 몽골 @ceratopsian
+        - 아우로라케라톱스 | Auroraceratops | 백악기 전기 중국 @ceratopsian
+      + 켄트로사우루스아과 | Centrosaurinae | 코뿔이 크고 프릴이 짧은 각룡류 @ceratopsian
+        - 센트로사우루스 | Centrosaurus | 백악기 후기 캐나다 @ceratopsian
+        - 스티라코사우루스 | Styracosaurus | 백악기 후기 캐나다, 프릴에 긴 가시 @ceratopsian
+        - 파키리노사우루스 | Pachyrhinosaurus | 백악기 후기 북아메리카, 코 위에 두꺼운 혹 @ceratopsian
+        - 에이니오사우루스 | Einiosaurus | 백악기 후기 북아메리카 @ceratopsian
+        - 아켈로우사우루스 | Achelousaurus | 백악기 후기 북아메리카 @ceratopsian
+        - 알베르타케라톱스 | Albertaceratops | 백악기 후기 캐나다 @ceratopsian
+        - 스피노프스 | Spinops | 백악기 후기 캐나다 @ceratopsian
+        - 디아블로케라톱스 | Diabloceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 코로노사우루스 | Coronosaurus | 백악기 후기 캐나다 @ceratopsian
+        - 루베오사우루스 | Rubeosaurus | 백악기 후기 북아메리카 @ceratopsian
+        - 시노케라톱스 | Sinoceratops | 백악기 후기 중국 @ceratopsian
+        - 웬디케라톱스 | Wendiceratops | 백악기 후기 캐나다 @ceratopsian
+        - 크세노케라톱스 | Xenoceratops | 백악기 후기 캐나다 @ceratopsian
+        - 마카이로케라톱스 | Machairoceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 메두사케라톱스 | Medusaceratops | 백악기 후기 북아메리카 @ceratopsian
+      + 카스모사우루스아과 | Chasmosaurinae | 눈 위의 뿔과 긴 프릴을 지닌 각룡류 @ceratopsian
+        - 트리케라톱스 | Triceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 토로사우루스 | Torosaurus | 백악기 후기 북아메리카 @ceratopsian
+        - 카스모사우루스 | Chasmosaurus | 백악기 후기 캐나다 @ceratopsian
+        - 펜타케라톱스 | Pentaceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 코아후일라케라톱스 | Coahuilaceratops | 백악기 후기 멕시코 @ceratopsian
+        - 우타케라톱스 | Utahceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 코스모케라톱스 | Kosmoceratops | 백악기 후기 북아메리카, 뿔이 가장 많은 공룡 @ceratopsian
+        - 아구자케라톱스 | Agujaceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 아리노케라톱스 | Arrhinoceratops | 백악기 후기 캐나다 @ceratopsian
+        - 메르쿠리케라톱스 | Mercuriceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 레갈리케라톱스 | Regaliceratops | 백악기 후기 캐나다 @ceratopsian
+        - 오조케라톱스 | Ojoceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 네도케라톱스 | Nedoceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 티타노케라톱스 | Titanoceratops | 백악기 후기 북아메리카 @ceratopsian
+        - 안키케라톱스 | Anchiceratops | 백악기 후기 캐나다 @ceratopsian
+      + 후두류 | Pachycephalosauria | 정수리 뼈가 둥글고 두꺼운 공룡 @pachy
+        - 파키케팔로사우루스 | Pachycephalosaurus | 백악기 후기 북아메리카 @pachy
+        - 스티기몰로크 | Stygimoloch | 백악기 후기 북아메리카 @pachy
+        - 드라코렉스 | Dracorex | 백악기 후기 북아메리카 @pachy
+        - 스테고케라스 | Stegoceras | 백악기 후기 북아메리카 @pachy
+        - 호말로케팔레 | Homalocephale | 백악기 후기 몽골 @pachy
+        - 프레노케팔레 | Prenocephale | 백악기 후기 몽골 @pachy
+        - 고요케팔레 | Goyocephale | 백악기 후기 몽골 @pachy
+        - 완나노사우루스 | Wannanosaurus | 백악기 후기 중국 @pachy
+        - 콜레피오케팔레 | Colepiocephale | 백악기 후기 캐나다 @pachy
+        - 스파이로톨루스 | Sphaerotholus | 백악기 후기 북아메리카 @pachy
+        - 한스수에시아 | Hanssuesia | 백악기 후기 북아메리카 @pachy
+        - 자바케팔레 | Zavacephale | 백악기 전기 몽골 @pachy
+    + 조각류 | Ornithopoda | 부리와 씹는 이빨을 가진 초식 공룡 @ornithopod
+      + 초기 조각류 | Early Ornithopods | 작고 날쌘 원시 조각류 @ornithopod
+        - 힙실로포돈 | Hypsilophodon | 백악기 전기 영국 @ornithopod
+        - 오로드로메우스 | Orodromeus | 백악기 후기 북아메리카 @ornithopod
+        - 테스켈로사우루스 | Thescelosaurus | 백악기 후기 북아메리카 @ornithopod
+        - 드리오사우루스 | Dryosaurus | 쥐라기 후기 북아메리카 @ornithopod
+        - 가스파리니사우라 | Gasparinisaura | 백악기 후기 아르헨티나 @ornithopod
+        - 레엘리나사우라 | Leaellynasaura | 백악기 전기 오스트레일리아, 극지의 공룡 @ornithopod
+        - 오릭토드로메우스 | Oryctodromeus | 백악기 후기 북아메리카, 굴을 판 공룡 @ornithopod
+        - 제홀로사우루스 | Jeholosaurus | 백악기 전기 중국 @ornithopod
+        - 하야 | Haya | 백악기 후기 몽골 @ornithopod
+        - 텐온토사우루스 | Tenontosaurus | 백악기 전기 북아메리카 @ornithopod
+        - 무타부라사우루스 | Muttaburrasaurus | 백악기 전기 오스트레일리아 @ornithopod
+        - 캄프토사우루스 | Camptosaurus | 쥐라기 후기 북아메리카 @ornithopod
+        - 탈렌카우엔 | Talenkauen | 백악기 후기 아르헨티나 @ornithopod
+        - 파르크소사우루스 | Parksosaurus | 백악기 후기 캐나다 @ornithopod
+        - 코리아노사우루스 | Koreanosaurus | 백악기 후기 한국 @ornithopod
+      + 이구아노돈류 | Iguanodontia | 엄지에 뾰족한 발톱이 있는 큰 조각류 @ornithopod
+        - 이구아노돈 | Iguanodon | 백악기 전기 유럽, 두 번째로 이름이 붙은 공룡 @ornithopod
+        - 만텔리사우루스 | Mantellisaurus | 백악기 전기 유럽 @ornithopod
+        - 오우라노사우루스 | Ouranosaurus | 백악기 전기 니제르, 등에 돛 @ornithopod
+        - 알티리누스 | Altirhinus | 백악기 전기 몽골 @ornithopod
+        - 프로바크트로사우루스 | Probactrosaurus | 백악기 전기 중국 @ornithopod
+        - 바릴리움 | Barilium | 백악기 전기 영국 @ornithopod
+        - 히프셀로스피누스 | Hypselospinus | 백악기 전기 영국 @ornithopod
+        - 진저우사우루스 | Jinzhousaurus | 백악기 전기 중국 @ornithopod
+        - 이구아나콜로수스 | Iguanacolossus | 백악기 전기 북아메리카 @ornithopod
+        - 에오람베아 | Eolambia | 백악기 후기 북아메리카 @ornithopod
+        - 프로토하드로스 | Protohadros | 백악기 후기 북아메리카 @ornithopod
+        - 텔마토사우루스 | Telmatosaurus | 백악기 후기 루마니아 @hadrosaur
+        - 바크트로사우루스 | Bactrosaurus | 백악기 후기 중국 @hadrosaur
+      + 하드로사우루스아과 | Saurolophinae | 볏이 작거나 없는 오리주둥이 공룡 @hadrosaur
+        - 하드로사우루스 | Hadrosaurus | 백악기 후기 북아메리카, 처음 거의 온전히 발굴된 공룡 @hadrosaur
+        - 에드몬토사우루스 | Edmontosaurus | 백악기 후기 북아메리카 @hadrosaur
+        - 마이아사우라 | Maiasaura | 백악기 후기 북아메리카, 착한 엄마 도마뱀 @hadrosaur
+        - 브라킬로포사우루스 | Brachylophosaurus | 백악기 후기 북아메리카 @hadrosaur
+        - 그리포사우루스 | Gryposaurus | 백악기 후기 북아메리카 @hadrosaur
+        - 사우롤로푸스 | Saurolophus | 백악기 후기 캐나다·몽골 @hadrosaur
+        - 샨퉁고사우루스 | Shantungosaurus | 백악기 후기 중국, 가장 큰 조각류 @hadrosaur
+        - 프로사우롤로푸스 | Prosaurolophus | 백악기 후기 캐나다 @hadrosaur
+        - 크리토사우루스 | Kritosaurus | 백악기 후기 북아메리카 @hadrosaur
+        - 카무이사우루스 | Kamuysaurus | 백악기 후기 일본 @hadrosaur
+        - 우그루나알룩 | Ugrunaaluk | 백악기 후기 알래스카 @hadrosaur
+        - 아크리스타부스 | Acristavus | 백악기 후기 북아메리카 @hadrosaur
+        - 나아시바이토사우루스 | Naashoibitosaurus | 백악기 후기 북아메리카 @hadrosaur
+        - 케르베로사우루스 | Kerberosaurus | 백악기 후기 러시아 @hadrosaur
+      + 람베오사우루스아과 | Lambeosaurinae | 머리에 속이 빈 볏이 있는 오리주둥이 공룡 @hadrosaur
+        - 파라사우롤로푸스 | Parasaurolophus | 백악기 후기 북아메리카, 긴 관 모양 볏 @hadrosaur
+        - 람베오사우루스 | Lambeosaurus | 백악기 후기 캐나다 @hadrosaur
+        - 코리토사우루스 | Corythosaurus | 백악기 후기 캐나다, 투구 모양 볏 @hadrosaur
+        - 히파크로사우루스 | Hypacrosaurus | 백악기 후기 북아메리카 @hadrosaur
+        - 올로로티탄 | Olorotitan | 백악기 후기 러시아 @hadrosaur
+        - 친타오사우루스 | Tsintaosaurus | 백악기 후기 중국 @hadrosaur
+        - 니포노사우루스 | Nipponosaurus | 백악기 후기 사할린 @hadrosaur
+        - 아랄로사우루스 | Aralosaurus | 백악기 후기 카자흐스탄 @hadrosaur
+        - 차라노사우루스 | Charonosaurus | 백악기 후기 중국 @hadrosaur
+        - 아무로사우루스 | Amurosaurus | 백악기 후기 러시아 @hadrosaur
+        - 벨라프론스 | Velafrons | 백악기 후기 멕시코 @hadrosaur
+        - 사할리야니아 | Sahaliyania | 백악기 후기 중국 @hadrosaur
+        - 아레니사우루스 | Arenysaurus | 백악기 후기 스페인 @hadrosaur
+        - 마그나파울리아 | Magnapaulia | 백악기 후기 멕시코 @hadrosaur

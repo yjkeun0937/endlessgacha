@@ -15,6 +15,8 @@
 @name 가축 동물
 @en Domestic Animals
 @desc 사람이 길들여 함께 살아온 동물들. 개는 FCI 그룹과 섹션, 그 밖의 가축은 품종 무리로 나눴다.
+@order 1
+@style livestock
 @flavor 늑대가 개가 되고, 들소가 소가 되기까지 만 년. 그동안 사람은 동물을 고르고, 동물은 사람을 골랐다.
 
 + 가축 동물 | Domestic Animals | 사람이 길들인 동물 전체 @dog

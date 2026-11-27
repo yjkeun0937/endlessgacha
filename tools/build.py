@@ -28,11 +28,8 @@ OUT_FONTS = ROOT / "assets" / "fonts"
 MAX_GROUP = 20
 RARITY_SHARE = {3: 0.03, 2: 0.10}  # 나머지는 1성
 
-# 테스트용 복제 계통: (원본 id, 새 id, 이름 접미어, 영문 접미어)
-CLONES = [
-    ("livestock", "livestock_b", " β", " β"),
-    ("livestock", "livestock_c", " γ", " γ"),
-]
+# 테스트용 복제 계통: (원본 id, 새 id, 이름 접미어, 영문 접미어). v0.6에서 우주·세계 지리·공룡이 들어와 없앴다.
+CLONES = []
 
 KIND_KO = {
     "dog": "개", "cat": "고양이", "horse": "말", "donkey": "당나귀·노새", "cow": "소",
@@ -145,6 +142,7 @@ def build_lineage(meta, root):
         cards[ci]["s"] = 3 if j < n3 else 2 if j < n3 + n2 else 1
 
     # 카드 글 (시제품: 원본 데이터로 만든 짧은 문장)
+    style = meta.get("style", "livestock")
     for c in cards:
         kind_ko = KIND_KO.get(c["kind"], "가축")
         gname = groups[c["g"]]["n"]
@@ -157,7 +155,12 @@ def build_lineage(meta, root):
             ]
         else:
             origin = c["i"]
-            sent = f"{gname}에 속하는 {kind_ko} 품종." if not origin else f"{origin} 원산의 {kind_ko} 품종."
+            if style == "livestock":
+                sent = f"{gname}에 속하는 {kind_ko} 품종." if not origin else f"{origin} 원산의 {kind_ko} 품종."
+            elif style == "dino":
+                sent = f"{origin}에 살았던 {gname}의 공룡." if origin else f"{gname}의 공룡."
+            else:  # space, world: 정보 칸이 곧 설명 문장
+                sent = f"{origin}." if origin else f"‘{gname}’ 그룹의 카드."
             c["t"] = [
                 sent,
                 "분류: " + " › ".join(c["path"]) + ".",
@@ -168,6 +171,7 @@ def build_lineage(meta, root):
     return {
         "id": meta["id"], "name": meta["name"], "en": meta.get("en", ""),
         "desc": meta.get("desc", ""), "flavor": meta.get("flavor", ""),
+        "order": int(meta.get("order", 99)),
         "groups": groups, "cards": cards,
     }
 
@@ -280,7 +284,7 @@ def main():
         built[new_id] = clone_lineage(built[base_id], new_id, suf, en_suf)
 
     index = []
-    for lid, lin in built.items():
+    for lid, lin in sorted(built.items(), key=lambda kv: (kv[1].get("order", 99), kv[0])):
         for c in lin["cards"]:
             c.pop("kind", None)
         for g in lin["groups"]:

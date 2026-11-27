@@ -1,6 +1,6 @@
 // 게임 규칙 상수 (기획서 '재화', '성급과 조각', '뽑기 시스템')
 
-export const VERSION = '0.5';
+export const VERSION = '0.6';
 
 // 골드코인: 0.01 단위 정수로 다룬다. 10초당 1개 = 0.1초당 0.01(=1 단위)
 export const COIN_UNIT = 100;          // 코인 1개 = 100 단위

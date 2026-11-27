@@ -162,7 +162,8 @@ test('v0.3: 계통수 노드는 같은 크기이고 서로 겹치지 않는다 (
   const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
   const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
   assert.ok(big.normalCount > 3800 && big.groups.every((g) => g.cards.length <= 20));
-  for (const L of [prepareLineage(base), big]) {
+  const more = ['space', 'world', 'dinosaurs'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
+  for (const L of [prepareLineage(base), big, ...more]) {
     const { pos } = worldLayout(L);
     const corners = (p) => {
       const c = Math.cos(p.a), s = Math.sin(p.a);
@@ -186,7 +187,8 @@ test('v0.5: 연결선의 호는 짧은 쪽으로 돌고, 같은 단계의 다른
   const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
   const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
   const TAU = Math.PI * 2, mod = (a) => ((a % TAU) + TAU) % TAU;
-  for (const L of [prepareLineage(base), big]) {
+  const more = ['space', 'world', 'dinosaurs'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
+  for (const L of [prepareLineage(base), big, ...more]) {
     const lay = worldLayout(L);
     const { arcs } = edgePath(L, lay);
     // 부모마다 호가 덮는 각도 구간 [s, s+len]
@@ -205,5 +207,23 @@ test('v0.5: 연결선의 호는 짧은 쪽으로 돌고, 같은 단계의 다른
       const hit = mod(b.s - a.s) < a.len - 1e-6 || mod(a.s - b.s) < b.len - 1e-6;
       assert.ok(!hit, `${L.id}: 단계 ${a.depth}의 호가 겹친다`);
     }
+  }
+});
+
+test('v0.6: 부모 그룹은 자식 그룹 배치의 가운데에 있고, 자식이 하나면 연결선이 곧다', async () => {
+  const { worldLayout, edgePath, angles } = await import('../js/ui/world.js');
+  const { makeBigTest } = await import('../js/core/synthetic.js');
+  const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
+  const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
+  const more = ['space', 'world', 'dinosaurs'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
+  for (const L of [prepareLineage(base), big, ...more]) {
+    const ang = angles(L);
+    for (const g of L.groups) {
+      if (!g.children.length || g.parent < 0) continue;
+      const mid = (ang[g.children[0]] + ang[g.children[g.children.length - 1]]) / 2;
+      assert.ok(Math.abs(ang[L.groups.indexOf(g)] - mid) < 1e-9);
+    }
+    const { arcs } = edgePath(L, worldLayout(L));
+    for (const { parent, da } of arcs) if (L.groups[parent].children.length === 1) assert.ok(Math.abs(da) < 1e-6, `${L.id}: 자식 하나인 연결선이 꺾임`);
   }
 });

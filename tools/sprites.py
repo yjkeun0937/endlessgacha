@@ -632,6 +632,8 @@ DRAW = {
     "goose": draw_goose, "turkey": draw_turkey, "quail": draw_quail, "pigeon": draw_pigeon,
     "fish": draw_fish, "bee": draw_bee, "silkworm": draw_silkworm,
 }
+from sprites_extra import EXTRA  # noqa: E402  v0.6: 우주·세계 지리·공룡
+DRAW.update(EXTRA)
 
 BG = (250, 250, 247)
 

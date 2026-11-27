@@ -1,0 +1,338 @@
+# 세계 지리 계통: 인구 100만 명 이상 도시 (도시 자체 인구 기준, 대략)
+# 형식: 국가 ISO2 | 최상위 행정구역 코드(countries-states-cities-database의 iso2) | 한국명 | 영문명
+# 같은 나라의 최상위 행정구역과 한국명이 같은 도시(서울특별시, 베를린 등)는 만들 때 자동으로 뺀다.
+# v0.6에서 알려진 자료로 직접 고른 목록이라 다시 확인이 필요하다.
+# 중국
+CN | GD | 광저우 | Guangzhou
+CN | GD | 선전 | Shenzhen
+CN | GD | 둥관 | Dongguan
+CN | GD | 포산 | Foshan
+CN | GD | 산터우 | Shantou
+CN | GD | 후이저우 | Huizhou
+CN | GD | 중산 | Zhongshan
+CN | GD | 주하이 | Zhuhai
+CN | GD | 장먼 | Jiangmen
+CN | GD | 잔장 | Zhanjiang
+CN | SC | 청두 | Chengdu
+CN | SC | 몐양 | Mianyang
+CN | HB | 우한 | Wuhan
+CN | HB | 샹양 | Xiangyang
+CN | HB | 이창 | Yichang
+CN | ZJ | 항저우 | Hangzhou
+CN | ZJ | 닝보 | Ningbo
+CN | ZJ | 원저우 | Wenzhou
+CN | ZJ | 사오싱 | Shaoxing
+CN | ZJ | 타이저우 | Taizhou (Zhejiang)
+CN | ZJ | 진화 | Jinhua
+CN | JS | 난징 | Nanjing
+CN | JS | 쑤저우 | Suzhou
+CN | JS | 우시 | Wuxi
+CN | JS | 창저우 | Changzhou
+CN | JS | 쉬저우 | Xuzhou
+CN | JS | 난퉁 | Nantong
+CN | JS | 양저우 | Yangzhou
+CN | JS | 화이안 | Huai'an
+CN | JS | 옌청 | Yancheng
+CN | SD | 지난 | Jinan
+CN | SD | 칭다오 | Qingdao
+CN | SD | 옌타이 | Yantai
+CN | SD | 웨이팡 | Weifang
+CN | SD | 쯔보 | Zibo
+CN | SD | 린이 | Linyi
+CN | SD | 지닝 | Jining
+CN | SD | 타이안 | Tai'an
+CN | HA | 정저우 | Zhengzhou
+CN | HA | 뤄양 | Luoyang
+CN | HA | 난양 | Nanyang
+CN | HA | 신샹 | Xinxiang
+CN | HN | 창사 | Changsha
+CN | HN | 헝양 | Hengyang
+CN | HN | 주저우 | Zhuzhou
+CN | HE | 스자좡 | Shijiazhuang
+CN | HE | 탕산 | Tangshan
+CN | HE | 바오딩 | Baoding
+CN | HE | 한단 | Handan
+CN | SX | 타이위안 | Taiyuan
+CN | SX | 다퉁 | Datong
+CN | NM | 후허하오터 | Hohhot
+CN | NM | 바오터우 | Baotou
+CN | LN | 선양 | Shenyang
+CN | LN | 다롄 | Dalian
+CN | LN | 안산 | Anshan
+CN | LN | 푸순 | Fushun
+CN | JL | 창춘 | Changchun
+CN | JL | 지린시 | Jilin City
+CN | HL | 하얼빈 | Harbin
+CN | HL | 치치하얼 | Qiqihar
+CN | HL | 다칭 | Daqing
+CN | AH | 허페이 | Hefei
+CN | AH | 우후 | Wuhu
+CN | AH | 화이난 | Huainan
+CN | FJ | 푸저우 | Fuzhou
+CN | FJ | 샤먼 | Xiamen
+CN | FJ | 취안저우 | Quanzhou
+CN | JX | 난창 | Nanchang
+CN | JX | 간저우 | Ganzhou
+CN | GX | 난닝 | Nanning
+CN | GX | 류저우 | Liuzhou
+CN | GX | 구이린 | Guilin
+CN | HI | 하이커우 | Haikou
+CN | GZ | 구이양 | Guiyang
+CN | GZ | 쭌이 | Zunyi
+CN | YN | 쿤밍 | Kunming
+CN | SN | 시안 | Xi'an
+CN | GS | 란저우 | Lanzhou
+CN | QH | 시닝 | Xining
+CN | NX | 인촨 | Yinchuan
+CN | XJ | 우루무치 | Ürümqi
+# 인도
+IN | MH | 뭄바이 | Mumbai
+IN | MH | 푸네 | Pune
+IN | MH | 나그푸르 | Nagpur
+IN | MH | 나시크 | Nashik
+IN | MH | 타네 | Thane
+IN | MH | 핌프리친치와드 | Pimpri-Chinchwad
+IN | MH | 칼리안돔비블리 | Kalyan-Dombivli
+IN | MH | 바사이비라르 | Vasai-Virar
+IN | MH | 나비뭄바이 | Navi Mumbai
+IN | MH | 아우랑가바드 | Aurangabad
+IN | KA | 벵갈루루 | Bengaluru
+IN | TG | 하이데라바드 | Hyderabad
+IN | TN | 첸나이 | Chennai
+IN | TN | 코임바토르 | Coimbatore
+IN | TN | 마두라이 | Madurai
+IN | WB | 콜카타 | Kolkata
+IN | WB | 하우라 | Howrah
+IN | GJ | 아마다바드 | Ahmedabad
+IN | GJ | 수라트 | Surat
+IN | GJ | 바도다라 | Vadodara
+IN | GJ | 라지코트 | Rajkot
+IN | RJ | 자이푸르 | Jaipur
+IN | RJ | 조드푸르 | Jodhpur
+IN | RJ | 코타 | Kota
+IN | UP | 러크나우 | Lucknow
+IN | UP | 칸푸르 | Kanpur
+IN | UP | 가지아바드 | Ghaziabad
+IN | UP | 아그라 | Agra
+IN | UP | 메루트 | Meerut
+IN | UP | 바라나시 | Varanasi
+IN | UP | 프라야그라지 | Prayagraj
+IN | MP | 인도르 | Indore
+IN | MP | 보팔 | Bhopal
+IN | MP | 자발푸르 | Jabalpur
+IN | MP | 괄리오르 | Gwalior
+IN | BR | 파트나 | Patna
+IN | PB | 루디아나 | Ludhiana
+IN | PB | 암리차르 | Amritsar
+IN | AP | 비샤카파트남 | Visakhapatnam
+IN | AP | 비자야와다 | Vijayawada
+IN | JH | 란치 | Ranchi
+IN | JH | 담바드 | Dhanbad
+IN | CT | 라이푸르 | Raipur
+IN | HR | 파리다바드 | Faridabad
+IN | JK | 스리나가르 | Srinagar
+IN | KL | 코치 | Kochi
+# 미국
+US | NY | 뉴욕시 | New York City
+US | CA | 로스앤젤레스 | Los Angeles
+US | IL | 시카고 | Chicago
+US | TX | 휴스턴 | Houston
+US | AZ | 피닉스 | Phoenix
+US | PA | 필라델피아 | Philadelphia
+US | TX | 샌안토니오 | San Antonio
+US | CA | 샌디에이고 | San Diego
+US | TX | 댈러스 | Dallas
+# 캐나다
+CA | ON | 토론토 | Toronto
+CA | QC | 몬트리올 | Montreal
+CA | AB | 캘거리 | Calgary
+CA | ON | 오타와 | Ottawa
+CA | AB | 에드먼턴 | Edmonton
+# 멕시코
+MX | JAL | 과달라하라 | Guadalajara
+MX | NLE | 몬테레이 | Monterrey
+MX | PUE | 푸에블라 | Puebla
+MX | BCN | 티후아나 | Tijuana
+MX | GUA | 레온 | León
+MX | CHH | 시우다드후아레스 | Ciudad Juárez
+MX | JAL | 사포판 | Zapopan
+MX | MEX | 에카테펙 | Ecatepec de Morelos
+MX | YUC | 메리다 | Mérida
+# 브라질
+BR | SP | 상파울루 | São Paulo
+BR | RJ | 리우데자네이루 | Rio de Janeiro
+BR | DF | 브라질리아 | Brasília
+BR | BA | 살바도르 | Salvador
+BR | CE | 포르탈레자 | Fortaleza
+BR | MG | 벨루오리존치 | Belo Horizonte
+BR | AM | 마나우스 | Manaus
+BR | PR | 쿠리치바 | Curitiba
+BR | PE | 헤시피 | Recife
+BR | GO | 고이아니아 | Goiânia
+BR | PA | 벨렝 | Belém
+BR | RS | 포르투알레그리 | Porto Alegre
+BR | SP | 과룰류스 | Guarulhos
+BR | SP | 캄피나스 | Campinas
+BR | MA | 상루이스 | São Luís
+# 남아메리카
+AR | S | 로사리오 | Rosario
+CO | DC | 보고타 | Bogotá
+CO | ANT | 메데인 | Medellín
+CO | VAC | 칼리 | Cali
+CO | ATL | 바랑키야 | Barranquilla
+CO | BOL | 카르타헤나 | Cartagena
+VE | A | 카라카스 | Caracas
+VE | V | 마라카이보 | Maracaibo
+VE | G | 발렌시아 | Valencia
+VE | K | 바르키시메토 | Barquisimeto
+EC | G | 과야킬 | Guayaquil
+EC | P | 키토 | Quito
+BO | S | 산타크루스데라시에라 | Santa Cruz de la Sierra
+BO | L | 엘알토 | El Alto
+CL | RM | 산티아고 | Santiago
+PE | LMA | 리마 | Lima
+# 중앙아메리카·카리브
+GT | 01 | 과테말라시티 | Guatemala City
+HN | FM | 테구시갈파 | Tegucigalpa
+HT | OU | 포르토프랭스 | Port-au-Prince
+DO | 40 | 산토도밍고 | Santo Domingo
+CU | 03 | 아바나 | Havana
+# 유럽
+GB | ENG | 런던 | London
+GB | ENG | 버밍엄 | Birmingham
+DE | BY | 뮌헨 | Munich
+DE | NW | 쾰른 | Cologne
+FR | IDF | 파리 | Paris
+ES | CT | 바르셀로나 | Barcelona
+IT | 62 | 로마 | Rome
+IT | 25 | 밀라노 | Milan
+IT | 72 | 나폴리 | Naples
+PL | 14 | 바르샤바 | Warsaw
+UA | 12 | 드니프로 | Dnipro
+UA | 63 | 하르키우 | Kharkiv
+UA | 51 | 오데사 | Odesa
+# 러시아
+RU | NVS | 노보시비르스크 | Novosibirsk
+RU | SVE | 예카테린부르크 | Yekaterinburg
+RU | TA | 카잔 | Kazan
+RU | NIZ | 니즈니노브고로드 | Nizhny Novgorod
+RU | CHE | 첼랴빈스크 | Chelyabinsk
+RU | KYA | 크라스노야르스크 | Krasnoyarsk
+RU | SAM | 사마라 | Samara
+RU | BA | 우파 | Ufa
+RU | ROS | 로스토프나도누 | Rostov-on-Don
+RU | OMS | 옴스크 | Omsk
+RU | KDA | 크라스노다르 | Krasnodar
+RU | VOR | 보로네시 | Voronezh
+RU | PER | 페름 | Perm
+RU | VGG | 볼고그라드 | Volgograd
+# 일본
+JP | 14 | 요코하마 | Yokohama
+JP | 27 | 오사카 | Osaka
+JP | 23 | 나고야 | Nagoya
+JP | 01 | 삿포로 | Sapporo
+JP | 28 | 고베 | Kobe
+JP | 26 | 교토 | Kyoto
+JP | 40 | 후쿠오카 | Fukuoka
+JP | 14 | 가와사키 | Kawasaki
+JP | 11 | 사이타마 | Saitama
+JP | 34 | 히로시마 | Hiroshima
+JP | 04 | 센다이 | Sendai
+# 한국
+KR | 41 | 수원 | Suwon
+KR | 41 | 용인 | Yongin
+KR | 41 | 고양 | Goyang
+KR | 41 | 화성 | Hwaseong
+KR | 48 | 창원 | Changwon
+# 동남아시아
+ID | JI | 수라바야 | Surabaya
+ID | JB | 반둥 | Bandung
+ID | SU | 메단 | Medan
+ID | JB | 브카시 | Bekasi
+ID | BT | 탕에랑 | Tangerang
+ID | JB | 데폭 | Depok
+ID | JT | 스마랑 | Semarang
+ID | SS | 팔렘방 | Palembang
+ID | SN | 마카사르 | Makassar
+ID | BT | 남탕에랑 | South Tangerang
+ID | JB | 보고르 | Bogor
+ID | KR | 바탐 | Batam
+ID | RI | 페칸바루 | Pekanbaru
+PH | 00 | 케손시티 | Quezon City
+PH | 00 | 마닐라 | Manila
+PH | 00 | 칼로오칸 | Caloocan
+PH | 11 | 다바오시티 | Davao City
+VN | 49 | 껀터 | Can Tho
+# 남아시아·서아시아·중앙아시아
+PK | SD | 카라치 | Karachi
+PK | PB | 라호르 | Lahore
+PK | PB | 파이살라바드 | Faisalabad
+PK | PB | 라왈핀디 | Rawalpindi
+PK | PB | 구지란왈라 | Gujranwala
+PK | KP | 페샤와르 | Peshawar
+PK | PB | 물탄 | Multan
+PK | SD | 하이데라바드 | Hyderabad (Sindh)
+PK | BA | 퀘타 | Quetta
+BD | C | 다카 | Dhaka
+BD | B | 치타공 | Chittagong
+IR | 23 | 테헤란 | Tehran
+IR | 09 | 마슈하드 | Mashhad
+IR | 10 | 이스파한 | Isfahan
+IR | 30 | 카라지 | Karaj
+IR | 07 | 시라즈 | Shiraz
+IR | 03 | 타브리즈 | Tabriz
+IR | 25 | 곰 | Qom
+IR | 06 | 아흐바즈 | Ahvaz
+IR | 05 | 케르만샤 | Kermanshah
+IQ | BG | 바그다드 | Baghdad
+IQ | NI | 모술 | Mosul
+IQ | BA | 바스라 | Basra
+SA | 01 | 리야드 | Riyadh
+SA | 02 | 제다 | Jeddah
+SA | 02 | 메카 | Mecca
+SA | 03 | 메디나 | Medina
+SA | 04 | 담맘 | Dammam
+TR | 34 | 이스탄불 | Istanbul
+TR | 06 | 앙카라 | Ankara
+TR | 35 | 이즈미르 | İzmir
+AF | KAB | 카불 | Kabul
+UZ | TK | 타슈켄트 | Tashkent
+KZ | 75 | 알마티 | Almaty
+# 아프리카
+EG | C | 카이로 | Cairo
+EG | ALX | 알렉산드리아 | Alexandria
+EG | GZ | 기자 | Giza
+NG | OY | 이바단 | Ibadan
+NG | FC | 아부자 | Abuja
+NG | RI | 포트하커트 | Port Harcourt
+NG | ED | 베닌시티 | Benin City
+NG | BO | 마이두구리 | Maiduguri
+NG | LA | 라고스 | Lagos
+NG | KN | 카노 | Kano
+CD | HK | 루붐바시 | Lubumbashi
+CD | KE | 음부지마이 | Mbuji-Mayi
+CD | NK | 고마 | Goma
+SD | KH | 옴두르만 | Omdurman
+GH | AA | 아크라 | Accra
+GH | AH | 쿠마시 | Kumasi
+CM | CE | 야운데 | Yaoundé
+CM | LT | 두알라 | Douala
+ZA | GP | 요하네스버그 | Johannesburg
+ZA | WC | 케이프타운 | Cape Town
+ZA | KZN | 더반 | Durban
+ZA | GP | 프리토리아 | Pretoria
+MA | 06 | 카사블랑카 | Casablanca
+SO | BN | 모가디슈 | Mogadishu
+TG | M | 로메 | Lomé
+SL | W | 프리타운 | Freetown
+LR | MO | 몬로비아 | Monrovia
+BF | 03 | 와가두구 | Ouagadougou
+UG | C | 캄팔라 | Kampala
+KE | 30 | 나이로비 | Nairobi
+SN | DK | 다카르 | Dakar
+# 오세아니아
+AU | NSW | 시드니 | Sydney
+AU | VIC | 멜버른 | Melbourne
+AU | QLD | 브리즈번 | Brisbane
+AU | WA | 퍼스 | Perth
+AU | SA | 애들레이드 | Adelaide

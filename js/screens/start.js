@@ -4,10 +4,11 @@ import { toggleFullscreen } from '../ui/stage.js';
 
 export function logoSvg() {
   // 기획서 로고 가안: ∞를 크게 두고 두 고리 안에 '무'와 '한', '뽑기'는 오른쪽 위 곡선 바깥에 곡선을 따라 휘게.
+  // v0.6: 보기 상자를 ∞의 가운데(x=380) 기준 좌우 대칭으로 잡아 ∞가 화면 한가운데 오게 한다.
   // v0.2: '뽑기'를 곡선을 따라 한 글자만큼 오른쪽으로 옮기고, 그 왼쪽에 1·2·3성 색 카드 3장을 겹쳐 둔다.
   const card = (x, y, rot, line, tint) =>
     `<g class="mini-card" transform="rotate(${rot} ${x + 9.5} ${y + 27})"><rect x="${x}" y="${y}" width="19" height="27" rx="3.4" fill="${tint}" stroke="${line}" stroke-width="2.2"/><rect x="${x + 4}" y="${y + 7}" width="11" height="9.5" rx="1.6" fill="#fff" stroke="${line}" stroke-width="1" opacity=".9"/></g>`;
-  return svgEl(`<svg class="logo" viewBox="200 30 390 230" role="img" aria-label="무한뽑기">
+  return svgEl(`<svg class="logo" viewBox="170 30 420 230" role="img" aria-label="무한뽑기">
     <defs>
       <linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4C7BEA"/><stop offset="1" stop-color="#7A4FD8"/></linearGradient>
       <path id="arc" d="M445 92 C 490 74, 532 84, 552 112 S 574 150, 584 166"/>

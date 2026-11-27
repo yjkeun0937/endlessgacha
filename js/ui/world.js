@@ -19,7 +19,7 @@ const wrapPi = (a) => { a %= TAU; if (a > Math.PI) a -= TAU; if (a < -Math.PI) a
 const layoutCache = new WeakMap();
 
 // 각도: 잎 그룹마다 같은 몫, 자식이 있는 마디는 1을 더하고, 작은 가지도 최소 3몫을 받는다
-function angles(L) {
+export function angles(L) {
   const G = L.groups.length;
   const w = new Array(G).fill(0);
   const visit = (g) => {
@@ -29,14 +29,21 @@ function angles(L) {
   };
   visit(0);
   const ang = new Array(G).fill(0);
+  // v0.6: 자식 묶음을 부모 몫의 가운데에 두고, 부모 각도는 첫 자식과 마지막 자식 각도의 가운데로 한다.
+  // 아래에서 위로 한 번에 정해지므로(자식 각도가 먼저 정해진 뒤 부모) 되풀이 조정이 필요 없다.
+  // 자식이 하나면 부모와 자식의 각도가 같아 연결선이 곧게 이어진다.
   const assign = (g, a0, a1) => {
-    ang[g] = (a0 + a1) / 2;
-    let a = a0;
-    for (const c of L.groups[g].children) {
-      const span = ((a1 - a0) * w[c]) / w[g];
+    const ch = L.groups[g].children;
+    if (!ch.length) { ang[g] = (a0 + a1) / 2; return; }
+    const unit = (a1 - a0) / w[g];
+    const total = ch.reduce((s, c) => s + w[c], 0);
+    let a = a0 + ((w[g] - total) * unit) / 2;
+    for (const c of ch) {
+      const span = w[c] * unit;
       assign(c, a, a + span);
       a += span;
     }
+    ang[g] = (ang[ch[0]] + ang[ch[ch.length - 1]]) / 2;
   };
   assign(0, -Math.PI / 2, Math.PI * 1.5);
   return ang;

@@ -1,0 +1,979 @@
+# 무한뽑기 계통 원본: 우주
+#
+# 형식은 livestock.txt 와 같다. 우주 계통은 정보 칸이 카드 글의 첫 문장이 된다.
+# 구조는 기획서 '초기 데이터 후보 · 우주'를 따르되, '시작 계통 추천'의 우주(축소판)처럼
+# 번호만 있는 작은 위성은 빼고 이름 있는 대상 위주로 골랐다.
+# 한 대상은 계통 안에서 한 번만 나온다. 20광년 안의 별은 종류와 상관없이 '태양주변 항성계'에만 넣었다.
+# 그룹이 20장을 넘는 곳은 기준이 드러나는 이름(거리, 발견 시기, 가나다순 등)으로 나눴다.
+# v0.6에서 알려진 자료로 직접 만든 목록이라 이름·분류·수치를 다시 확인해야 한다.
+
+@id space
+@name 우주
+@en The Universe
+@order 2
+@style space
+@desc 태양계의 행성과 위성에서 별과 성운, 은하와 은하단까지. 태양계 → 태양주변 항성계 → 우리 은하 → 우주로 이어진다.
+@flavor 밤하늘의 빛 하나하나는 서로 다른 때에 길을 떠났다. 지금 보는 하늘은 여러 시대가 한 장에 찍힌 사진이다.
+
++ 우주 | The Universe | 관측할 수 있는 모든 것 @cosmos
+  - 우주 마이크로파 배경 | Cosmic Microwave Background | 빅뱅 약 38만 년 뒤 우주가 투명해질 때 남은 빛 @cosmos
+  - 우주 거대 구조 | Cosmic Web | 은하가 실처럼 이어지고 그 사이가 빈 우주의 큰 짜임 @cosmos
+  - 관측 가능한 우주 | Observable Universe | 빛이 우리에게 닿을 수 있는 반지름 약 465억 광년의 공간 @cosmos
+  + 우리 은하 | Milky Way | 태양이 속한 막대 나선 은하 @galaxy
+    - 은하 중심 | Galactic Center | 궁수자리 방향 약 2만 6천 광년 거리의 우리 은하 중심 @galaxy
+    - 오리온자리 팔 | Orion Arm | 태양이 자리한 작은 나선팔 @galaxy
+    - 궁수자리 팔 | Sagittarius Arm | 오리온자리 팔 안쪽의 나선팔 @galaxy
+    - 페르세우스자리 팔 | Perseus Arm | 오리온자리 팔 바깥쪽의 큰 나선팔 @galaxy
+    - 은하 헤일로 | Galactic Halo | 은하 원반을 둥글게 감싼 별과 암흑 물질의 공간 @galaxy
+    - 페르미 거품 | Fermi Bubbles | 은하 중심 위아래로 뻗은 감마선 거품 @galaxy
+    + 태양주변 항성계 | Solar Neighborhood | 태양에서 20광년 안의 항성계 @star
+      + 태양계 | Solar System | 태양과 그 둘레를 도는 천체들 @sun
+        - 태양 | Sun | 태양계의 중심인 노란 별, 지름은 지구의 109배 @sun
+        - 수성 | Mercury | 태양에 가장 가까운 행성 @planet
+        - 금성 | Venus | 두꺼운 이산화탄소 대기로 뒤덮인 가장 뜨거운 행성 @planet
+        - 오르트 구름 | Oort Cloud | 태양계를 공 모양으로 감싼 얼음 천체의 구름 @comet
+        - 오우무아무아 | ʻOumuamua | 처음 발견된 성간 천체 (2017년) @asteroid
+        - 보리소프 혜성 | 2I/Borisov | 두 번째 성간 천체이자 첫 성간 혜성 (2019년) @comet
+        - 3I/아틀라스 | 3I/ATLAS | 세 번째로 발견된 성간 천체 (2025년) @comet
+        + 지구계 | Earth System | 지구와 그 위성 @planet
+          - 지구 | Earth | 생명이 사는 것으로 알려진 유일한 행성 @planet
+          - 달 | Moon | 지구의 유일한 자연 위성 @moon
+          - 카모오알레와 | Kamoʻoalewa | 지구와 함께 태양을 도는 준위성 소행성 @asteroid
+        + 화성계 | Mars System | 붉은 행성과 두 위성 @planet
+          - 화성 | Mars | 산화철 먼지로 붉게 보이는 행성 @planet
+          - 포보스 | Phobos | 화성에 점점 가까워지는 안쪽 위성 @moon
+          - 데이모스 | Deimos | 화성의 작은 바깥쪽 위성 @moon
+        + 목성계 | Jupiter System | 가장 큰 행성과 그 위성들 @planet
+          - 목성 | Jupiter | 태양계에서 가장 큰 가스 행성 @planet
+          - 이오 | Io | 화산 활동이 가장 활발한 갈릴레이 위성 @moon
+          - 유로파 | Europa | 얼음 껍질 아래 바다가 있다고 여겨지는 갈릴레이 위성 @moon
+          - 가니메데 | Ganymede | 태양계에서 가장 큰 위성 @moon
+          - 칼리스토 | Callisto | 충돌구로 뒤덮인 갈릴레이 위성 @moon
+          - 아말테아 | Amalthea | 목성의 붉은 안쪽 위성 @moon
+          - 테베 | Thebe | 목성의 안쪽 위성 @moon
+          - 아드라스테아 | Adrastea | 목성 고리 안을 도는 작은 위성 @moon
+          - 메티스 | Metis | 목성에 가장 가까운 위성 @moon
+          - 목성의 고리 | Rings of Jupiter | 먼지로 된 희미한 고리 @ring
+          + 목성의 순행 불규칙 위성 | Jupiter's Prograde Irregular Moons | 목성이 도는 방향으로 멀리 도는 작은 위성들 @moon
+            - 히말리아 | Himalia | 목성의 불규칙 위성 가운데 가장 큰 위성 @moon
+            - 엘라라 | Elara | 목성의 히말리아군 위성 @moon
+            - 리시테아 | Lysithea | 목성의 히말리아군 위성 @moon
+            - 레다 | Leda | 목성의 히말리아군 위성 @moon
+            - 에르사 | Ersa | 목성의 히말리아군 위성 @moon
+            - 판디아 | Pandia | 목성의 히말리아군 위성 @moon
+            - 디아 | Dia | 목성의 히말리아군 위성 @moon
+            - 테미스토 | Themisto | 갈릴레이 위성과 히말리아군 사이를 도는 목성의 위성 @moon
+            - 카르포 | Carpo | 궤도가 크게 기운 목성의 순행 위성 @moon
+            - 발레투도 | Valetudo | 역행 위성들 사이를 순행으로 도는 목성의 위성 @moon
+          + 목성의 역행 불규칙 위성 (ㅁ~ㅇ) | Jupiter's Retrograde Moons (M–I) | 목성과 반대 방향으로 도는 위성, 가나다순 앞쪽 @moon
+            - 메갈클리테 | Megaclite | 목성의 역행 위성 @moon
+            - 므네메 | Mneme | 목성의 역행 위성 @moon
+            - 스폰데 | Sponde | 목성의 역행 위성 @moon
+            - 시노페 | Sinope | 목성의 역행 위성 (1914년 발견) @moon
+            - 아난케 | Ananke | 아난케군의 이름이 된 목성의 역행 위성 @moon
+            - 아르케 | Arche | 목성의 역행 위성 @moon
+            - 아오이데 | Aoede | 목성의 역행 위성 @moon
+            - 아우토노에 | Autonoe | 목성의 역행 위성 @moon
+            - 아이트네 | Aitne | 목성의 역행 위성 @moon
+            - 에리노메 | Erinome | 목성의 역행 위성 @moon
+            - 에우리도메 | Eurydome | 목성의 역행 위성 @moon
+            - 에우안테 | Euanthe | 목성의 역행 위성 @moon
+            - 에우켈라데 | Eukelade | 목성의 역행 위성 @moon
+            - 에우페메 | Eupheme | 목성의 역행 위성 @moon
+            - 에우포리에 | Euporie | 목성의 역행 위성 @moon
+            - 에이레네 | Eirene | 목성의 역행 위성 @moon
+            - 오르토시에 | Orthosie | 목성의 역행 위성 @moon
+            - 이소노에 | Isonoe | 목성의 역행 위성 @moon
+            - 이오카스테 | Iocaste | 목성의 역행 위성 @moon
+          + 목성의 역행 불규칙 위성 (ㅋ~ㅎ) | Jupiter's Retrograde Moons (C–H) | 목성과 반대 방향으로 도는 위성, 가나다순 뒤쪽 @moon
+            - 카르메 | Carme | 카르메군의 이름이 된 목성의 역행 위성 @moon
+            - 칼데네 | Chaldene | 목성의 역행 위성 @moon
+            - 칼레 | Kale | 목성의 역행 위성 @moon
+            - 칼리로에 | Callirrhoe | 목성의 역행 위성 @moon
+            - 칼리케 | Kalyke | 목성의 역행 위성 @moon
+            - 칼리코레 | Kallichore | 목성의 역행 위성 @moon
+            - 코레 | Kore | 목성의 역행 위성 @moon
+            - 킬레네 | Cyllene | 목성의 역행 위성 @moon
+            - 타이게테 | Taygete | 목성의 역행 위성 @moon
+            - 텔크시노에 | Thelxinoe | 목성의 역행 위성 @moon
+            - 티오네 | Thyone | 목성의 역행 위성 @moon
+            - 파시테에 | Pasithee | 목성의 역행 위성 @moon
+            - 파시파에 | Pasiphae | 파시파에군의 이름이 된 목성의 역행 위성 @moon
+            - 프락시디케 | Praxidike | 목성의 역행 위성 @moon
+            - 필로프로시네 | Philophrosyne | 목성의 역행 위성 @moon
+            - 하르팔리케 | Harpalyke | 목성의 역행 위성 @moon
+            - 헤게모네 | Hegemone | 목성의 역행 위성 @moon
+            - 헤르미페 | Hermippe | 목성의 역행 위성 @moon
+            - 헤르세 | Herse | 목성의 역행 위성 @moon
+            - 헬리케 | Helike | 목성의 역행 위성 @moon
+        + 토성계 | Saturn System | 고리를 두른 행성과 그 위성들 @planet
+          - 토성 | Saturn | 넓은 고리를 두른 가스 행성 @planet
+          + 토성의 큰 위성 | Major Moons of Saturn | 토성의 둥근 위성과 그 바깥 위성 @moon
+            - 미마스 | Mimas | 큰 충돌구 허셜이 있는 위성 @moon
+            - 엔켈라두스 | Enceladus | 남극에서 물기둥을 뿜는 얼음 위성 @moon
+            - 테티스 | Tethys | 큰 골짜기 이타카 카스마가 있는 위성 @moon
+            - 디오네 | Dione | 밝은 얼음 절벽이 있는 위성 @moon
+            - 레아 | Rhea | 토성의 두 번째로 큰 위성 @moon
+            - 타이탄 | Titan | 짙은 대기와 메탄 호수가 있는 토성의 가장 큰 위성 @moon
+            - 히페리온 | Hyperion | 해면처럼 구멍이 많은 불규칙한 위성 @moon
+            - 이아페투스 | Iapetus | 한쪽은 밝고 한쪽은 어두운 위성 @moon
+          + 토성의 작은 안쪽 위성 | Small Inner Moons of Saturn | 고리 둘레와 큰 위성 궤도를 함께 도는 작은 위성들 @moon
+            - 판 | Pan | 엥케 간극을 도는 만두 모양 위성 @moon
+            - 다프니스 | Daphnis | 킬러 간극을 도는 양치기 위성 @moon
+            - 아틀라스 | Atlas | A 고리 바깥 가장자리의 위성 @moon
+            - 프로메테우스 | Prometheus | F 고리를 지키는 양치기 위성 @moon
+            - 판도라 | Pandora | F 고리 바깥쪽 양치기 위성 @moon
+            - 에피메테우스 | Epimetheus | 야누스와 궤도를 서로 바꾸는 위성 @moon
+            - 야누스 | Janus | 에피메테우스와 궤도를 서로 바꾸는 위성 @moon
+            - 에게온 | Aegaeon | G 고리 안을 도는 작은 위성 @moon
+            - 메토네 | Methone | 매끈한 달걀 모양 위성 @moon
+            - 안테 | Anthe | 미마스와 엔켈라두스 사이의 작은 위성 @moon
+            - 팔레네 | Pallene | 미마스와 엔켈라두스 사이의 작은 위성 @moon
+            - 텔레스토 | Telesto | 테티스의 앞쪽 트로이 위성 @moon
+            - 칼립소 | Calypso | 테티스의 뒤쪽 트로이 위성 @moon
+            - 헬레네 | Helene | 디오네의 앞쪽 트로이 위성 @moon
+            - 폴리데우케스 | Polydeuces | 디오네의 뒤쪽 트로이 위성 @moon
+          + 토성의 고리 | Rings of Saturn | 얼음 알갱이로 된 고리와 그 틈 @ring
+            - A 고리 | A Ring | 토성 고리 가운데 바깥쪽의 밝은 고리 @ring
+            - B 고리 | B Ring | 가장 밝고 무거운 고리 @ring
+            - C 고리 | C Ring | 안쪽의 어두운 고리 @ring
+            - D 고리 | D Ring | 토성에 가장 가까운 희미한 고리 @ring
+            - E 고리 | E Ring | 엔켈라두스의 물기둥이 만든 넓은 고리 @ring
+            - F 고리 | F Ring | 꼬인 실처럼 보이는 좁은 고리 @ring
+            - G 고리 | G Ring | 희미하고 좁은 바깥 고리 @ring
+            - 카시니 간극 | Cassini Division | A 고리와 B 고리 사이의 넓은 틈 @ring
+            - 엥케 간극 | Encke Gap | A 고리 안의 틈 @ring
+            - 포이베 고리 | Phoebe Ring | 포이베 궤도를 따라 펼쳐진 아주 큰 먼지 고리 @ring
+          + 토성의 이누이트군·갈리아군 위성 | Inuit and Gallic Groups | 순행하는 토성의 불규칙 위성 @moon
+            - 키비우크 | Kiviuq | 토성의 이누이트군 위성 @moon
+            - 이지라크 | Ijiraq | 토성의 이누이트군 위성 @moon
+            - 팔리아크 | Paaliaq | 토성의 이누이트군 위성 @moon
+            - 시아르나크 | Siarnaq | 토성의 이누이트군 가운데 가장 큰 위성 @moon
+            - 타르케크 | Tarqeq | 토성의 이누이트군 위성 @moon
+            - 알비오릭스 | Albiorix | 토성의 갈리아군 가운데 가장 큰 위성 @moon
+            - 베비온 | Bebhionn | 토성의 갈리아군 위성 @moon
+            - 에리아푸스 | Erriapus | 토성의 갈리아군 위성 @moon
+            - 타르보스 | Tarvos | 토성의 갈리아군 위성 @moon
+          + 토성의 노르드군 위성 (ㄱ~ㅅ) | Norse Group (G–S) | 역행하는 토성의 불규칙 위성, 가나다순 앞쪽 @moon
+            - 게르드 | Gerd | 토성의 노르드군 위성 @moon
+            - 게이로드 | Geirrod | 토성의 노르드군 위성 @moon
+            - 군로드 | Gunnlod | 토성의 노르드군 위성 @moon
+            - 그레이프 | Greip | 토성의 노르드군 위성 @moon
+            - 나르비 | Narvi | 토성의 노르드군 위성 @moon
+            - 로게 | Loge | 토성의 노르드군 위성 @moon
+            - 문딜파리 | Mundilfari | 토성의 노르드군 위성 @moon
+            - 베르겔미르 | Bergelmir | 토성의 노르드군 위성 @moon
+            - 베스틀라 | Bestla | 토성의 노르드군 위성 @moon
+            - 벨리 | Beli | 토성의 노르드군 위성 @moon
+            - 수르투르 | Surtur | 토성의 노르드군 위성 @moon
+            - 수퉁그르 | Suttungr | 토성의 노르드군 위성 @moon
+            - 스카디 | Skathi | 토성의 노르드군 위성 @moon
+            - 스콜 | Skoll | 토성의 노르드군 위성 @moon
+            - 스크리미르 | Skrymir | 토성의 노르드군 위성 @moon
+          + 토성의 노르드군 위성 (ㅇ~ㅎ) | Norse Group (A–H) | 역행하는 토성의 불규칙 위성, 가나다순 뒤쪽 @moon
+            - 알발디 | Alvaldi | 토성의 노르드군 위성 @moon
+            - 앙그르보다 | Angrboda | 토성의 노르드군 위성 @moon
+            - 야른삭사 | Jarnsaxa | 토성의 노르드군 위성 @moon
+            - 에그테르 | Eggther | 토성의 노르드군 위성 @moon
+            - 에기르 | Aegir | 토성의 노르드군 위성 @moon
+            - 이미르 | Ymir | 토성의 노르드군 위성 @moon
+            - 카리 | Kari | 토성의 노르드군 위성 @moon
+            - 트림르 | Thrymr | 토성의 노르드군 위성 @moon
+            - 티아치 | Thiazzi | 토성의 노르드군 위성 @moon
+            - 파르바우티 | Farbauti | 토성의 노르드군 위성 @moon
+            - 펜리르 | Fenrir | 토성의 노르드군 위성 @moon
+            - 포른요트 | Fornjot | 토성의 노르드군 위성 @moon
+            - 포이베 | Phoebe | 노르드군에서 가장 큰, 역행하는 토성의 위성 @moon
+            - 하티 | Hati | 토성의 노르드군 위성 @moon
+            - 히로킨 | Hyrrokkin | 토성의 노르드군 위성 @moon
+        + 천왕성계 | Uranus System | 옆으로 누워 도는 얼음 거대 행성과 그 위성들 @planet
+          - 천왕성 | Uranus | 자전축이 거의 누운 얼음 거대 행성 @planet
+          - 미란다 | Miranda | 거대한 절벽이 있는 작은 둥근 위성 @moon
+          - 아리엘 | Ariel | 천왕성의 밝은 큰 위성 @moon
+          - 움브리엘 | Umbriel | 천왕성의 어두운 큰 위성 @moon
+          - 티타니아 | Titania | 천왕성의 가장 큰 위성 @moon
+          - 오베론 | Oberon | 천왕성의 가장 바깥 큰 위성 @moon
+          - 천왕성의 고리 | Rings of Uranus | 어둡고 좁은 13개의 고리 @ring
+          + 천왕성의 안쪽 위성 | Inner Moons of Uranus | 고리 가까이를 도는 작은 위성들 @moon
+            - 코델리아 | Cordelia | 엡실론 고리를 지키는 양치기 위성 @moon
+            - 오필리아 | Ophelia | 엡실론 고리 바깥쪽 양치기 위성 @moon
+            - 비앙카 | Bianca | 천왕성의 안쪽 위성 @moon
+            - 크레시다 | Cressida | 천왕성의 안쪽 위성 @moon
+            - 데스데모나 | Desdemona | 천왕성의 안쪽 위성 @moon
+            - 줄리엣 | Juliet | 천왕성의 안쪽 위성 @moon
+            - 포샤 | Portia | 안쪽 위성 가운데 가장 큰 위성 @moon
+            - 로절린드 | Rosalind | 천왕성의 안쪽 위성 @moon
+            - 큐피드 | Cupid | 천왕성의 안쪽 위성 @moon
+            - 벨린다 | Belinda | 천왕성의 안쪽 위성 @moon
+            - 퍽 | Puck | 보이저 2호가 찾은 천왕성의 안쪽 위성 @moon
+            - 마브 | Mab | 뮤 고리 안을 도는 위성 @moon
+            - 페르디타 | Perdita | 천왕성의 안쪽 위성 @moon
+          + 천왕성의 불규칙 위성 | Irregular Moons of Uranus | 멀리서 기울어진 궤도로 도는 위성들 @moon
+            - 프란시스코 | Francisco | 천왕성의 불규칙 위성 @moon
+            - 칼리반 | Caliban | 천왕성의 역행 불규칙 위성 @moon
+            - 스테파노 | Stephano | 천왕성의 역행 불규칙 위성 @moon
+            - 트린쿨로 | Trinculo | 천왕성의 역행 불규칙 위성 @moon
+            - 시코락스 | Sycorax | 천왕성의 가장 큰 불규칙 위성 @moon
+            - 마거릿 | Margaret | 천왕성의 유일한 순행 불규칙 위성 @moon
+            - 프로스페로 | Prospero | 천왕성의 역행 불규칙 위성 @moon
+            - 세테보스 | Setebos | 천왕성의 역행 불규칙 위성 @moon
+            - 페르디난드 | Ferdinand | 천왕성의 가장 바깥 위성 @moon
+        + 해왕성계 | Neptune System | 가장 바깥 행성과 그 위성들 @planet
+          - 해왕성 | Neptune | 태양에서 가장 먼 행성, 가장 센 바람이 분다 @planet
+          - 트리톤 | Triton | 역행하는 큰 위성, 질소 간헐천이 있다 @moon
+          - 네레이드 | Nereid | 아주 길쭉한 궤도를 도는 위성 @moon
+          - 나이아드 | Naiad | 해왕성에 가장 가까운 위성 @moon
+          - 탈라사 | Thalassa | 해왕성의 안쪽 위성 @moon
+          - 데스피나 | Despina | 해왕성의 안쪽 위성 @moon
+          - 갈라테아 | Galatea | 아담스 고리의 호를 붙잡아 두는 위성 @moon
+          - 라리사 | Larissa | 해왕성의 안쪽 위성 @moon
+          - 히포캄프 | Hippocamp | 2013년에 발견된 작은 안쪽 위성 @moon
+          - 프로테우스 | Proteus | 해왕성의 두 번째로 큰 위성 @moon
+          - 할리메데 | Halimede | 해왕성의 역행 불규칙 위성 @moon
+          - 사오 | Sao | 해왕성의 불규칙 위성 @moon
+          - 라오메데이아 | Laomedeia | 해왕성의 불규칙 위성 @moon
+          - 프사마테 | Psamathe | 해왕성의 먼 역행 위성 @moon
+          - 네소 | Neso | 해왕성의 가장 바깥 위성 @moon
+          - 해왕성의 고리 | Rings of Neptune | 덩어리진 호가 있는 아담스 고리 등 다섯 고리 @ring
+        + 왜소행성 | Dwarf Planets | 둥글지만 궤도를 독차지하지 못한 천체 @dwarf
+          - 세레스 | Ceres | 소행성대에서 가장 큰 왜소행성 @dwarf
+          - 에리스 | Eris | 명왕성과 비슷한 크기의 먼 왜소행성 @dwarf
+          - 디스노미아 | Dysnomia | 에리스의 위성 @moon
+          - 하우메아 | Haumea | 빨리 자전해 길쭉해진 왜소행성 @dwarf
+          - 마케마케 | Makemake | 카이퍼 벨트의 밝은 왜소행성 @dwarf
+          - 공공 | Gonggong | 붉은 빛을 띤 먼 왜소행성 후보 @dwarf
+          - 콰오아르 | Quaoar | 고리가 있는 왜소행성 후보 @dwarf
+          - 세드나 | Sedna | 아주 먼 궤도를 도는 붉은 천체 @dwarf
+          - 오르쿠스 | Orcus | 명왕성과 반대편에서 같은 주기로 도는 천체 @dwarf
+          + 명왕성계 | Pluto System | 명왕성과 그 다섯 위성 @dwarf
+            - 명왕성 | Pluto | 하트 모양 평원이 있는 왜소행성 @dwarf
+            - 카론 | Charon | 명왕성 지름의 절반에 이르는 큰 위성 @moon
+            - 닉스 | Nix | 명왕성의 작은 위성 @moon
+            - 히드라 | Hydra | 명왕성의 가장 바깥 위성 @moon
+            - 케르베로스 | Kerberos | 명왕성의 작은 위성 @moon
+            - 스틱스 | Styx | 명왕성의 가장 작은 위성 @moon
+        + 소행성대 | Asteroid Belt | 화성과 목성 사이의 소행성 띠 @asteroid
+          + 소행성대 (1802~1850년 발견) | Main Belt, found 1802–1850 | 19세기 전반에 발견된 소행성 @asteroid
+            - 팔라스 | Pallas | 두 번째로 발견된 소행성 (1802년) @asteroid
+            - 주노 | Juno | 세 번째로 발견된 소행성 (1804년) @asteroid
+            - 베스타 | Vesta | 가장 밝게 보이는 소행성 (1807년) @asteroid
+            - 아스트라이아 | Astraea | 38년 만에 새로 발견된 소행성 (1845년) @asteroid
+            - 헤베 | Hebe | 운석 일부의 고향으로 여겨지는 소행성 (1847년) @asteroid
+            - 이리스 | Iris | 밝은 S형 소행성 (1847년) @asteroid
+            - 플로라 | Flora | 플로라족의 중심 소행성 (1847년) @asteroid
+            - 메티스 (소행성) | Metis (asteroid) | 소행성대 안쪽의 소행성 (1848년) @asteroid
+            - 히기에이아 | Hygiea | 소행성대에서 네 번째로 큰 둥근 소행성 (1849년) @asteroid
+            - 파르테노페 | Parthenope | 소행성대의 S형 소행성 (1850년) @asteroid
+            - 빅토리아 | Victoria | 소행성대의 소행성 (1850년) @asteroid
+            - 에게리아 | Egeria | 소행성대의 G형 소행성 (1850년) @asteroid
+          + 소행성대 (1851~1860년 발견) | Main Belt, found 1851–1860 | 1850년대에 발견된 소행성 @asteroid
+            - 이레네 | Irene | 소행성대의 소행성 (1851년) @asteroid
+            - 에우노미아 | Eunomia | 소행성대의 큰 S형 소행성 (1851년) @asteroid
+            - 프시케 | Psyche | 금속으로 된 소행성, 탐사선이 가고 있다 (1852년) @asteroid
+            - 테티스 (소행성) | Thetis (asteroid) | 소행성대의 소행성 (1852년) @asteroid
+            - 멜포메네 | Melpomene | 소행성대의 소행성 (1852년) @asteroid
+            - 포르투나 | Fortuna | 소행성대의 어두운 소행성 (1852년) @asteroid
+            - 마살리아 | Massalia | 마살리아족의 중심 소행성 (1852년) @asteroid
+            - 루테티아 | Lutetia | 탐사선 로제타가 스쳐 지난 소행성 (1852년) @asteroid
+            - 칼리오페 | Kalliope | 위성 리누스가 있는 금속질 소행성 (1852년) @asteroid
+            - 탈리아 | Thalia | 소행성대의 소행성 (1852년) @asteroid
+            - 테미스 | Themis | 표면에 얼음이 있는 테미스족 소행성 (1853년) @asteroid
+            - 포카이아 | Phocaea | 포카이아족의 중심 소행성 (1853년) @asteroid
+            - 에우테르페 | Euterpe | 소행성대의 소행성 (1853년) @asteroid
+            - 벨로나 | Bellona | 소행성대의 소행성 (1854년) @asteroid
+            - 암피트리테 | Amphitrite | 소행성대의 큰 S형 소행성 (1854년) @asteroid
+            - 우라니아 | Urania | 소행성대의 소행성 (1854년) @asteroid
+            - 에우프로시네 | Euphrosyne | 위성이 있는 큰 어두운 소행성 (1854년) @asteroid
+            - 다프네 | Daphne | 위성 페이토보가 있는 소행성 (1856년) @asteroid
+            - 에우게니아 | Eugenia | 위성 두 개가 있는 소행성 (1857년) @asteroid
+            - 에우로파 (소행성) | Europa (asteroid) | 소행성대의 큰 소행성 (1858년) @asteroid
+          + 소행성대 (1861년 이후 발견) | Main Belt, found 1861– | 1861년 이후에 발견된 소행성 @asteroid
+            - 키벨레 | Cybele | 소행성대 바깥 키벨레군의 소행성 (1861년) @asteroid
+            - 실비아 | Sylvia | 위성 두 개가 있는 소행성 (1866년) @asteroid
+            - 안티오페 | Antiope | 크기가 비슷한 두 덩이로 된 쌍소행성 (1866년) @asteroid
+            - 카밀라 | Camilla | 위성이 있는 큰 소행성 (1868년) @asteroid
+            - 헤르미오네 | Hermione | 위성이 있는 소행성 (1872년) @asteroid
+            - 엘렉트라 | Elektra | 위성 세 개가 있는 소행성 (1873년) @asteroid
+            - 클레오파트라 | Kleopatra | 개뼈다귀 모양의 금속질 소행성 (1880년) @asteroid
+            - 이다 | Ida | 처음으로 위성이 확인된 소행성 (1884년) @asteroid
+            - 닥틸 | Dactyl | 이다의 위성, 처음 발견된 소행성의 위성 @asteroid
+            - 마틸데 | Mathilde | 탐사선 니어가 스쳐 지난 어두운 소행성 (1885년) @asteroid
+            - 다비다 | Davida | 소행성대의 큰 소행성 (1903년) @asteroid
+            - 인테람니아 | Interamnia | 소행성대에서 다섯 번째쯤으로 큰 소행성 (1910년) @asteroid
+            - 가스프라 | Gaspra | 탐사선이 처음 가까이서 찍은 소행성 (1916년) @asteroid
+            - 안네프랑크 | 5535 Annefrank | 탐사선 스타더스트가 스쳐 지난 소행성 (1942년) @asteroid
+            - 슈테인스 | 2867 Šteins | 탐사선 로제타가 스쳐 지난 다이아몬드 모양 소행성 (1969년) @asteroid
+            - 도널드조핸슨 | 52246 Donaldjohanson | 탐사선 루시가 스쳐 지난 소행성 (1981년) @asteroid
+            - 브라유 | 9969 Braille | 탐사선 딥 스페이스 1이 스쳐 지난 소행성 (1992년) @asteroid
+            - 딘키네시 | 152830 Dinkinesh | 위성 셀람이 있는 작은 소행성 (1999년) @asteroid
+            - 엘스트-피사로 혜성 | 133P/Elst–Pizarro | 혜성처럼 꼬리를 보이는 소행성대 천체 (1996년) @comet
+        + 목성 트로이군 | Jupiter Trojans | 목성 궤도의 앞뒤 라그랑주점에 모인 소행성 @asteroid
+          - 헥토르 | Hektor | 가장 큰 목성 트로이군 소행성 @asteroid
+          - 파트로클로스 | Patroclus | 크기가 비슷한 두 덩이로 된 트로이군 쌍소행성 @asteroid
+          - 메노이티오스 | Menoetius | 파트로클로스와 짝을 이룬 소행성 @asteroid
+          - 에우리바테스 | Eurybates | 탐사선 루시의 목표인 트로이군 소행성 @asteroid
+          - 폴리멜레 | Polymele | 탐사선 루시의 목표인 트로이군 소행성 @asteroid
+          - 레우코스 | Leucus | 탐사선 루시의 목표인 트로이군 소행성 @asteroid
+          - 오루스 | Orus | 탐사선 루시의 목표인 트로이군 소행성 @asteroid
+          - 아킬레우스 | Achilles | 처음 발견된 목성 트로이군 소행성 (1906년) @asteroid
+          - 아가멤논 | Agamemnon | 목성 트로이군의 큰 소행성 @asteroid
+          - 오디세우스 | Odysseus | 목성 트로이군의 큰 소행성 @asteroid
+          - 아이아스 | Ajax | 목성 트로이군 소행성 @asteroid
+          - 네스토르 | Nestor | 목성 트로이군 소행성 @asteroid
+          - 메넬라오스 | Menelaus | 목성 트로이군 소행성 @asteroid
+          - 프리아모스 | Priamus | 목성 트로이군 소행성 @asteroid
+          - 아이네이아스 | Aeneas | 목성 트로이군 소행성 @asteroid
+          - 디오메데스 | Diomedes | 목성 트로이군 소행성 @asteroid
+        + 지구 근접 소행성 | Near-Earth Asteroids | 궤도가 지구 궤도 가까이 오는 소행성 @asteroid
+          - 에로스 | Eros | 탐사선 니어가 내려앉은 길쭉한 소행성 @asteroid
+          - 이토카와 | Itokawa | 하야부사가 표본을 가져온 땅콩 모양 소행성 @asteroid
+          - 류구 | Ryugu | 하야부사2가 표본을 가져온 팽이 모양 소행성 @asteroid
+          - 베누 | Bennu | 오시리스-렉스가 표본을 가져온 소행성 @asteroid
+          - 디디모스 | Didymos | 위성 디모르포스를 거느린 소행성 @asteroid
+          - 디모르포스 | Dimorphos | 다트 탐사선이 부딪쳐 궤도를 바꾼 소행성 위성 @asteroid
+          - 아포피스 | Apophis | 2029년 지구를 아주 가깝게 스쳐 갈 소행성 @asteroid
+          - 토타티스 | Toutatis | 천천히 굴러가듯 자전하는 길쭉한 소행성 @asteroid
+          - 파에톤 | Phaethon | 쌍둥이자리 유성우의 근원 @asteroid
+          - 게오그라포스 | Geographos | 아주 길쭉한 지구 근접 소행성 @asteroid
+          - 가니메드 | 1036 Ganymed | 가장 큰 지구 근접 소행성 @asteroid
+          - 이카루스 | Icarus | 태양에 아주 가까이 다가가는 소행성 @asteroid
+          - 아폴로 | Apollo | 아폴로군의 이름이 된 소행성 @asteroid
+          - 아모르 | Amor | 아모르군의 이름이 된 소행성 @asteroid
+          - 아텐 | Aten | 아텐군의 이름이 된 소행성 @asteroid
+          - 헤르메스 | Hermes | 1937년 지구 가까이 지나간 뒤 오래 잃어버렸던 소행성 @asteroid
+          - 플로렌스 | Florence | 위성 두 개가 있는 큰 지구 근접 소행성 @asteroid
+          - 카스탈리아 | Castalia | 레이더로 처음 모양을 본 쌍둥이 덩이 소행성 @asteroid
+          - 2024 YR4 | 2024 YR4 | 한때 지구 충돌 확률이 높게 계산됐던 소행성 @asteroid
+          - 2008 TC3 | 2008 TC3 | 지구에 떨어지기 전에 처음 발견된 소행성 @asteroid
+        + 카이퍼 벨트 | Kuiper Belt | 해왕성 바깥의 얼음 천체 띠 @asteroid
+          - 아로코스 | Arrokoth | 뉴호라이즌스가 스쳐 지난 눈사람 모양 천체 @asteroid
+          - 바루나 | Varuna | 빠르게 자전하는 큰 카이퍼 벨트 천체 @asteroid
+          - 익시온 | Ixion | 명왕성족 큰 천체 @asteroid
+          - 살라키아 | Salacia | 위성이 있는 큰 카이퍼 벨트 천체 @asteroid
+          - 바르다 | Varda | 위성 일마레가 있는 천체 @asteroid
+          - 일마레 | Ilmarë | 바르다의 위성 @moon
+          - 2002 MS4 | 2002 MS4 | 이름이 없는 큰 카이퍼 벨트 천체 @asteroid
+          - 후야 | Huya | 위성이 있는 명왕성족 천체 @asteroid
+          - 로고스 | Logos | 위성 조이가 있는 작은 천체 @asteroid
+          - 실라-누남 | Sila–Nunam | 크기가 비슷한 두 덩이로 된 쌍천체 @asteroid
+          - 알비온 | Albion | 명왕성 다음으로 처음 찾은 카이퍼 벨트 천체 (1992년) @asteroid
+          - 카오스 | Chaos | 카이퍼 벨트 천체 @asteroid
+          - 알치라 | Altjira | 쌍천체인 카이퍼 벨트 천체 @asteroid
+          + 켄타우루스 천체 | Centaurs | 목성과 해왕성 사이를 도는 얼음 천체 @comet
+            - 키론 | Chiron | 혜성처럼 활동하는 첫 켄타우루스 천체 @comet
+            - 폴로스 | Pholus | 아주 붉은 켄타우루스 천체 @asteroid
+            - 카리클로 | Chariklo | 고리가 발견된 첫 소천체 @asteroid
+            - 네수스 | Nessus | 켄타우루스 천체 @asteroid
+            - 힐로노메 | Hylonome | 켄타우루스 천체 @asteroid
+            - 아스볼루스 | Asbolus | 켄타우루스 천체 @asteroid
+            - 비에노르 | Bienor | 켄타우루스 천체 @asteroid
+            - 에케클루스 | Echeclus | 갑자기 밝아지곤 하는 켄타우루스 천체 @comet
+            - 오키로에 | Okyrhoe | 켄타우루스 천체 @asteroid
+            - 테레우스 | Thereus | 켄타우루스 천체 @asteroid
+          + 산란 원반의 먼 천체 | Distant Scattered Objects | 해왕성 바깥 아주 먼 궤도를 도는 천체 @asteroid
+            - 리레아쿠호누아 | Leleākūhonua | 아주 먼 궤도를 도는 분리 천체 @asteroid
+            - 파아웃 | Farout | 발견 때 가장 멀리서 관측된 태양계 천체 @asteroid
+            - 파파아웃 | Farfarout | 파아웃보다 더 멀리서 관측된 태양계 천체 @asteroid
+            - 2012 VP113 | 2012 VP113 | 근일점이 아주 먼 분리 천체 @asteroid
+            - 드랙 | Drac | 거의 뒤집힌 궤도로 도는 천체 (2008 KV42) @asteroid
+            - 디디 | DeeDee | 어둡고 먼 왜소행성 후보 (2014 UZ224) @asteroid
+            - 2015 RR245 | 2015 RR245 | 해왕성과 공명하는 큰 천체 @asteroid
+        + 혜성 | Comets | 태양에 다가오면 꼬리가 생기는 얼음 천체 @comet
+          + 주기 혜성 | Periodic Comets | 200년 안의 주기로 돌아오는 혜성 @comet
+            - 핼리 혜성 | 1P/Halley | 약 76년마다 돌아오는 가장 이름난 혜성 @comet
+            - 엥케 혜성 | 2P/Encke | 3.3년마다 돌아오는 짧은 주기 혜성 @comet
+            - 템펠 1 혜성 | 9P/Tempel | 딥 임팩트가 충돌체를 부딪친 혜성 @comet
+            - 템펠-터틀 혜성 | 55P/Tempel–Tuttle | 사자자리 유성우의 근원 @comet
+            - 스위프트-터틀 혜성 | 109P/Swift–Tuttle | 페르세우스자리 유성우의 근원 @comet
+            - 비엘라 혜성 | 3D/Biela | 둘로 갈라진 뒤 사라진 혜성 @comet
+            - 추류모프-게라시멘코 혜성 | 67P/Churyumov–Gerasimenko | 로제타와 필레가 찾아간 오리 모양 혜성 @comet
+            - 와일드 2 혜성 | 81P/Wild | 스타더스트가 먼지를 가져온 혜성 @comet
+            - 하틀리 2 혜성 | 103P/Hartley | 딥 임팩트가 스쳐 지난 작은 혜성 @comet
+            - 보렐리 혜성 | 19P/Borrelly | 딥 스페이스 1이 스쳐 지난 혜성 @comet
+            - 자코비니-지너 혜성 | 21P/Giacobini–Zinner | 탐사선이 처음 꼬리를 지나간 혜성 @comet
+            - 홈스 혜성 | 17P/Holmes | 2007년 갑자기 크게 밝아진 혜성 @comet
+            - 슈바스만-바흐만 1 혜성 | 29P/Schwassmann–Wachmann | 자주 폭발하듯 밝아지는 혜성 @comet
+            - 폰스-위네케 혜성 | 7P/Pons–Winnecke | 6월 목동자리 유성우의 근원 @comet
+            - 폰스-브룩스 혜성 | 12P/Pons–Brooks | 뿔 달린 모양으로 밝아지곤 하는 혜성 @comet
+            - 올베르스 혜성 | 13P/Olbers | 약 69년 주기의 혜성 @comet
+            - 터틀 혜성 | 8P/Tuttle | 작은곰자리 유성우의 근원 @comet
+            - 슈메이커-레비 9 혜성 | Shoemaker–Levy 9 | 1994년 목성에 부딪친 혜성 @comet
+            - 크로멜린 혜성 | 27P/Crommelin | 약 27년 주기의 혜성 @comet
+            - 다레스트 혜성 | 6P/d'Arrest | 약 6.5년 주기의 혜성 @comet
+          + 비주기 혜성·대혜성 | Long-period and Great Comets | 한 번 오거나 아주 긴 주기로 오는 밝은 혜성 @comet
+            - 헤일-밥 혜성 | Hale–Bopp | 1997년 18개월 동안 맨눈으로 보인 대혜성 @comet
+            - 햐쿠타케 혜성 | Hyakutake | 1996년 지구 가까이 지나간 긴 꼬리의 혜성 @comet
+            - 맥노트 혜성 | McNaught | 2007년 남반구 하늘을 덮은 대혜성 @comet
+            - 네오와이즈 혜성 | NEOWISE | 2020년 북반구에서 맨눈으로 보인 혜성 @comet
+            - 쯔진산-아틀라스 혜성 | Tsuchinshan–ATLAS | 2024년 가을 하늘에 밝게 보인 혜성 @comet
+            - 웨스트 혜성 | West | 1976년 핵이 여러 조각으로 갈라진 대혜성 @comet
+            - 이케야-세키 혜성 | Ikeya–Seki | 1965년 태양을 스치며 아주 밝아진 혜성 @comet
+            - 코호우테크 혜성 | Kohoutek | 1973년 기대보다 어둡게 지나간 혜성 @comet
+            - 도나티 혜성 | Donati | 1858년 처음 사진에 찍힌 혜성 @comet
+            - 1811년 대혜성 | Great Comet of 1811 | 260일 가까이 맨눈으로 보인 대혜성 @comet
+            - 1882년 9월 대혜성 | Great September Comet of 1882 | 낮에도 보일 만큼 밝았던 혜성 @comet
+            - 러브조이 혜성 | Lovejoy | 2011년 태양 코로나를 뚫고 살아남은 혜성 @comet
+            - 아이손 혜성 | ISON | 2013년 태양에 다가가다 부서진 혜성 @comet
+            - 팬스타스 혜성 | PANSTARRS | 2013년 봄 저녁 하늘에 보인 혜성 @comet
+            - 레너드 혜성 | Leonard | 2021년 말 가장 밝았던 혜성 @comet
+            - 베넷 혜성 | Bennett | 1970년 봄에 밝게 보인 혜성 @comet
+            - 아렌드-롤랑 혜성 | Arend–Roland | 앞으로 뻗은 꼬리가 보였던 1957년 혜성 @comet
+            - 사이딩스프링 혜성 | Siding Spring | 2014년 화성을 아주 가깝게 스쳐 간 혜성 @comet
+            - ZTF 혜성 | C/2022 E3 (ZTF) | 2023년 초 초록빛으로 보인 혜성 @comet
+            - 니시무라 혜성 | Nishimura | 2023년 아마추어가 발견한 밝은 혜성 @comet
+      + 센타우리계 | Alpha Centauri System | 태양에 가장 가까운 항성계 (약 4.2~4.4광년) @star_yellow
+        - 리길 켄타우루스 | Rigil Kentaurus | 알파 센타우리 A, 태양과 비슷한 노란 별 @star_yellow
+        - 톨리만 | Toliman | 알파 센타우리 B, 주황색 별 @star_orange
+        - 프록시마 센타우리 | Proxima Centauri | 태양에 가장 가까운 별인 붉은 왜성 @star_red
+        - 프록시마 b | Proxima Centauri b | 프록시마 센타우리의 생명 가능 지대를 도는 행성 @exoplanet
+        - 프록시마 d | Proxima Centauri d | 프록시마 센타우리에 가장 가까이 도는 작은 행성 @exoplanet
+      + 10광년 안의 항성계 | Star Systems within 10 ly | 태양에서 10광년 안의 별과 갈색왜성 @star_red
+        - 바너드별 | Barnard's Star | 하늘에서 가장 빨리 움직이는 별 (약 6.0광년) @star_red
+        - 루만 16 | Luhman 16 | 가장 가까운 갈색왜성 쌍 (약 6.5광년) @browndwarf
+        - WISE 0855−0714 | WISE 0855−0714 | 가장 차가운 갈색왜성 (약 7.4광년) @browndwarf
+        - 볼프 359 | Wolf 359 | 아주 어두운 붉은 왜성 (약 7.9광년) @star_red
+        - 랄랑드 21185 | Lalande 21185 | 북반구에서 가장 가까운 붉은 왜성 (약 8.3광년) @star_red
+        - 시리우스 | Sirius | 밤하늘에서 가장 밝은 별과 그 백색왜성 짝 (약 8.6광년) @star_white
+        - 고래자리 UV | UV Ceti | 플레어를 자주 일으키는 붉은 왜성 쌍 (약 8.7광년) @star_red
+        - 로스 154 | Ross 154 | 궁수자리의 붉은 왜성 (약 9.7광년) @star_red
+      + 10~13광년의 항성계 | Star Systems at 10–13 ly | 태양에서 10~13광년 거리의 별 @star_orange
+        - 로스 248 | Ross 248 | 태양계 쪽으로 다가오는 붉은 왜성 (약 10.3광년) @star_red
+        - 란 | Ran | 에리다누스자리 엡실론, 먼지 원반이 있는 주황 별 (약 10.5광년) @star_orange
+        - 라카유 9352 | Lacaille 9352 | 밝은 편인 붉은 왜성 (약 10.7광년) @star_red
+        - 로스 128 | Ross 128 | 조용한 붉은 왜성 (약 11.0광년) @star_red
+        - 물병자리 EZ | EZ Aquarii | 붉은 왜성 셋으로 된 항성계 (약 11.1광년) @star_red
+        - 프로키온 | Procyon | 작은개자리의 밝은 별과 백색왜성 짝 (약 11.4광년) @star_white
+        - 백조자리 61 | 61 Cygni | 처음으로 거리가 재어진 별 (약 11.4광년) @star_orange
+        - 스트루베 2398 | Struve 2398 | 용자리의 붉은 왜성 쌍 (약 11.5광년) @star_red
+        - 그룸브리지 34 | Groombridge 34 | 안드로메다자리의 붉은 왜성 쌍 (약 11.6광년) @star_red
+        - 게자리 DX | DX Cancri | 아주 어두운 붉은 왜성 (약 11.7광년) @star_red
+        - 인디언자리 엡실론 | Epsilon Indi | 주황 별과 갈색왜성 쌍 (약 11.9광년) @star_orange
+        - 타우 세티 | Tau Ceti | 태양과 비슷한 가까운 노란 별 (약 11.9광년) @star_yellow
+        - GJ 1061 | GJ 1061 | 행성 셋이 도는 붉은 왜성 (약 12.0광년) @star_red
+        - 고래자리 YZ | YZ Ceti | 행성 셋이 도는 붉은 왜성 (약 12.1광년) @star_red
+        - 루이텐별 | Luyten's Star | 작은개자리의 붉은 왜성 (약 12.4광년) @star_red
+        - 티가든별 | Teegarden's Star | 지구 크기 행성이 도는 붉은 왜성 (약 12.5광년) @star_red
+        - SCR 1845−6357 | SCR 1845−6357 | 갈색왜성 짝이 있는 붉은 왜성 (약 12.6광년) @star_red
+        - 캅테인별 | Kapteyn's Star | 은하 헤일로에서 온 빠른 붉은 왜성 (약 12.8광년) @star_red
+        - 라카유 8760 | Lacaille 8760 | 맨눈으로 겨우 보이는 붉은 왜성 (약 12.9광년) @star_red
+      + 13~16광년의 항성계 | Star Systems at 13–16 ly | 태양에서 13~16광년 거리의 별 @star_red
+        - 크뤼거 60 | Kruger 60 | 세페우스자리의 붉은 왜성 쌍 (약 13.1광년) @star_red
+        - DEN 1048−3956 | DEN 1048−3956 | 아주 어두운 붉은 왜성 (약 13.2광년) @star_red
+        - 로스 614 | Ross 614 | 외뿔소자리의 붉은 왜성 쌍 (약 13.4광년) @star_red
+        - 볼프 1061 | Wolf 1061 | 행성 셋이 도는 붉은 왜성 (약 14.0광년) @star_red
+        - 반마넨별 | Van Maanen's Star | 홀로 있는 가장 가까운 백색왜성 (약 14.1광년) @whitedwarf
+        - 글리제 1 | Gliese 1 | 조각가자리의 붉은 왜성 (약 14.2광년) @star_red
+        - 볼프 424 | Wolf 424 | 처녀자리의 붉은 왜성 쌍 (약 14.3광년) @star_red
+        - 양자리 TZ | TZ Arietis | 플레어를 일으키는 붉은 왜성 (약 14.6광년) @star_red
+        - 글리제 687 | Gliese 687 | 용자리의 붉은 왜성 (약 14.8광년) @star_red
+        - LHS 292 | LHS 292 | 육분의자리의 어두운 붉은 왜성 (약 14.8광년) @star_red
+        - 글리제 674 | Gliese 674 | 제단자리의 붉은 왜성 (약 14.8광년) @star_red
+        - 글리제 440 | Gliese 440 | 파리자리의 백색왜성 (약 15.1광년) @whitedwarf
+        - 글리제 1245 | Gliese 1245 | 백조자리의 붉은 왜성 셋 (약 15.2광년) @star_red
+        - 글리제 876 | Gliese 876 | 행성 넷이 도는 붉은 왜성 (약 15.2광년) @star_red
+        - 글리제 1002 | Gliese 1002 | 행성 둘이 도는 붉은 왜성 (약 15.8광년) @star_red
+        - 글리제 412 | Gliese 412 | 큰곰자리의 붉은 왜성 쌍 (약 15.8광년) @star_red
+        - 그룸브리지 1618 | Groombridge 1618 | 큰곰자리의 주황 별 (약 15.9광년) @star_orange
+        - 글리제 380 | Gliese 380 | 큰곰자리의 주황 별 (약 15.9광년) @star_orange
+      + 16~20광년의 항성계 | Star Systems at 16–20 ly | 태양에서 16~20광년 거리의 별 @star_white
+        - 사자자리 AD | AD Leonis | 플레어를 자주 일으키는 붉은 왜성 (약 16.2광년) @star_red
+        - 글리제 832 | Gliese 832 | 두루미자리의 붉은 왜성 (약 16.2광년) @star_red
+        - 에리다누스자리 40 | 40 Eridani | 주황 별·백색왜성·붉은 왜성의 삼중성 (약 16.3광년) @star_orange
+        - 도마뱀자리 EV | EV Lacertae | 강한 플레어를 일으키는 붉은 왜성 (약 16.5광년) @star_red
+        - 뱀주인자리 70 | 70 Ophiuchi | 주황 별 둘의 쌍성 (약 16.6광년) @star_orange
+        - 알타이르 | Altair | 독수리자리의 흰 별, 빨리 자전해 납작하다 (약 16.7광년) @star_white
+        - 게자리 EI | EI Cancri | 게자리의 붉은 왜성 쌍 (약 17광년) @star_red
+        - 슈타인 2051 | Stein 2051 | 붉은 왜성과 백색왜성 쌍 (약 18광년) @whitedwarf
+        - 알사피 | Alsafi | 용자리 시그마, 노란빛이 도는 주황 별 (약 18.8광년) @star_orange
+        - 글리제 229 | Gliese 229 | 처음 확인된 갈색왜성을 거느린 붉은 왜성 (약 18.8광년) @star_red
+        - 글리제 570 | Gliese 570 | 주황 별·붉은 왜성·갈색왜성의 사중성 (약 19.2광년) @star_orange
+        - 아키드 | Achird | 카시오페이아자리 에타, 노란 별 쌍 (약 19.4광년) @star_yellow
+        - 뱀주인자리 36 | 36 Ophiuchi | 주황 별 셋의 삼중성 (약 19.5광년) @star_orange
+        - 에리다누스자리 82 | 82 Eridani | 행성이 도는 노란 별 (약 19.7광년) @star_yellow
+        - 공작자리 델타 | Delta Pavonis | 태양과 비슷한 노란 별 (약 19.9광년) @star_yellow
+    + 주계열성 | Main-sequence Stars | 수소를 태우며 빛나는 별, 색으로 나눴다 @star_yellow
+      + 푸른 별 | Blue Stars | 뜨겁고 무거운 O·B형 별 @star_blue
+        - 레굴루스 | Regulus | 사자자리의 으뜸별, 빠르게 자전한다 @star_blue
+        - 아케르나르 | Achernar | 아주 빨리 자전해 납작해진 에리다누스자리의 별 @star_blue
+        - 알카이드 | Alkaid | 북두칠성 손잡이 끝의 별 @star_blue
+        - 스피카 | Spica | 처녀자리의 으뜸별, 가까운 쌍성 @star_blue
+        - 알골 | Algol | 주기적으로 어두워지는 페르세우스자리의 식쌍성 @star_blue
+        - 아크룩스 | Acrux | 남십자자리의 으뜸별 @star_blue
+        - 샤울라 | Shaula | 전갈의 꼬리 끝에 있는 별 @star_blue
+        - 뱀주인자리 제타 | Zeta Ophiuchi | 빠르게 달아나며 충격파를 만드는 O형 별 @star_blue
+        - 오리온자리 세타1 C | Theta¹ Orionis C | 오리온 성운을 밝히는 O형 별 @star_blue
+        - 도마뱀자리 10 | 10 Lacertae | O형 주계열성 @star_blue
+        - 하에두스 | Haedus | 마차부자리의 B형 별 @star_blue
+        - 알페라츠 | Alpheratz | 안드로메다자리의 으뜸별 @star_blue
+        - 알게니브 | Algenib | 페가수스 사각형 모서리의 별 @star_blue
+        - 마르케브 | Markeb | 돛자리의 B형 별 @star_blue
+        - 파이카우할레 | Paikauhale | 전갈자리 타우, 아주 뜨거운 B형 별 @star_blue
+        - 눈키 | Nunki | 궁수자리의 밝은 B형 별 @star_blue
+        - 알나이르 | Alnair | 두루미자리의 으뜸별 @star_blue
+        - 피콕 | Peacock | 공작자리의 으뜸별 @star_blue
+        - 드슈바 | Dschubba | 전갈의 이마에 있는 별 @star_blue
+        - 팡 | Fang | 전갈자리 파이, B형 별 @star_blue
+      + 흰 별 | White Stars | A형 별 @star_white
+        - 베가 | Vega | 거문고자리의 으뜸별, 직녀성 @star_white
+        - 데네볼라 | Denebola | 사자의 꼬리에 있는 별 @star_white
+        - 포말하우트 | Fomalhaut | 먼지 고리가 있는 남쪽물고기자리의 별 @star_white
+        - 카스토르 | Castor | 별 여섯이 얽힌 쌍둥이자리의 별 @star_white
+        - 알데라민 | Alderamin | 세페우스자리의 으뜸별 @star_white
+        - 메라크 | Merak | 북두칠성의 지극성 가운데 하나 @star_white
+        - 페크다 | Phecda | 북두칠성의 별 @star_white
+        - 알리오트 | Alioth | 북두칠성에서 가장 밝은 별 @star_white
+        - 미자르 | Mizar | 북두칠성 손잡이의 쌍성 @star_white
+        - 알코르 | Alcor | 미자르 곁의 어두운 별, 시력 시험에 쓰였다 @star_white
+        - 메그레즈 | Megrez | 북두칠성에서 가장 어두운 별 @star_white
+        - 조스마 | Zosma | 사자의 등에 있는 별 @star_white
+        - 라스알하게 | Rasalhague | 뱀주인자리의 으뜸별 @star_white
+        - 알헤나 | Alhena | 쌍둥이자리의 발에 있는 별 @star_white
+        - 알페카 | Alphecca | 북쪽왕관자리의 으뜸별 @star_white
+        - 셰라탄 | Sheratan | 양자리의 뿔에 있는 별 @star_white
+        - 루크바 | Ruchbah | 카시오페이아자리 W의 별 @star_white
+        - 알세피나 | Alsephina | 돛자리 델타, 식쌍성 @star_white
+      + 노란 별 | Yellow Stars | 태양과 비슷한 F·G형 별 @star_yellow
+        - 헬베티오스 | Helvetios | 페가수스자리 51, 처음으로 행성이 확인된 태양 같은 별 @star_yellow
+        - 찰라완 | Chalawan | 큰곰자리 47, 목성 같은 행성이 도는 별 @star_yellow
+        - 전갈자리 18 | 18 Scorpii | 태양과 가장 닮은 별로 꼽히는 별 @star_yellow
+        - 백조자리 16 | 16 Cygni | 노란 별 둘과 붉은 왜성으로 된 삼중성 @star_yellow
+        - 케플러-452 | Kepler-452 | 지구와 닮은 행성이 도는 노란 별 @star_yellow
+        - 케플러-22 | Kepler-22 | 생명 가능 지대에 행성이 확인된 별 @star_yellow
+        - 그물자리 제타 | Zeta Reticuli | 태양 같은 별 둘의 넓은 쌍성 @star_yellow
+        - 카라 | Chara | 사냥개자리 베타, 태양과 비슷한 별 @star_yellow
+        - 무프리드 | Muphrid | 목동자리 에타, 아르크투루스 곁의 별 @star_yellow
+        - 머리털자리 베타 | Beta Comae Berenices | 태양보다 조금 밝은 노란 별 @star_yellow
+        - 포리마 | Porrima | 처녀자리 감마, 노란빛이 도는 흰 쌍성 @star_yellow
+        - 타비의 별 | Tabby's Star | 밝기가 이상하게 크게 줄어드는 별 @star_yellow
+        - 므두셀라 별 | Methuselah Star | 가장 나이 많은 별로 꼽히는 별 (HD 140283) @star_yellow
+        - 오리온자리 카이1 | Chi¹ Orionis | 오리온자리의 젊은 노란 별 @star_yellow
+        - 아셀루스 프리무스 | Asellus Primus | 목동자리 세타, F형 별 @star_yellow
+      + 주황 별 | Orange Stars | 태양보다 조금 차가운 K형 별 @star_orange
+        - 코페르니쿠스 | Copernicus | 게자리 55, 행성 다섯이 도는 별 @star_orange
+        - HD 189733 | HD 189733 | 유리 비가 내리는 행성이 도는 별 @star_orange
+        - 케플러-62 | Kepler-62 | 생명 가능 지대에 행성 둘이 도는 별 @star_orange
+        - 케플러-442 | Kepler-442 | 지구 닮은 행성이 도는 별 @star_orange
+        - HD 40307 | HD 40307 | 슈퍼지구 여럿이 도는 별 @star_orange
+        - HR 8832 | HR 8832 | 카시오페이아자리의 가까운 주황 별 @star_orange
+        - 글리제 783 | Gliese 783 | 망원경자리의 주황 별 @star_orange
+        - 케플러-444 | Kepler-444 | 112억 살쯤 된 오래된 행성계의 별 @star_orange
+        - HD 219134 | HD 219134 | 암석 행성이 도는 가까운 주황 별 @star_orange
+        - HD 69830 | HD 69830 | 해왕성 같은 행성 셋과 소행성대가 있는 별 @star_orange
+      + 붉은 왜성 | Red Dwarfs | 작고 차가우며 가장 흔한 M형 별 @star_red
+        - 트라피스트-1 | TRAPPIST-1 | 지구 크기 행성 일곱이 도는 아주 작은 별 @star_red
+        - 글리제 581 | Gliese 581 | 슈퍼지구가 도는 천칭자리의 붉은 왜성 @star_red
+        - 글리제 667 C | Gliese 667 C | 삼중성 안의 붉은 왜성, 행성이 돈다 @star_red
+        - 글리제 436 | Gliese 436 | 뜨거운 해왕성이 도는 붉은 왜성 @star_red
+        - 글리제 1214 | Gliese 1214 | 물 행성 후보가 도는 붉은 왜성 @star_red
+        - LHS 1140 | LHS 1140 | 생명 가능 지대에 슈퍼지구가 도는 별 @star_red
+        - 케플러-186 | Kepler-186 | 지구 크기 행성이 생명 가능 지대에서 도는 별 @star_red
+        - K2-18 | K2-18 | 대기에 수증기가 보인 행성이 도는 별 @star_red
+        - 글리제 357 | Gliese 357 | 행성 셋이 도는 붉은 왜성 @star_red
+        - TOI-700 | TOI-700 | 지구 크기 행성이 도는 붉은 왜성 @star_red
+        - LP 791-18 | LP 791-18 | 화산 행성 후보가 도는 별 @star_red
+        - 글리제 486 | Gliese 486 | 뜨거운 암석 행성이 도는 별 @star_red
+        - 현미경자리 AU | AU Microscopii | 먼지 원반과 행성이 있는 젊은 붉은 왜성 @star_red
+        - 글리제 3470 | Gliese 3470 | 대기가 날아가는 행성이 도는 별 @star_red
+        - 케플러-1649 | Kepler-1649 | 지구 크기 행성이 도는 붉은 왜성 @star_red
+        - GJ 1132 | GJ 1132 | 대기를 다시 만드는 암석 행성이 도는 별 @star_red
+    + 거성 | Giant Stars | 수소를 다 쓰고 부풀어 오른 별 @giant
+      - 아르크투루스 | Arcturus | 목동자리의 으뜸별, 북반구 하늘에서 가장 밝은 별 @giant
+      - 알데바란 | Aldebaran | 황소의 붉은 눈 @giant
+      - 카펠라 | Capella | 노란 거성 둘의 쌍성 @giant
+      - 폴룩스 | Pollux | 행성이 도는 쌍둥이자리의 주황 거성 @giant
+      - 미라 | Mira | 밝기가 크게 변하는 고래자리의 변광성 @giant
+      - 하말 | Hamal | 양자리의 으뜸별 @giant
+      - 디프다 | Diphda | 고래자리에서 가장 밝은 별 @giant
+      - 멘카르 | Menkar | 고래의 코에 있는 붉은 거성 @giant
+      - 코카브 | Kochab | 작은곰자리의 주황 거성 @giant
+      - 알파르드 | Alphard | 바다뱀자리의 외로운 별 @giant
+      - 가크룩스 | Gacrux | 남십자자리 꼭대기의 붉은 거성 @giant
+      - 멘켄트 | Menkent | 켄타우루스자리의 주황 거성 @giant
+      - 엘타닌 | Eltanin | 용의 머리에 있는 별 @giant
+      - 알마크 | Almach | 아름다운 색의 쌍성 @giant
+      - 미라크 | Mirach | 안드로메다자리의 붉은 거성 @giant
+      - 셰아트 | Scheat | 페가수스 사각형의 붉은 거성 @giant
+      - 빈데미아트릭스 | Vindemiatrix | 포도 따는 여인이라는 뜻의 처녀자리 별 @giant
+      - 알기에바 | Algieba | 사자의 갈기에 있는 쌍성 @giant
+      - 우누칼하이 | Unukalhai | 뱀자리의 으뜸별 @giant
+      - 카노푸스 | Canopus | 밤하늘에서 두 번째로 밝은 별 @giant
+    + 초거성 | Supergiant Stars | 아주 크고 밝은 무거운 별 @supergiant
+      - 베텔게우스 | Betelgeuse | 오리온의 어깨에 있는 붉은 초거성 @supergiant
+      - 리겔 | Rigel | 오리온의 발에 있는 푸른 초거성 @supergiant
+      - 데네브 | Deneb | 백조자리의 꼬리, 여름 대삼각형의 별 @supergiant
+      - 안타레스 | Antares | 전갈의 심장인 붉은 초거성 @supergiant
+      - 폴라리스 | Polaris | 북극성, 맥동하는 노란 초거성 @supergiant
+      - 알니탁 | Alnitak | 오리온의 띠 동쪽 별 @supergiant
+      - 알닐람 | Alnilam | 오리온의 띠 가운데 별 @supergiant
+      - 민타카 | Mintaka | 오리온의 띠 서쪽 별 @supergiant
+      - 사이프 | Saiph | 오리온의 무릎에 있는 푸른 초거성 @supergiant
+      - 에니프 | Enif | 페가수스의 코에 있는 주황 초거성 @supergiant
+      - 웨젠 | Wezen | 큰개자리의 노란 초거성 @supergiant
+      - 알루드라 | Aludra | 큰개자리 꼬리의 푸른 초거성 @supergiant
+      - 아스피디스케 | Aspidiske | 용골자리의 흰 초거성 @supergiant
+      - 큰개자리 VY | VY Canis Majoris | 가장 큰 별로 꼽히는 붉은 극대거성 @supergiant
+      - 방패자리 UY | UY Scuti | 아주 큰 붉은 초거성 @supergiant
+      - 스티븐슨 2-18 | Stephenson 2-18 | 가장 큰 별 후보인 붉은 초거성 @supergiant
+      - 가닛 별 | Garnet Star | 세페우스자리 뮤, 아주 붉은 초거성 @supergiant
+      - 권총 별 | Pistol Star | 권총 성운 안의 아주 밝은 별 @supergiant
+      - 용골자리 에타 | Eta Carinae | 19세기에 크게 폭발했던 아주 무거운 별 @supergiant
+      - 백조자리 P | P Cygni | 밝기가 크게 변하는 청색 변광성 @supergiant
+    + 백색왜성 | White Dwarfs | 별이 타고 남은 작고 뜨거운 중심핵 @whitedwarf
+      - 루시 | BPM 37093 | 속이 결정으로 굳은 '다이아몬드 별' @whitedwarf
+      - WD 1856+534 | WD 1856+534 | 거대 행성이 가까이 도는 백색왜성 @whitedwarf
+      - 게자리 HM | HM Cancri | 5분 남짓에 한 바퀴 도는 백색왜성 쌍 @whitedwarf
+      - J0651 | SDSS J0651+2844 | 서로 가리는 백색왜성 쌍 @whitedwarf
+      - ZTF J1901+1458 | ZTF J1901+1458 | 달만 한 크기의 무거운 백색왜성 @whitedwarf
+      - 전갈자리 AR | AR Scorpii | 펄서처럼 빛을 내뿜는 백색왜성 @whitedwarf
+      - G 29-38 | G 29-38 | 먼지 원반이 있는 백색왜성 @whitedwarf
+      - LP 40-365 | LP 40-365 | 초신성에서 튕겨 나온 별 조각 @whitedwarf
+      - WD J0914+1914 | WD J0914+1914 | 거대 행성의 대기를 빨아들이는 백색왜성 @whitedwarf
+    + 갈색왜성 | Brown Dwarfs | 별이 되기엔 너무 가벼운 천체 @browndwarf
+      - 테이데 1 | Teide 1 | 처음 확인된 갈색왜성 가운데 하나 @browndwarf
+      - 2M1207 A | 2MASS J1207−3932 A | 처음으로 행성이 찍힌 갈색왜성 @browndwarf
+      - WISE 1828+2650 | WISE 1828+2650 | 아주 차가운 Y형 갈색왜성 @browndwarf
+      - CFBDSIR 2149−0403 | CFBDSIR 2149−0403 | 떠돌이 행성 같은 아주 가벼운 천체 @browndwarf
+      - 로스 458 C | Ross 458 C | 붉은 왜성 쌍을 멀리서 도는 갈색왜성 @browndwarf
+      - SDSS J1416+1348 | SDSS J1416+1348 | 갈색왜성 둘의 쌍 @browndwarf
+      - GD 165 B | GD 165 B | 백색왜성 곁에서 처음 찾은 L형 갈색왜성 @browndwarf
+      - HD 984 B | HD 984 B | 젊은 별 곁의 갈색왜성 @browndwarf
+    + 중성자성 | Neutron Stars | 초신성이 남긴 아주 빽빽한 별 @neutron
+      - 게 펄서 | Crab Pulsar | 게 성운 한가운데의 펄서 @neutron
+      - 돛자리 펄서 | Vela Pulsar | 하늘에서 가장 밝은 전파 펄서 가운데 하나 @neutron
+      - 헐스-테일러 펄서 | Hulse–Taylor Pulsar | 중력파의 첫 간접 증거가 된 쌍성 펄서 @neutron
+      - 이중 펄서 | Double Pulsar | 두 별 모두 펄서인 유일한 쌍 (PSR J0737−3039) @neutron
+      - 리치 | Lich | 처음으로 행성이 확인된 펄서 (PSR B1257+12) @neutron
+      - 게밍가 | Geminga | 감마선으로 처음 찾은 펄서 @neutron
+      - SGR 1806−20 | SGR 1806−20 | 2004년 거대한 섬광을 낸 마그네타 @neutron
+      - SGR 1900+14 | SGR 1900+14 | 독수리자리의 마그네타 @neutron
+      - 전갈자리 X-1 | Scorpius X-1 | 처음 찾은 태양계 밖 엑스선원 @neutron
+      - 헤르쿨레스자리 X-1 | Hercules X-1 | 엑스선 펄서 쌍성 @neutron
+      - 켄타우루스자리 X-3 | Centaurus X-3 | 처음 찾은 엑스선 펄서 @neutron
+      - PSR J1748−2446ad | PSR J1748−2446ad | 가장 빨리 도는 펄서 (1초에 716바퀴) @neutron
+      - PSR J0952−0607 | PSR J0952−0607 | 가장 무거운 중성자성 후보 @neutron
+      - RX J1856.5−3754 | RX J1856.5−3754 | 홀로 떨어진 가까운 중성자성 @neutron
+      - PSR J0740+6620 | PSR J0740+6620 | 아주 무거운 밀리초 펄서 @neutron
+      - 카시오페이아 A 중성자성 | Cas A Neutron Star | 카시오페이아 A 초신성 잔해 안의 중성자성 @neutron
+    + 블랙홀 | Black Holes | 빛도 빠져나오지 못하는 천체 @blackhole
+      - 궁수자리 A* | Sagittarius A* | 우리 은하 중심의 초대질량 블랙홀 @blackhole
+      - 백조자리 X-1 | Cygnus X-1 | 처음 블랙홀로 널리 인정된 엑스선 쌍성 @blackhole
+      - 백조자리 V404 | V404 Cygni | 2015년 크게 폭발한 블랙홀 쌍성 @blackhole
+      - GRO J1655−40 | GRO J1655−40 | 제트를 뿜는 블랙홀 쌍성 @blackhole
+      - GRS 1915+105 | GRS 1915+105 | 빛보다 빨라 보이는 제트를 뿜는 블랙홀 @blackhole
+      - 가이아 BH1 | Gaia BH1 | 가장 가까운 블랙홀 후보 가운데 하나 @blackhole
+      - 가이아 BH2 | Gaia BH2 | 붉은 거성과 짝을 이룬 조용한 블랙홀 @blackhole
+      - 가이아 BH3 | Gaia BH3 | 우리 은하에서 가장 무거운 항성 블랙홀 @blackhole
+      - A0620−00 | A0620−00 | 가까운 블랙홀 쌍성 @blackhole
+      - MAXI J1820+070 | MAXI J1820+070 | 2018년 밝아진 블랙홀 쌍성 @blackhole
+      - XTE J1118+480 | XTE J1118+480 | 은하 헤일로의 블랙홀 쌍성 @blackhole
+    + 성단 | Star Clusters | 함께 태어난 별들의 무리 @cluster
+      + 산개성단 | Open Clusters | 젊은 별 수백~수천 개가 느슨하게 모인 성단 @cluster
+        - 플레이아데스 | Pleiades | 좀생이별, 맨눈으로 보이는 푸른 성단 @cluster
+        - 히아데스 | Hyades | 가장 가까운 산개성단, 황소의 얼굴 @cluster
+        - 프레세페 | Praesepe | 게자리의 벌집 성단 @cluster
+        - 페르세우스자리 이중 성단 | Double Cluster | 나란히 붙은 두 산개성단 @cluster
+        - 야생오리 성단 | Wild Duck Cluster | 방패자리의 빽빽한 산개성단 (M11) @cluster
+        - 나비 성단 | Butterfly Cluster | 전갈자리의 산개성단 (M6) @cluster
+        - 프톨레마이오스 성단 | Ptolemy Cluster | 고대부터 알려진 전갈자리 성단 (M7) @cluster
+        - 보석상자 성단 | Jewel Box | 남십자자리의 화려한 성단 @cluster
+        - 남쪽 플레이아데스 | Southern Pleiades | 용골자리의 밝은 성단 (IC 2602) @cluster
+        - 큰곰자리 이동성단 | Ursa Major Moving Group | 북두칠성 대부분이 속한 별 무리 @cluster
+        - 머리털자리 성단 | Coma Star Cluster | 맨눈으로 보이는 넓은 성단 @cluster
+        - 크리스마스트리 성단 | Christmas Tree Cluster | 외뿔소자리의 젊은 성단 @cluster
+        - 트라페지움 성단 | Trapezium Cluster | 오리온 성운 한가운데의 젊은 성단 @cluster
+        - 웨스터룬드 1 | Westerlund 1 | 우리 은하에서 가장 무거운 젊은 성단 @cluster
+        - 웨스터룬드 2 | Westerlund 2 | 용골자리의 젊고 무거운 성단 @cluster
+        - 아치스 성단 | Arches Cluster | 은하 중심 가까이의 빽빽한 성단 @cluster
+        - 오중 성단 | Quintuplet Cluster | 은하 중심 가까이의 무거운 성단 @cluster
+        - M35 | Messier 35 | 쌍둥이자리의 산개성단 @cluster
+        - M67 | Messier 67 | 아주 오래된 산개성단 @cluster
+        - M41 | Messier 41 | 시리우스 남쪽의 산개성단 @cluster
+      + 구상성단 | Globular Clusters | 늙은 별 수십만 개가 공처럼 모인 성단 @globular
+        - 오메가 센타우리 | Omega Centauri | 우리 은하에서 가장 큰 구상성단 @globular
+        - 큰부리새자리 47 | 47 Tucanae | 남반구 하늘의 밝은 구상성단 @globular
+        - 헤르쿨레스자리 대성단 | Great Globular Cluster in Hercules | 북반구의 대표 구상성단 (M13) @globular
+        - M3 | Messier 3 | 변광성이 아주 많은 구상성단 @globular
+        - M4 | Messier 4 | 가장 가까운 구상성단 가운데 하나 @globular
+        - M5 | Messier 5 | 아주 오래된 구상성단 @globular
+        - M15 | Messier 15 | 중심이 매우 빽빽한 구상성단 @globular
+        - M22 | Messier 22 | 궁수자리의 밝은 구상성단 @globular
+        - M2 | Messier 2 | 물병자리의 큰 구상성단 @globular
+        - M80 | Messier 80 | 전갈자리의 빽빽한 구상성단 @globular
+        - M92 | Messier 92 | 헤르쿨레스자리의 오래된 구상성단 @globular
+        - M53 | Messier 53 | 머리털자리의 먼 구상성단 @globular
+        - NGC 6397 | NGC 6397 | 가장 가까운 구상성단 가운데 하나 @globular
+        - M54 | Messier 54 | 궁수자리 왜소은하에 속한 구상성단 @globular
+        - M10 | Messier 10 | 뱀주인자리의 구상성단 @globular
+        - M12 | Messier 12 | 뱀주인자리의 성긴 구상성단 @globular
+        - 테르잔 5 | Terzan 5 | 밀리초 펄서가 아주 많은 성단 @globular
+        - 팔로마 5 | Palomar 5 | 긴 별 꼬리를 남기며 흩어지는 성단 @globular
+        - M79 | Messier 79 | 토끼자리의 구상성단 @globular
+        - M68 | Messier 68 | 바다뱀자리의 구상성단 @globular
+    + 성운 | Nebulae | 별 사이의 가스와 먼지 구름 @nebula
+      + 발광·반사 성운 | Emission and Reflection Nebulae | 별빛을 받아 빛나는 가스와 먼지 @nebula
+        - 오리온 성운 | Orion Nebula | 맨눈으로 보이는 별 탄생 지역 (M42) @nebula
+        - 석호 성운 | Lagoon Nebula | 궁수자리의 큰 발광 성운 (M8) @nebula
+        - 독수리 성운 | Eagle Nebula | 창조의 기둥이 있는 성운 (M16) @nebula
+        - 오메가 성운 | Omega Nebula | 백조 모양의 발광 성운 (M17) @nebula
+        - 삼렬 성운 | Trifid Nebula | 세 갈래로 갈라져 보이는 성운 (M20) @nebula
+        - 장미 성운 | Rosette Nebula | 장미꽃 모양의 성운 @nebula
+        - 북아메리카 성운 | North America Nebula | 북아메리카 대륙 모양의 성운 @nebula
+        - 펠리컨 성운 | Pelican Nebula | 펠리컨 모양의 성운 @nebula
+        - 용골자리 성운 | Carina Nebula | 아주 크고 밝은 남쪽 하늘의 성운 @nebula
+        - 하트 성운 | Heart Nebula | 하트 모양의 성운 @nebula
+        - 영혼 성운 | Soul Nebula | 하트 성운 곁의 성운 @nebula
+        - 캘리포니아 성운 | California Nebula | 캘리포니아주 모양의 성운 @nebula
+        - 불꽃 성운 | Flame Nebula | 오리온의 띠 곁에서 타오르는 듯한 성운 @nebula
+        - 바너드 고리 | Barnard's Loop | 오리온자리를 감싼 큰 호 모양 성운 @nebula
+        - 원뿔 성운 | Cone Nebula | 원뿔 모양의 어두운 기둥이 있는 성운 @nebula
+        - 메로페 성운 | Merope Nebula | 플레이아데스의 푸른 반사 성운 @nebula
+        - 마녀 머리 성운 | Witch Head Nebula | 마녀 옆얼굴 모양의 반사 성운 @nebula
+        - 코끼리 코 성운 | Elephant's Trunk Nebula | 코끼리 코 모양의 가스 기둥 @nebula
+        - 초승달 성운 | Crescent Nebula | 볼프-레이에 별이 만든 거품 성운 @nebula
+        - 거품 성운 | Bubble Nebula | 무거운 별의 바람이 부풀린 거품 @nebula
+      + 행성상 성운 | Planetary Nebulae | 별이 죽으며 벗어 던진 가스 껍질 @pnebula
+        - 고리 성운 | Ring Nebula | 거문고자리의 고리 모양 성운 (M57) @pnebula
+        - 아령 성운 | Dumbbell Nebula | 아령 모양의 밝은 행성상 성운 (M27) @pnebula
+        - 고양이 눈 성운 | Cat's Eye Nebula | 겹겹이 복잡한 껍질의 성운 @pnebula
+        - 나선 성운 | Helix Nebula | 가장 가까운 행성상 성운 가운데 하나 @pnebula
+        - 에스키모 성운 | Eskimo Nebula | 털모자를 쓴 얼굴 같은 성운 @pnebula
+        - 올빼미 성운 | Owl Nebula | 올빼미 얼굴 같은 성운 (M97) @pnebula
+        - 벌레 성운 | Bug Nebula | 나비 날개 모양의 성운 (NGC 6302) @pnebula
+        - 남쪽 고리 성운 | Southern Ring Nebula | 웹 망원경의 첫 사진에 담긴 성운 @pnebula
+        - 토성 성운 | Saturn Nebula | 토성처럼 보이는 성운 @pnebula
+        - 목성의 유령 | Ghost of Jupiter | 목성만 하게 보이는 성운 @pnebula
+        - 붉은 직사각형 성운 | Red Rectangle Nebula | 직사각형으로 보이는 원시 행성상 성운 @pnebula
+        - 부메랑 성운 | Boomerang Nebula | 우주에서 가장 차가운 곳으로 알려진 성운 @pnebula
+        - 작은 아령 성운 | Little Dumbbell Nebula | 페르세우스자리의 작은 성운 (M76) @pnebula
+        - 개미 성운 | Ant Nebula | 개미 모양의 성운 @pnebula
+        - 스피로그래프 성운 | Spirograph Nebula | 무늬가 정교한 작은 성운 @pnebula
+      + 암흑 성운 | Dark Nebulae | 뒤쪽 빛을 가리는 짙은 먼지 구름 @darknebula
+        - 말머리 성운 | Horsehead Nebula | 말 머리 모양의 암흑 성운 @darknebula
+        - 석탄자루 성운 | Coalsack Nebula | 남십자자리 곁의 맨눈으로 보이는 암흑 성운 @darknebula
+        - 파이프 성운 | Pipe Nebula | 담뱃대 모양의 암흑 성운 @darknebula
+        - 뱀 성운 | Snake Nebula | S자 모양의 가는 암흑 성운 (바너드 72) @darknebula
+        - 바너드 68 | Barnard 68 | 뒤의 별을 완전히 가리는 작은 먼지 구름 @darknebula
+        - 바너드 86 | Barnard 86 | 성단 곁의 잉크 얼룩 같은 암흑 성운 @darknebula
+        - 새커리 구상체 | Thackeray's Globules | 밝은 성운 앞의 작은 먼지 덩어리 @darknebula
+      + 초신성 잔해 | Supernova Remnants | 별이 폭발하고 남은 가스 @snr
+        - 게 성운 | Crab Nebula | 1054년 기록된 초신성의 잔해 (M1) @snr
+        - 카시오페이아 A | Cassiopeia A | 가장 밝은 전파원 가운데 하나인 초신성 잔해 @snr
+        - 베일 성운 | Veil Nebula | 백조자리 고리의 가는 실 같은 잔해 @snr
+        - 티코 초신성 잔해 | Tycho's Supernova Remnant | 1572년 티코 브라헤가 본 초신성의 잔해 @snr
+        - 케플러 초신성 잔해 | Kepler's Supernova Remnant | 1604년 케플러가 본 초신성의 잔해 @snr
+        - 돛자리 초신성 잔해 | Vela Supernova Remnant | 돛자리 펄서를 남긴 큰 잔해 @snr
+        - 해파리 성운 | Jellyfish Nebula | 해파리 모양의 초신성 잔해 (IC 443) @snr
+        - W49B | W49B | 블랙홀을 남겼을지도 모르는 잔해 @snr
+        - G1.9+0.3 | G1.9+0.3 | 우리 은하에서 가장 젊은 초신성 잔해 @snr
+        - 고물자리 A | Puppis A | 돛자리 잔해와 겹쳐 보이는 잔해 @snr
+        - RCW 86 | RCW 86 | 185년 중국에서 기록된 초신성의 잔해로 여겨지는 것 @snr
+        - 시몬스 147 | Simeis 147 | 스파게티 성운이라 불리는 넓은 잔해 @snr
+        - 매너티 성운 | Manatee Nebula | 마이크로퀘이사 SS 433이 만든 잔해 (W50) @snr
+        - SN 1987A | SN 1987A | 대마젤란 은하에서 1987년 터진 가까운 초신성 @snr
+    + 외계행성 | Exoplanets | 태양이 아닌 별을 도는 행성 @exoplanet
+      + 거대 행성 | Giant Exoplanets | 목성처럼 큰 외계행성 @exoplanet
+        - 디미디움 | Dimidium | 페가수스자리 51 b, 태양 같은 별을 도는 첫 외계행성 @exoplanet
+        - 갈릴레오 | Galileo | 게자리 55 b, 뜨거운 목성 @exoplanet
+        - 브라헤 | Brahe | 게자리 55 c @exoplanet
+        - 리페르스헤이 | Lipperhey | 게자리 55 d, 멀리 도는 거대 행성 @exoplanet
+        - 해리엇 | Harriot | 게자리 55 f, 생명 가능 지대의 거대 행성 @exoplanet
+        - 타파오통 | Taphao Thong | 큰곰자리 47 b @exoplanet
+        - 사파르 | Saffar | 안드로메다자리 입실론 b @exoplanet
+        - 타드모르 | Tadmor | 세페우스자리 감마 Ab, 쌍성 안의 행성 @exoplanet
+        - 오시리스 | Osiris | HD 209458 b, 처음 대기가 확인된 외계행성 @exoplanet
+        - HD 189733 b | HD 189733 b | 옆으로 유리 비가 내리는 푸른 행성 @exoplanet
+        - WASP-12b | WASP-12b | 별에 먹히며 찌그러진 행성 @exoplanet
+        - WASP-17b | WASP-17b | 아주 부풀어 오른 역행 행성 @exoplanet
+        - 틸로스 | Tylos | WASP-121b, 금속 구름이 있는 아주 뜨거운 행성 @exoplanet
+        - KELT-9b | KELT-9b | 가장 뜨거운 행성 가운데 하나 @exoplanet
+        - 케플러-16b | Kepler-16b | 두 별을 함께 도는 행성 @exoplanet
+        - 화가자리 베타 b | Beta Pictoris b | 사진으로 찍힌 젊은 거대 행성 @exoplanet
+        - 에리다누스자리 51 b | 51 Eridani b | 사진으로 찍힌 젊은 목성형 행성 @exoplanet
+        - HR 8799 b | HR 8799 b | 사진으로 찍힌 네 행성 가운데 가장 바깥 행성 @exoplanet
+        - HR 8799 c | HR 8799 c | 사진으로 찍힌 네 행성 가운데 하나 @exoplanet
+        - 2M1207 b | 2M1207 b | 처음으로 사진에 찍힌 외계행성 @exoplanet
+      + 해왕성형 행성 | Neptune-like Exoplanets | 해왕성처럼 두꺼운 대기를 가진 행성 @exoplanet
+        - 글리제 436 b | Gliese 436 b | 혜성 같은 꼬리가 있는 뜨거운 해왕성 @exoplanet
+        - GJ 1214 b | GJ 1214 b | 두꺼운 안개에 싸인 미니 해왕성 @exoplanet
+        - K2-18 b | K2-18 b | 생명 가능 지대의 미니 해왕성 @exoplanet
+        - HAT-P-11b | HAT-P-11b | 대기에 수증기가 확인된 해왕성형 행성 @exoplanet
+        - TOI-270 d | TOI-270 d | 물이 많을 수 있는 미니 해왕성 @exoplanet
+        - LTT 9779 b | LTT 9779 b | 거울처럼 빛을 반사하는 뜨거운 해왕성 @exoplanet
+        - WASP-107b | WASP-107b | 솜사탕처럼 가벼운 행성 @exoplanet
+        - 글리제 3470 b | Gliese 3470 b | 대기가 날아가는 행성 @exoplanet
+        - 케플러-22b | Kepler-22b | 생명 가능 지대에서 처음 확인된 행성 @exoplanet
+      + 지구형 행성 | Terrestrial Exoplanets | 지구처럼 단단한 표면이 있을 법한 행성 @exoplanet
+        - 케플러-186f | Kepler-186f | 생명 가능 지대의 첫 지구 크기 행성 @exoplanet
+        - 케플러-452b | Kepler-452b | 지구의 사촌이라 불린 행성 @exoplanet
+        - 케플러-442b | Kepler-442b | 생명 가능 지대의 슈퍼지구 @exoplanet
+        - 케플러-62f | Kepler-62f | 생명 가능 지대의 슈퍼지구 @exoplanet
+        - LHS 1140 b | LHS 1140 b | 얼음 바다가 있을지도 모르는 슈퍼지구 @exoplanet
+        - 글리제 667 Cc | Gliese 667 Cc | 삼중성 안의 생명 가능 지대 행성 @exoplanet
+        - TOI-700 d | TOI-700 d | 생명 가능 지대의 지구 크기 행성 @exoplanet
+        - 로스 128 b | Ross 128 b | 조용한 붉은 왜성을 도는 지구 크기 행성 @exoplanet
+        - 티가든별 b | Teegarden's Star b | 지구와 비슷한 빛을 받는 행성 @exoplanet
+        - 볼프 1061 c | Wolf 1061 c | 가까운 별의 생명 가능 지대 행성 @exoplanet
+        - 케플러-10b | Kepler-10b | 케플러가 처음 찾은 암석 행성 @exoplanet
+        - 얀선 | Janssen | 게자리 55 e, 용암 바다가 있을 법한 슈퍼지구 @exoplanet
+        - 코로-7b | CoRoT-7b | 처음 지름과 질량이 함께 재어진 암석 행성 @exoplanet
+        - 케플러-1649c | Kepler-1649c | 지구 크기의 생명 가능 지대 행성 @exoplanet
+        - GJ 1132 b | GJ 1132 b | 대기가 다시 만들어지는 암석 행성 @exoplanet
+        - 드라우그르 | Draugr | PSR B1257+12 b, 가장 가벼운 행성 가운데 하나 @exoplanet
+        - 폴터가이스트 | Poltergeist | PSR B1257+12 c, 펄서를 도는 행성 @exoplanet
+        - 포베토르 | Phobetor | PSR B1257+12 d, 펄서를 도는 행성 @exoplanet
+        + 트라피스트-1 행성계 | TRAPPIST-1 System | 지구 크기 행성 일곱이 붉은 왜성을 도는 행성계 @exoplanet
+          - 트라피스트-1b | TRAPPIST-1b | 가장 안쪽의 뜨거운 행성 @exoplanet
+          - 트라피스트-1c | TRAPPIST-1c | 두꺼운 대기가 없을 것으로 보이는 행성 @exoplanet
+          - 트라피스트-1d | TRAPPIST-1d | 생명 가능 지대 안쪽 끝의 행성 @exoplanet
+          - 트라피스트-1e | TRAPPIST-1e | 생명 가능 지대의 행성 @exoplanet
+          - 트라피스트-1f | TRAPPIST-1f | 생명 가능 지대의 행성 @exoplanet
+          - 트라피스트-1g | TRAPPIST-1g | 생명 가능 지대 바깥쪽의 행성 @exoplanet
+          - 트라피스트-1h | TRAPPIST-1h | 가장 바깥의 차가운 행성 @exoplanet
+  + 국부은하군 | Local Group | 우리 은하와 안드로메다 은하가 이끄는 은하 무리 @galaxy
+    + 우리 은하의 위성 은하 | Satellites of the Milky Way | 우리 은하 둘레를 도는 작은 은하 @dwarfgalaxy
+      - 대마젤란 은하 | Large Magellanic Cloud | 우리 은하의 가장 큰 위성 은하 @irregular
+      - 소마젤란 은하 | Small Magellanic Cloud | 남반구에서 맨눈으로 보이는 왜소은하 @irregular
+      - 궁수자리 왜소 타원은하 | Sagittarius Dwarf Elliptical | 우리 은하에 삼켜지고 있는 은하 @dwarfgalaxy
+      - 큰개자리 왜소은하 | Canis Major Dwarf | 가장 가까운 은하 후보 @dwarfgalaxy
+      - 용자리 왜소은하 | Draco Dwarf | 암흑 물질이 아주 많은 왜소은하 @dwarfgalaxy
+      - 작은곰자리 왜소은하 | Ursa Minor Dwarf | 오래된 별로 이루어진 왜소은하 @dwarfgalaxy
+      - 조각가자리 왜소은하 | Sculptor Dwarf | 남쪽 하늘의 왜소 구형 은하 @dwarfgalaxy
+      - 화로자리 왜소은하 | Fornax Dwarf | 구상성단을 거느린 왜소은하 @dwarfgalaxy
+      - 용골자리 왜소은하 | Carina Dwarf | 별이 여러 번 태어난 왜소은하 @dwarfgalaxy
+      - 육분의자리 왜소은하 | Sextans Dwarf | 크고 흐린 왜소 구형 은하 @dwarfgalaxy
+      - 사자자리 I | Leo I | 레굴루스 곁의 왜소은하 @dwarfgalaxy
+      - 사자자리 II | Leo II | 사자자리의 왜소은하 @dwarfgalaxy
+      - 목동자리 I | Boötes I | 아주 어두운 왜소은하 @dwarfgalaxy
+      - 컵자리 II | Crater II | 넓고 아주 흐린 왜소은하 @dwarfgalaxy
+      - 공기펌프자리 2 | Antlia 2 | 크기에 비해 아주 흐린 왜소은하 @dwarfgalaxy
+    + 안드로메다 은하와 위성 은하 | Andromeda and its Satellites | 안드로메다 은하와 그 둘레의 은하 @galaxy
+      - 안드로메다 은하 | Andromeda Galaxy | 맨눈으로 보이는 가장 먼 천체, 국부은하군에서 가장 큰 은하 (M31) @galaxy
+      - M32 | Messier 32 | 안드로메다 은하 곁의 작은 타원은하 @elliptical
+      - M110 | Messier 110 | 안드로메다 은하의 왜소 타원은하 @elliptical
+      - NGC 185 | NGC 185 | 안드로메다의 왜소 위성 은하 @dwarfgalaxy
+      - NGC 147 | NGC 147 | 안드로메다의 왜소 위성 은하 @dwarfgalaxy
+      - 안드로메다 I | Andromeda I | 안드로메다의 왜소 구형 은하 @dwarfgalaxy
+      - 안드로메다 II | Andromeda II | 안드로메다의 왜소 구형 은하 @dwarfgalaxy
+      - 안드로메다 III | Andromeda III | 안드로메다의 왜소 구형 은하 @dwarfgalaxy
+      - 안드로메다 XIX | Andromeda XIX | 아주 넓게 퍼진 흐린 왜소은하 @dwarfgalaxy
+      - 메이올 II | Mayall II | 안드로메다 은하의 가장 밝은 구상성단 @globular
+    + 국부은하군의 다른 은하 | Other Local Group Galaxies | 국부은하군의 다른 은하들 @galaxy
+      - 삼각형자리 은하 | Triangulum Galaxy | 국부은하군에서 세 번째로 큰 나선 은하 (M33) @galaxy
+      - 바너드 은하 | Barnard's Galaxy | 궁수자리의 불규칙 왜소은하 (NGC 6822) @irregular
+      - IC 1613 | IC 1613 | 고래자리의 불규칙 왜소은하 @irregular
+      - 볼프-룬드마크-멜로트 은하 | Wolf–Lundmark–Melotte | 국부은하군 변두리의 왜소은하 @irregular
+      - 레오 T | Leo T | 가스가 남아 있는 아주 작은 은하 @dwarfgalaxy
+      - IC 10 | IC 10 | 별이 활발히 태어나는 왜소은하 @irregular
+      - 피닉스 왜소은하 | Phoenix Dwarf | 불사조자리의 왜소은하 @dwarfgalaxy
+      - 큰부리새자리 왜소은하 | Tucana Dwarf | 외딴 왜소 구형 은하 @dwarfgalaxy
+      - 페가수스 왜소 불규칙은하 | Pegasus Dwarf Irregular | 페가수스자리의 왜소은하 @irregular
+      - 물병자리 왜소은하 | Aquarius Dwarf | 물병자리의 왜소은하 @irregular
+  + 이름난 은하 | Notable Galaxies | 국부은하군 바깥의 이름난 은하 @galaxy
+    + 나선 은하 | Spiral Galaxies | 소용돌이 팔이 있는 은하 @galaxy
+      - 소용돌이 은하 | Whirlpool Galaxy | 작은 은하와 얽힌 나선 은하 (M51) @galaxy
+      - 바람개비 은하 | Pinwheel Galaxy | 정면으로 보이는 큰 나선 은하 (M101) @galaxy
+      - 솜브레로 은하 | Sombrero Galaxy | 먼지 띠가 모자 챙처럼 보이는 은하 (M104) @galaxy
+      - 해바라기 은하 | Sunflower Galaxy | 팔이 꽃잎처럼 촘촘한 은하 (M63) @galaxy
+      - 검은 눈 은하 | Black Eye Galaxy | 중심 앞에 짙은 먼지 띠가 있는 은하 (M64) @galaxy
+      - 보데 은하 | Bode's Galaxy | 큰곰자리의 밝은 나선 은하 (M81) @galaxy
+      - 조각가자리 은하 | Sculptor Galaxy | 별이 폭발적으로 태어나는 은하 (NGC 253) @galaxy
+      - 바늘 은하 | Needle Galaxy | 옆으로 보여 바늘처럼 가는 은하 (NGC 4565) @galaxy
+      - 유령 은하 | Phantom Galaxy | 아주 흐리고 대칭이 좋은 은하 (M74) @galaxy
+      - 불꽃놀이 은하 | Fireworks Galaxy | 초신성이 자주 터지는 은하 (NGC 6946) @galaxy
+      - 숨은 은하 | Hidden Galaxy | 우리 은하 원반 뒤에 가려진 은하 (IC 342) @galaxy
+      - M106 | Messier 106 | 활동성 중심핵이 있는 나선 은하 @galaxy
+      - M66 | Messier 66 | 사자자리 삼중주의 은하 @galaxy
+      - M65 | Messier 65 | 사자자리 삼중주의 은하 @galaxy
+      - NGC 7331 | NGC 7331 | 우리 은하와 닮은 은하 @galaxy
+      - 고래 은하 | Whale Galaxy | 고래처럼 보이는 옆모습의 은하 (NGC 4631) @galaxy
+      - 하키 스틱 은하 | Hockey Stick Galaxy | 하키 스틱처럼 휜 은하 (NGC 4656) @galaxy
+    + 막대 나선 은하 | Barred Spiral Galaxies | 가운데에 막대 구조가 있는 나선 은하 @galaxy
+      - NGC 1300 | NGC 1300 | 막대 나선 은하의 본보기 @galaxy
+      - NGC 1365 | NGC 1365 | 큰 막대를 가진 화로자리의 은하 @galaxy
+      - M95 | Messier 95 | 고리 모양 중심부가 있는 은하 @galaxy
+      - M109 | Messier 109 | 큰곰자리의 막대 나선 은하 @galaxy
+      - M58 | Messier 58 | 처녀자리 은하단의 막대 나선 은하 @galaxy
+      - NGC 1097 | NGC 1097 | 작은 은하를 거느린 막대 나선 은하 @galaxy
+      - NGC 1672 | NGC 1672 | 별 탄생이 활발한 막대 나선 은하 @galaxy
+      - NGC 6744 | NGC 6744 | 우리 은하와 아주 닮은 은하 @galaxy
+      - NGC 2903 | NGC 2903 | 사자자리의 밝은 막대 나선 은하 @galaxy
+      - M61 | Messier 61 | 초신성이 자주 터지는 은하 @galaxy
+      - 남쪽 바람개비 은하 | Southern Pinwheel Galaxy | 남쪽 하늘의 밝은 막대 나선 은하 (M83) @galaxy
+      - M91 | Messier 91 | 처녀자리 은하단의 막대 나선 은하 @galaxy
+    + 타원·렌즈형 은하 | Elliptical and Lenticular Galaxies | 팔이 없이 둥근 은하 @elliptical
+      - M49 | Messier 49 | 처녀자리 은하단에서 가장 밝은 은하 @elliptical
+      - M60 | Messier 60 | 나선 은하와 짝을 이룬 거대 타원은하 @elliptical
+      - M86 | Messier 86 | 마카리안 사슬의 타원은하 @elliptical
+      - M84 | Messier 84 | 마카리안 사슬의 렌즈형 은하 @elliptical
+      - M89 | Messier 89 | 거의 완전한 공 모양의 타원은하 @elliptical
+      - M59 | Messier 59 | 처녀자리 은하단의 타원은하 @elliptical
+      - IC 1101 | IC 1101 | 가장 큰 은하로 꼽히는 거대 타원은하 @elliptical
+      - 마페이 1 | Maffei 1 | 우리 은하 먼지 뒤에 가려진 가까운 타원은하 @elliptical
+      - M105 | Messier 105 | 사자자리의 타원은하 @elliptical
+      - 방추 은하 | Spindle Galaxy | 옆으로 보이는 렌즈형 은하 (NGC 5866) @elliptical
+      - NGC 1132 | NGC 1132 | 홀로 남은 '화석 은하군'의 거대 타원은하 @elliptical
+    + 불규칙·특이 은하 | Irregular and Peculiar Galaxies | 모양이 일정하지 않거나 특이한 은하 @irregular
+      - 시가 은하 | Cigar Galaxy | 별이 폭발적으로 태어나는 은하 (M82) @irregular
+      - 더듬이 은하 | Antennae Galaxies | 충돌하는 두 은하 @irregular
+      - 수레바퀴 은하 | Cartwheel Galaxy | 충돌로 생긴 고리 은하 @irregular
+      - 쥐 은하 | Mice Galaxies | 꼬리가 길게 늘어진 충돌 은하 @irregular
+      - 호그 천체 | Hoag's Object | 둥근 고리에 둘러싸인 은하 @irregular
+      - 올챙이 은하 | Tadpole Galaxy | 긴 꼬리가 달린 은하 @irregular
+      - 장미 은하 | Arp 273 | 장미꽃처럼 보이는 두 은하 @irregular
+      - NGC 1427A | NGC 1427A | 은하단 속을 지나며 찌그러진 은하 @irregular
+      - NGC 4449 | NGC 4449 | 별 탄생이 활발한 불규칙 은하 @irregular
+      - 츠비키 18 | I Zwicky 18 | 아주 원시적인 왜소은하 @irregular
+      - 말린 1 | Malin 1 | 아주 크고 흐린 나선 은하 @galaxy
+      - 드래곤플라이 44 | Dragonfly 44 | 암흑 물질이 대부분인 흐린 은하 @dwarfgalaxy
+      - NGC 1052-DF2 | NGC 1052-DF2 | 암흑 물질이 거의 없어 보이는 은하 @dwarfgalaxy
+    + 아주 먼 천체 | Most Distant Objects | 빅뱅 뒤 얼마 되지 않은 때의 은하와 별 @galaxy
+      - GN-z11 | GN-z11 | 빅뱅 뒤 약 4억 년의 은하 @dwarfgalaxy
+      - JADES-GS-z14-0 | JADES-GS-z14-0 | 웹 망원경이 찾은 아주 먼 은하 @dwarfgalaxy
+      - MoM-z14 | MoM-z14 | 빅뱅 뒤 약 2억 8천만 년의 은하 @dwarfgalaxy
+      - HD1 | HD1 | 아주 먼 은하 후보 @dwarfgalaxy
+      - 에아렌델 | Earendel | 중력 렌즈로 보인 가장 먼 별 @star_blue
+      - MACS0647-JD | MACS0647-JD | 중력 렌즈로 세 번 보이는 먼 은하 @dwarfgalaxy
+      - CR7 | Cosmos Redshift 7 | 아주 밝은 먼 은하 @dwarfgalaxy
+      - EGSY8p7 | EGSY8p7 | 수소 빛이 새어 나온 먼 은하 @dwarfgalaxy
+  + 은하단·초은하단 | Galaxy Clusters and Superclusters | 은하 수백~수천 개가 모인 무리 @gcluster
+    - 처녀자리 은하단 | Virgo Cluster | 가장 가까운 큰 은하단 @gcluster
+    - 머리털자리 은하단 | Coma Cluster | 암흑 물질이 처음 짐작된 은하단 @gcluster
+    - 화로자리 은하단 | Fornax Cluster | 남쪽 하늘의 가까운 은하단 @gcluster
+    - 페르세우스자리 은하단 | Perseus Cluster | 엑스선으로 가장 밝은 은하단 @gcluster
+    - 헤르쿨레스자리 은하단 | Hercules Cluster | 나선 은하가 많은 은하단 @gcluster
+    - 총알 은하단 | Bullet Cluster | 암흑 물질의 증거가 된 충돌 은하단 @gcluster
+    - 엘 고르도 | El Gordo | 아주 무거운 충돌 은하단 @gcluster
+    - 아벨 1689 | Abell 1689 | 중력 렌즈 호가 많은 은하단 @gcluster
+    - 아벨 2218 | Abell 2218 | 중력 렌즈 호로 이름난 은하단 @gcluster
+    - 아벨 370 | Abell 370 | 처음 중력 렌즈 호가 확인된 은하단 @gcluster
+    - 판도라 은하단 | Pandora's Cluster | 여러 은하단이 부딪친 은하단 (아벨 2744) @gcluster
+    - 바다뱀자리 은하단 | Hydra Cluster | 바다뱀자리의 큰 은하단 @gcluster
+    - 켄타우루스자리 은하단 | Centaurus Cluster | 켄타우루스자리의 은하단 @gcluster
+    - 스테판 오중주 | Stephan's Quintet | 다섯 은하가 모여 보이는 무리 @gcluster
+    - 라니아케아 초은하단 | Laniakea Supercluster | 우리 은하가 속한 초은하단 @gcluster
+    - 처녀자리 초은하단 | Virgo Supercluster | 국부은하군이 속한 초은하단 @gcluster
+    - 섀플리 초은하단 | Shapley Supercluster | 가까운 우주에서 가장 무거운 초은하단 @gcluster
+    - 슬론 장성 | Sloan Great Wall | 은하가 벽처럼 길게 늘어선 구조 @gcluster
+    - 거대 인력체 | Great Attractor | 주변 은하를 끌어당기는 무거운 지역 @gcluster
+    - 목동자리 거대 공동 | Boötes Void | 은하가 거의 없는 아주 큰 빈 공간 @cosmos
+  + 퀘이사·활동은하 | Quasars and Active Galaxies | 중심의 거대 블랙홀이 밝게 빛나는 은하 @quasar
+    - 3C 273 | 3C 273 | 처음 확인된 퀘이사 @quasar
+    - 3C 48 | 3C 48 | 처음 찾은 퀘이사 후보 @quasar
+    - 센타우루스자리 A | Centaurus A | 가장 가까운 전파 은하 @quasar
+    - M87 | Messier 87 | 블랙홀 그림자가 처음 찍힌 거대 타원은하 @quasar
+    - 백조자리 A | Cygnus A | 아주 밝은 전파 은하 @quasar
+    - M77 | Messier 77 | 가까운 세이퍼트 은하 @quasar
+    - 마카리안 231 | Markarian 231 | 가까운 퀘이사 @quasar
+    - 마카리안 421 | Markarian 421 | 가까운 블레이자 @quasar
+    - 마카리안 501 | Markarian 501 | 아주 높은 에너지의 감마선을 내는 블레이자 @quasar
+    - 도마뱀자리 BL | BL Lacertae | 블레이자의 본보기 @quasar
+    - OJ 287 | OJ 287 | 블랙홀 쌍이 있다고 여겨지는 블레이자 @quasar
+    - TON 618 | TON 618 | 가장 무거운 블랙홀 가운데 하나를 품은 퀘이사 @quasar
+    - 쌍둥이 퀘이사 | Twin Quasar | 중력 렌즈로 둘로 보이는 퀘이사 (Q0957+561) @quasar
+    - 아인슈타인 십자가 | Einstein Cross | 중력 렌즈로 넷으로 보이는 퀘이사 @quasar
+    - 3C 279 | 3C 279 | 빛보다 빨라 보이는 제트의 블레이자 @quasar
+    - ULAS J1342+0928 | ULAS J1342+0928 | 아주 먼 퀘이사 @quasar
+    - APM 08279+5255 | APM 08279+5255 | 물이 아주 많이 발견된 퀘이사 @quasar
+    - 헤르쿨레스자리 A | Hercules A | 거대한 제트를 뿜는 전파 은하 @quasar
+    - TXS 0506+056 | TXS 0506+056 | 고에너지 중성미자의 근원으로 확인된 블레이자 @quasar
+    - S5 0014+81 | S5 0014+81 | 아주 밝은 퀘이사 @quasar

@@ -31,11 +31,17 @@ export function addButtons(app, onChange) {
   return { el: box, render };
 }
 
+// 계통 버튼: 이름 아래 줄에 계통 안의 카드 수
+function linButton(app, id, onclick) {
+  const L = app.L(id);
+  return h('button', { class: 'linpick', onclick }, h('span', { class: 'nm' }, L.name), h('span', { class: 'cnt num' }, `카드 ${n(L.cards.length)}장`));
+}
+
 async function selectWindow(app, done) {
   const ids = app.lockedIds();
   const chosen = await new Promise((resolve) => {
     let ov;
-    const grid = h('div', { class: 'grid3' }, ids.map((id) => h('button', { onclick: () => { ov.close(); resolve(id); } }, app.L(id).name)));
+    const grid = h('div', { class: 'grid3' }, ids.map((id) => linButton(app, id, () => { ov.close(); resolve(id); })));
     const d = h('div', { class: 'dialog' }, h('h2', {}, '계통 선택 추가'),
       h('div', { class: 'body', style: { marginBottom: '12px' } }, '열 계통을 고르세요. 금색 티켓 1장을 씁니다.'), grid,
       h('div', { class: 'btns' }, h('button', { class: 'btn', onclick: () => { ov.close(); resolve(null); } }, '취소')));
@@ -76,7 +82,7 @@ export function lockedWindow(app) {
   const showList = () => {
     body.innerHTML = '';
     if (!ids.length) { body.append(h('div', { class: 'body' }, '잠긴 계통이 없습니다.')); return; }
-    body.append(h('div', { class: 'grid3' }, ids.map((id) => h('button', { onclick: () => showOne(id) }, app.L(id).name))));
+    body.append(h('div', { class: 'grid3' }, ids.map((id) => linButton(app, id, () => showOne(id)))));
   };
   const showOne = (id) => {
     const L = app.L(id);

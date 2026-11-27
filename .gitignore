@@ -3,3 +3,4 @@ tools/font-src/
 __pycache__/
 *.pyc
 .DS_Store
+tools/geo/raw/
