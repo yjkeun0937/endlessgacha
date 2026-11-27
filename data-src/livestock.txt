@@ -1,0 +1,887 @@
+# 무한뽑기 계통 원본: 가축 동물
+#
+# 형식
+#   @키 값                      계통 정보
+#   + 한국명 | 다른 이름 | 정보 @그림종류   그룹(= 부모 그룹의 연결 카드). 들여쓰기 2칸이 한 단계
+#   - 한국명 | 다른 이름 | 정보 @그림종류   일반 카드
+#   그림종류(@dog 등)는 생략하면 위 그룹의 것을 물려받는다.
+#   정보는 카드 텍스트 박스의 기본 정보(원산지 등)다.
+#
+# 출처: 개 품종 이름과 FCI 그룹·섹션 구분은 FCI 품종 목록(fci.be/nomenclature)을 따랐다.
+#   1그룹은 FCI 누리집에서 확인했고, 2~10그룹은 v0.1에서 확인하지 못해 다시 확인이 필요하다.
+#   고양이·말·소 등 다른 가축 품종은 널리 알려진 품종을 골랐다(검토 필요).
+
+@id livestock
+@name 가축 동물
+@en Domestic Animals
+@desc 사람이 길들여 함께 살아온 동물들. 개는 FCI 그룹과 섹션, 그 밖의 가축은 품종 무리로 나눴다.
+@flavor 늑대가 개가 되고, 들소가 소가 되기까지 만 년. 그동안 사람은 동물을 고르고, 동물은 사람을 골랐다.
+
++ 가축 동물 | Domestic Animals | 사람이 길들인 동물 전체 @dog
+  + 개 | Dog | 늑대에서 가축화된 가장 오래된 가축 @dog
+    + 목양견·목축견 (FCI 1그룹) | Sheepdogs and Cattledogs | FCI 1그룹
+      + 영국 목양견 | British Sheepdogs | FCI 1그룹 1섹션
+        - 비어디드 콜리 | Bearded Collie | 영국
+        - 보더 콜리 | Border Collie | 영국
+        - 러프 콜리 | Rough Collie | 영국
+        - 스무스 콜리 | Smooth Collie | 영국
+        - 올드 잉글리시 시프도그 | Old English Sheepdog | 영국
+        - 셔틀랜드 시프도그 | Shetland Sheepdog | 영국
+      + 서유럽 목양견 | Western European Sheepdogs | FCI 1그룹 1섹션
+        - 벨지안 셰퍼드 독 | Belgian Shepherd Dog | 벨기에
+        - 스키퍼키 | Schipperke | 벨기에
+        - 보스롱 | Beauce Sheepdog | 프랑스
+        - 브리아드 | Briard | 프랑스
+        - 피레니안 시프도그 (장모) | Long-haired Pyrenean Sheepdog | 프랑스
+        - 피레니안 시프도그 (단모 얼굴) | Pyrenean Sheepdog - Smooth Faced | 프랑스
+        - 피카르디 시프도그 | Picardy Sheepdog | 프랑스
+        - 더치 스하펜두스 | Dutch Schapendoes | 네덜란드
+        - 더치 셰퍼드 독 | Dutch Shepherd Dog | 네덜란드
+        - 사를로스 울프하운드 | Saarloos Wolfhond | 네덜란드
+      + 중·동유럽 목양견 | Central and Eastern European Sheepdogs | FCI 1그룹 1섹션
+        - 저먼 셰퍼드 독 | German Shepherd Dog | 독일
+        - 화이트 스위스 셰퍼드 독 | White Swiss Shepherd Dog | 스위스
+        - 크로아티안 셰퍼드 독 | Croatian Shepherd Dog | 크로아티아
+        - 체코슬로바키안 울프독 | Czechoslovakian Wolfdog | 체코슬로바키아
+        - 코몬도르 | Komondor | 헝가리
+        - 쿠바스 | Kuvasz | 헝가리
+        - 무디 | Mudi | 헝가리
+        - 풀리 | Puli | 헝가리
+        - 푸미 | Pumi | 헝가리
+        - 폴리시 롤런드 시프도그 | Polish Lowland Sheepdog | 폴란드
+        - 폴리시 타트라 셰퍼드 | Polish Tatra Shepherd | 폴란드
+        - 루마니안 카르파티안 셰퍼드 독 | Romanian Carpathian Shepherd Dog | 루마니아
+        - 루마니안 미오리틱 셰퍼드 독 | Romanian Mioritic Shepherd Dog | 루마니아
+        - 사우스 러시안 셰퍼드 독 | South Russian Shepherd Dog | 러시아
+        - 슬로바키안 추바치 | Slovakian Chuvach | 슬로바키아
+      + 남유럽·신대륙 목양견 | Southern European and New World Sheepdogs | FCI 1그룹 1섹션
+        - 마렘마 시프도그 | Abruzzes and Maremma Shepherd Dog | 이탈리아
+        - 베르가마스코 셰퍼드 독 | Bergamasco Shepherd Dog | 이탈리아
+        - 포르투갈 시프도그 | Portuguese Sheepdog | 포르투갈
+        - 카탈란 시프도그 | Catalan Sheepdog | 스페인
+        - 마요르카 셰퍼드 독 | Majorca Shepherd Dog | 스페인
+        - 오스트레일리안 켈피 | Australian Kelpie | 오스트레일리아
+        - 오스트레일리안 셰퍼드 | Australian Shepherd | 미국
+      + 목축견 | Cattledogs | FCI 1그룹 2섹션
+        - 오스트레일리안 캐틀 독 | Australian Cattle Dog | 오스트레일리아
+        - 부비에 데 아르덴 | Bouvier des Ardennes | 벨기에
+        - 부비에 데 플랑드르 | Bouvier des Flandres | 벨기에·프랑스
+        - 웰시 코기 카디건 | Welsh Corgi (Cardigan) | 영국
+        - 웰시 코기 펨브로크 | Welsh Corgi (Pembroke) | 영국
+    + 핀셔·슈나우저·몰로소이드 (FCI 2그룹) | Pinscher and Schnauzer, Molossoid and Swiss Mountain Dogs | FCI 2그룹
+      + 핀셔·슈나우저 | Pinscher and Schnauzer | FCI 2그룹 1섹션
+        - 아펜핀셔 | Affenpinscher | 독일
+        - 도베르만 | Dobermann | 독일
+        - 저먼 핀셔 | German Pinscher | 독일
+        - 미니어처 핀셔 | Miniature Pinscher | 독일
+        - 오스트리안 핀셔 | Austrian Pinscher | 오스트리아
+        - 데니시 스웨디시 팜독 | Danish-Swedish Farmdog | 덴마크·스웨덴
+        - 자이언트 슈나우저 | Giant Schnauzer | 독일
+        - 스탠더드 슈나우저 | Schnauzer | 독일
+        - 미니어처 슈나우저 | Miniature Schnauzer | 독일
+        - 더치 스무스혼트 | Dutch Smoushond | 네덜란드
+        - 러시안 블랙 테리어 | Russian Black Terrier | 러시아
+      + 마스티프형 몰로소이드 | Molossoid, Mastiff Type | FCI 2그룹 2섹션
+        - 도그 드 보르도 | Dogue de Bordeaux | 프랑스
+        - 불마스티프 | Bullmastiff | 영국
+        - 마스티프 | Mastiff | 영국
+        - 불도그 | Bulldog | 영국
+        - 나폴리탄 마스티프 | Neapolitan Mastiff | 이탈리아
+        - 카네 코르소 | Cane Corso Italiano | 이탈리아
+        - 도사견 | Tosa | 일본
+        - 샤페이 | Shar Pei | 중국
+        - 도고 아르헨티노 | Dogo Argentino | 아르헨티나
+        - 필라 브라질레이루 | Fila Brasileiro | 브라질
+        - 브로홀메르 | Broholmer | 덴마크
+        - 복서 | Boxer | 독일
+        - 그레이트 데인 | Great Dane | 독일
+        - 로트와일러 | Rottweiler | 독일
+        - 도고 카나리오 | Dogo Canario | 스페인
+        - 카 데 보우 | Ca de Bou | 스페인
+        - 카우 필라 드 상 미겔 | Saint Miguel Cattle Dog | 포르투갈
+      + 산악형 몰로소이드 | Molossoid, Mountain Type | FCI 2그룹 2섹션
+        - 레온베르거 | Leonberger | 독일
+        - 호바와트 | Hovawart | 독일
+        - 랜드시어 | Landseer | 독일·스위스
+        - 뉴펀들랜드 | Newfoundland | 캐나다
+        - 세인트 버나드 | St. Bernard | 스위스
+        - 그레이트 피레니즈 | Pyrenean Mountain Dog | 프랑스
+        - 피레니안 마스티프 | Pyrenean Mastiff | 스페인
+        - 스패니시 마스티프 | Spanish Mastiff | 스페인
+        - 티베탄 마스티프 | Tibetan Mastiff | 중국
+        - 코카시안 셰퍼드 독 | Caucasian Shepherd Dog | 러시아
+        - 센트럴 아시안 셰퍼드 독 | Central Asia Shepherd Dog | 러시아
+        - 캉갈 셰퍼드 독 | Kangal Shepherd Dog | 튀르키예
+        - 카르스트 셰퍼드 독 | Karst Shepherd Dog | 슬로베니아
+        - 샤르플라니나츠 | Yugoslavian Shepherd Dog - Sharplanina | 북마케도니아·세르비아
+        - 토르냐크 | Tornjak | 보스니아 헤르체고비나·크로아티아
+        - 에스트렐라 마운틴 독 | Estrela Mountain Dog | 포르투갈
+        - 카스트루 라보레이루 독 | Castro Laboreiro Dog | 포르투갈
+        - 하페이루 두 알렌테주 | Rafeiro of Alentejo | 포르투갈
+        - 아이디 | Atlas Mountain Dog (Aidi) | 모로코
+        - 부코비나 셰퍼드 독 | Romanian Bucovina Shepherd | 루마니아
+      + 스위스 마운틴 독 | Swiss Mountain and Cattledogs | FCI 2그룹 3섹션
+        - 버니즈 마운틴 독 | Bernese Mountain Dog | 스위스
+        - 아펜첼러 제넨훈트 | Appenzell Cattle Dog | 스위스
+        - 엔틀레부허 제넨훈트 | Entlebuch Cattle Dog | 스위스
+        - 그레이터 스위스 마운틴 독 | Great Swiss Mountain Dog | 스위스
+    + 테리어 (FCI 3그룹) | Terriers | FCI 3그룹
+      + 대형·중형 테리어 | Large and Medium Sized Terriers | FCI 3그룹 1섹션
+        - 에어데일 테리어 | Airedale Terrier | 영국
+        - 베들링턴 테리어 | Bedlington Terrier | 영국
+        - 보더 테리어 | Border Terrier | 영국
+        - 스무스 폭스 테리어 | Fox Terrier (Smooth) | 영국
+        - 와이어 폭스 테리어 | Fox Terrier (Wire) | 영국
+        - 레이클랜드 테리어 | Lakeland Terrier | 영국
+        - 맨체스터 테리어 | Manchester Terrier | 영국
+        - 파슨 러셀 테리어 | Parson Russell Terrier | 영국
+        - 웰시 테리어 | Welsh Terrier | 영국
+        - 아이리시 테리어 | Irish Terrier | 아일랜드
+        - 케리 블루 테리어 | Kerry Blue Terrier | 아일랜드
+        - 아이리시 소프트코티드 휘튼 테리어 | Irish Soft Coated Wheaten Terrier | 아일랜드
+        - 아이리시 글렌 오브 이말 테리어 | Irish Glen of Imaal Terrier | 아일랜드
+        - 저먼 헌팅 테리어 | German Hunting Terrier | 독일
+        - 브라질리언 테리어 | Brazilian Terrier | 브라질
+        - 재패니즈 테리어 | Japanese Terrier | 일본
+      + 소형 테리어 | Small Sized Terriers | FCI 3그룹 2섹션
+        - 오스트레일리안 테리어 | Australian Terrier | 오스트레일리아
+        - 케언 테리어 | Cairn Terrier | 영국
+        - 댄디 딘몬트 테리어 | Dandie Dinmont Terrier | 영국
+        - 노퍽 테리어 | Norfolk Terrier | 영국
+        - 노리치 테리어 | Norwich Terrier | 영국
+        - 스코티시 테리어 | Scottish Terrier | 영국
+        - 실리엄 테리어 | Sealyham Terrier | 영국
+        - 스카이 테리어 | Skye Terrier | 영국
+        - 웨스트 하일랜드 화이트 테리어 | West Highland White Terrier | 영국
+        - 잭 러셀 테리어 | Jack Russell Terrier | 영국
+        - 체스키 테리어 | Cesky Terrier | 체코
+      + 불 테리어형·토이 테리어 | Bull Type and Toy Terriers | FCI 3그룹 3·4섹션
+        - 불 테리어 | Bull Terrier | 영국
+        - 미니어처 불 테리어 | Miniature Bull Terrier | 영국
+        - 스태퍼드셔 불 테리어 | Staffordshire Bull Terrier | 영국
+        - 아메리칸 스태퍼드셔 테리어 | American Staffordshire Terrier | 미국
+        - 오스트레일리안 실키 테리어 | Australian Silky Terrier | 오스트레일리아
+        - 잉글리시 토이 테리어 | English Toy Terrier (Black & Tan) | 영국
+        - 요크셔 테리어 | Yorkshire Terrier | 영국
+    + 닥스훈트 (FCI 4그룹) | Dachshunds | FCI 4그룹. 한 품종을 크기와 털로 나눈다
+      - 스탠더드 닥스훈트 (단모) | Dachshund Standard Smooth-haired | 독일
+      - 스탠더드 닥스훈트 (장모) | Dachshund Standard Long-haired | 독일
+      - 스탠더드 닥스훈트 (강모) | Dachshund Standard Wire-haired | 독일
+      - 미니어처 닥스훈트 (단모) | Dachshund Miniature Smooth-haired | 독일
+      - 미니어처 닥스훈트 (장모) | Dachshund Miniature Long-haired | 독일
+      - 미니어처 닥스훈트 (강모) | Dachshund Miniature Wire-haired | 독일
+      - 래빗 닥스훈트 (단모) | Rabbit Dachshund Smooth-haired | 독일
+      - 래빗 닥스훈트 (장모) | Rabbit Dachshund Long-haired | 독일
+      - 래빗 닥스훈트 (강모) | Rabbit Dachshund Wire-haired | 독일
+    + 스피츠·원시견 (FCI 5그룹) | Spitz and Primitive Types | FCI 5그룹
+      + 썰매견·유럽 스피츠 | Nordic Sledge Dogs and European Spitz | FCI 5그룹 1·4섹션
+        - 알래스칸 맬러뮤트 | Alaskan Malamute | 미국
+        - 시베리안 허스키 | Siberian Husky | 미국
+        - 그린란드 독 | Greenland Dog | 그린란드
+        - 사모예드 | Samoyed | 러시아
+        - 저먼 스피츠 | German Spitz | 독일
+        - 키스혼드 | Keeshond (German Wolfspitz) | 독일
+        - 포메라니안 | Pomeranian (German Toy Spitz) | 독일
+        - 볼피노 이탈리아노 | Italian Volpino | 이탈리아
+      + 북방 사냥견 | Nordic Hunting Dogs | FCI 5그룹 2섹션
+        - 노르웨이 엘크하운드 (회색) | Norwegian Elkhound Grey | 노르웨이
+        - 노르웨이 엘크하운드 (검은색) | Norwegian Elkhound Black | 노르웨이
+        - 노르웨이 룬데훈트 | Norwegian Lundehund | 노르웨이
+        - 피니시 스피츠 | Finnish Spitz | 핀란드
+        - 카렐리안 베어 독 | Karelian Bear Dog | 핀란드
+        - 옘트훈트 | Jämthund | 스웨덴
+        - 노르보텐스페츠 | Norrbottenspitz | 스웨덴
+        - 루소유러피언 라이카 | Russian-European Laika | 러시아
+        - 이스트 시베리안 라이카 | East Siberian Laika | 러시아
+        - 웨스트 시베리안 라이카 | West Siberian Laika | 러시아
+        - 야쿠티안 라이카 | Yakutian Laika | 러시아
+      + 북방 경비견·목양견 | Nordic Watchdogs and Herders | FCI 5그룹 3섹션
+        - 피니시 라프훈트 | Finnish Lapponian Dog | 핀란드
+        - 라포니안 허더 | Lapponian Herder | 핀란드
+        - 아이슬란딕 시프도그 | Icelandic Sheepdog | 아이슬란드
+        - 노르웨이 부훈트 | Norwegian Buhund | 노르웨이
+        - 스웨디시 라프훈트 | Swedish Lapphund | 스웨덴
+        - 스웨디시 발훈트 | Swedish Vallhund | 스웨덴
+      + 아시아 스피츠 | Asian Spitz and Related Breeds | FCI 5그룹 5섹션
+        - 진돗개 | Korea Jindo Dog | 한국
+        - 아키타 | Akita | 일본
+        - 아메리칸 아키타 | American Akita | 일본
+        - 시바견 | Shiba | 일본
+        - 홋카이도견 | Hokkaido | 일본
+        - 가이견 | Kai | 일본
+        - 기슈견 | Kishu | 일본
+        - 시코쿠견 | Shikoku | 일본
+        - 재패니즈 스피츠 | Japanese Spitz | 일본
+        - 차우차우 | Chow Chow | 중국
+        - 유라지어 | Eurasian | 독일
+        - 타이 방깨우 독 | Thai Bangkaew Dog | 타이
+      + 원시견·원시 사냥견 | Primitive Types and Hunting Dogs | FCI 5그룹 6·7·8섹션
+        - 바센지 | Basenji | 중앙아프리카
+        - 가나안 독 | Canaan Dog | 이스라엘
+        - 파라오 하운드 | Pharaoh Hound | 몰타
+        - 숄로이츠쿠인틀레 | Xoloitzcuintle | 멕시코
+        - 페루비안 헤어리스 독 | Peruvian Hairless Dog | 페루
+        - 치르네코 델레트나 | Cirneco dell'Etna | 이탈리아
+        - 이비전 하운드 | Ibizan Podenco | 스페인
+        - 카나리안 포덴코 | Canarian Warren Hound | 스페인
+        - 포르투갈 포덴구 | Portuguese Warren Hound | 포르투갈
+        - 타이완 독 | Taiwan Dog | 타이완
+        - 타이 리지백 | Thai Ridgeback Dog | 타이
+    + 후각 하운드 (FCI 6그룹) | Scent Hounds and Related Breeds | FCI 6그룹
+      + 프랑스 대형 하운드 | French Large-sized Hounds | FCI 6그룹 1섹션
+        - 그랑 앙글로프랑세 트리콜로르 | Great Anglo-French Tricolour Hound | 프랑스
+        - 그랑 앙글로프랑세 블랑 에 누아르 | Great Anglo-French White and Black Hound | 프랑스
+        - 그랑 앙글로프랑세 블랑 에 오랑주 | Great Anglo-French White and Orange Hound | 프랑스
+        - 그랑 블뢰 드 가스코뉴 | Great Gascony Blue | 프랑스
+        - 그랑 가스콩 생통주아 | Gascon Saintongeois | 프랑스
+        - 그랑 그리퐁 방데앙 | Grand Griffon Vendéen | 프랑스
+        - 프랑세 트리콜로르 | French Tricolour Hound | 프랑스
+        - 프랑세 블랑 에 누아르 | French White and Black Hound | 프랑스
+        - 프랑세 블랑 에 오랑주 | French White and Orange Hound | 프랑스
+        - 푸아트뱅 | Poitevin | 프랑스
+        - 비이 | Billy | 프랑스
+      + 프랑스 중형·소형 하운드 | French Medium and Small-sized Hounds | FCI 6그룹 1섹션
+        - 아리에주아 | Ariegeois | 프랑스
+        - 포르슬렌 | Porcelaine | 프랑스
+        - 프티 블뢰 드 가스코뉴 | Small Blue Gascony | 프랑스
+        - 그리퐁 블뢰 드 가스코뉴 | Blue Gascony Griffon | 프랑스
+        - 그리퐁 포브 드 브르타뉴 | Fawn Brittany Griffon | 프랑스
+        - 그리퐁 니베르네 | Griffon Nivernais | 프랑스
+        - 브리케 그리퐁 방데앙 | Briquet Griffon Vendéen | 프랑스
+        - 앙글로프랑세 드 프티트 브느리 | Anglo-French Hound of Small Venery | 프랑스
+        - 시앵 다르투아 | Artois Hound | 프랑스
+        - 비글해리어 | Beagle Harrier | 프랑스
+        - 바셋 아르테지앵 노르망 | Basset Artésien Normand | 프랑스
+        - 바셋 블뢰 드 가스코뉴 | Blue Gascony Basset | 프랑스
+        - 바셋 포브 드 브르타뉴 | Fawn Brittany Basset | 프랑스
+        - 그랑 바셋 그리퐁 방데앙 | Grand Basset Griffon Vendéen | 프랑스
+        - 프티 바셋 그리퐁 방데앙 | Petit Basset Griffon Vendéen | 프랑스
+      + 영국·미국 하운드 | British and American Hounds | FCI 6그룹 1섹션
+        - 잉글리시 폭스하운드 | English Foxhound | 영국
+        - 오터하운드 | Otterhound | 영국
+        - 해리어 | Harrier | 영국
+        - 비글 | Beagle | 영국
+        - 바셋 하운드 | Basset Hound | 영국
+        - 아메리칸 폭스하운드 | American Foxhound | 미국
+        - 블랙 앤드 탄 쿤하운드 | Black and Tan Coonhound | 미국
+      + 발칸·동유럽 하운드 | Balkan and Eastern European Hounds | FCI 6그룹 1섹션
+        - 보스니안 코스헤어드 하운드 | Bosnian Broken-haired Hound | 보스니아 헤르체고비나
+        - 이스트리안 쇼트헤어드 하운드 | Istrian Short-haired Hound | 크로아티아
+        - 이스트리안 와이어헤어드 하운드 | Istrian Wire-haired Hound | 크로아티아
+        - 포사바츠 하운드 | Posavatz Hound | 크로아티아
+        - 세르비안 하운드 | Serbian Hound | 세르비아
+        - 세르비안 트라이컬러 하운드 | Serbian Tricolour Hound | 세르비아
+        - 몬테네그린 마운틴 하운드 | Montenegrin Mountain Hound | 몬테네그로
+        - 헬레닉 하운드 | Hellenic Hound | 그리스
+        - 트란실바니안 하운드 | Transylvanian Hound | 헝가리
+        - 슬로바키안 하운드 | Slovakian Hound | 슬로바키아
+        - 폴리시 하운드 | Polish Hound | 폴란드
+        - 폴리시 헌팅 독 | Polish Hunting Dog | 폴란드
+      + 남유럽·알프스 하운드 | Southern European and Alpine Hounds | FCI 6그룹 1·2섹션
+        - 세구조 이탈리아노 (단모) | Italian Short-haired Segugio | 이탈리아
+        - 세구조 이탈리아노 (강모) | Italian Rough-haired Segugio | 이탈리아
+        - 세구조 마렘마노 | Segugio Maremmano | 이탈리아
+        - 스패니시 하운드 | Spanish Hound | 스페인
+        - 오스트리안 블랙 앤드 탄 하운드 | Austrian Black and Tan Hound | 오스트리아
+        - 티롤리안 하운드 | Tyrolean Hound | 오스트리아
+        - 스티리안 코스헤어드 하운드 | Styrian Coarse-haired Hound | 오스트리아
+        - 알파인 닥스브라케 | Alpine Dachsbracke | 오스트리아
+        - 스위스 하운드 | Swiss Hound | 스위스
+        - 스몰 스위스 하운드 | Small Swiss Hound | 스위스
+        - 저먼 하운드 | German Hound | 독일
+        - 웨스트팔리안 닥스브라케 | Westphalian Dachsbracke | 독일
+      + 북유럽 하운드 | Nordic Hounds | FCI 6그룹 1섹션
+        - 피니시 하운드 | Finnish Hound | 핀란드
+        - 하밀톤스퇴바레 | Hamiltonstövare | 스웨덴
+        - 실레르스퇴바레 | Schillerstövare | 스웨덴
+        - 스몰란스퇴바레 | Smålandsstövare | 스웨덴
+        - 드레버 | Drever | 스웨덴
+        - 할덴 하운드 | Halden Hound | 노르웨이
+        - 휘겐 하운드 | Hygen Hound | 노르웨이
+        - 노르웨이 하운드 | Norwegian Hound (Dunker) | 노르웨이
+      + 추적견·관련 견종 | Leash Hounds and Related Breeds | FCI 6그룹 2·3섹션
+        - 블러드하운드 | Bloodhound | 벨기에
+        - 바이에른 마운틴 센트 하운드 | Bavarian Mountain Scent Hound | 독일
+        - 하노버리안 센트 하운드 | Hanoverian Scent Hound | 독일
+        - 달마티안 | Dalmatian | 크로아티아
+        - 로디지안 리지백 | Rhodesian Ridgeback | 남아프리카
+    + 포인팅 독 (FCI 7그룹) | Pointing Dogs | FCI 7그룹
+      + 독일·중부 유럽 포인터 | German and Central European Pointers | FCI 7그룹 1섹션
+        - 저먼 쇼트헤어드 포인터 | German Short-haired Pointing Dog | 독일
+        - 저먼 와이어헤어드 포인터 | German Wire-haired Pointing Dog | 독일
+        - 저먼 러프헤어드 포인터 | German Rough-haired Pointing Dog | 독일
+        - 푸델포인터 | Pudelpointer | 독일
+        - 바이마라너 | Weimaraner | 독일
+        - 헝가리안 쇼트헤어드 비즐라 | Hungarian Short-haired Pointer (Vizsla) | 헝가리
+        - 헝가리안 와이어헤어드 비즐라 | Hungarian Wire-haired Pointer | 헝가리
+        - 슬로바키안 와이어헤어드 포인터 | Slovakian Rough-haired Pointer | 슬로바키아
+        - 체스키 포우세크 | Bohemian Wire-haired Pointing Griffon | 체코
+        - 올드 데니시 포인팅 독 | Old Danish Pointing Dog | 덴마크
+      + 프랑스·남유럽 포인터 | French and Southern European Pointers | FCI 7그룹 1섹션
+        - 브라크 도베르뉴 | Auvergne Pointer | 프랑스
+        - 브라크 드 라리에주 | Ariège Pointing Dog | 프랑스
+        - 브라크 뒤 부르보네 | Bourbonnais Pointing Dog | 프랑스
+        - 브라크 프랑세 (가스코뉴) | French Pointing Dog - Gascogne Type | 프랑스
+        - 브라크 프랑세 (피레네) | French Pointing Dog - Pyrenean Type | 프랑스
+        - 브라크 생제르맹 | Saint Germain Pointer | 프랑스
+        - 코르탈스 그리펀 | Wire-haired Pointing Griffon Korthals | 프랑스
+        - 브라코 이탈리아노 | Italian Pointing Dog | 이탈리아
+        - 스피노네 이탈리아노 | Italian Wire-haired Pointing Dog | 이탈리아
+        - 포르투갈 포인팅 독 | Portuguese Pointing Dog | 포르투갈
+        - 부르고스 포인팅 독 | Burgos Pointing Dog | 스페인
+      + 스패니얼형 포인터 | Spaniel Type Pointing Dogs | FCI 7그룹 1섹션
+        - 브리타니 | Brittany Spaniel | 프랑스
+        - 에파뇰 프랑세 | French Spaniel | 프랑스
+        - 에파뇰 피카르 | Picardy Spaniel | 프랑스
+        - 에파뇰 블뢰 드 피카르디 | Blue Picardy Spaniel | 프랑스
+        - 에파뇰 드 퐁오드메르 | Pont-Audemer Spaniel | 프랑스
+        - 저먼 롱헤어드 포인터 | German Long-haired Pointing Dog | 독일
+        - 라지 뮌스터랜더 | Large Munsterlander | 독일
+        - 스몰 뮌스터랜더 | Small Munsterlander | 독일
+        - 드렌츠 파트레이스혼트 | Drentsche Partridge Dog | 네덜란드
+        - 스타비혼 | Stabijhoun | 네덜란드
+      + 영국·아일랜드 포인터·세터 | British and Irish Pointers and Setters | FCI 7그룹 2섹션
+        - 잉글리시 포인터 | English Pointer | 영국
+        - 잉글리시 세터 | English Setter | 영국
+        - 고든 세터 | Gordon Setter | 영국
+        - 아이리시 레드 세터 | Irish Red Setter | 아일랜드
+        - 아이리시 레드 앤드 화이트 세터 | Irish Red and White Setter | 아일랜드
+    + 리트리버·플러싱·워터 독 (FCI 8그룹) | Retrievers, Flushing Dogs, Water Dogs | FCI 8그룹
+      + 리트리버 | Retrievers | FCI 8그룹 1섹션
+        - 골든 리트리버 | Golden Retriever | 영국
+        - 래브라도 리트리버 | Labrador Retriever | 영국
+        - 플랫 코티드 리트리버 | Flat Coated Retriever | 영국
+        - 컬리 코티드 리트리버 | Curly Coated Retriever | 영국
+        - 체서피크 베이 리트리버 | Chesapeake Bay Retriever | 미국
+        - 노바 스코샤 덕 톨링 리트리버 | Nova Scotia Duck Tolling Retriever | 캐나다
+      + 플러싱 독 | Flushing Dogs | FCI 8그룹 2섹션
+        - 잉글리시 코커 스패니얼 | English Cocker Spaniel | 영국
+        - 아메리칸 코커 스패니얼 | American Cocker Spaniel | 미국
+        - 클럼버 스패니얼 | Clumber Spaniel | 영국
+        - 필드 스패니얼 | Field Spaniel | 영국
+        - 서식스 스패니얼 | Sussex Spaniel | 영국
+        - 잉글리시 스프링어 스패니얼 | English Springer Spaniel | 영국
+        - 웰시 스프링어 스패니얼 | Welsh Springer Spaniel | 영국
+        - 저먼 스패니얼 | German Spaniel | 독일
+        - 코이커혼트 | Nederlandse Kooikerhondje | 네덜란드
+      + 워터 독 | Water Dogs | FCI 8그룹 3섹션
+        - 아이리시 워터 스패니얼 | Irish Water Spaniel | 아일랜드
+        - 아메리칸 워터 스패니얼 | American Water Spaniel | 미국
+        - 바르베 | French Water Dog (Barbet) | 프랑스
+        - 포르투기즈 워터 독 | Portuguese Water Dog | 포르투갈
+        - 스패니시 워터 독 | Spanish Water Dog | 스페인
+        - 라고토 로마뇰로 | Romagna Water Dog | 이탈리아
+        - 프리지안 워터 독 | Frisian Water Dog | 네덜란드
+    + 반려견·토이견 (FCI 9그룹) | Companion and Toy Dogs | FCI 9그룹
+      + 비숑·푸들 | Bichons and Poodles | FCI 9그룹 1·2섹션
+        - 비숑 프리제 | Bichon Frise | 프랑스·벨기에
+        - 볼로네즈 | Bolognese | 이탈리아
+        - 몰티즈 | Maltese | 지중해 연안
+        - 하바니즈 | Havanese | 쿠바
+        - 코통 드 툴레아르 | Coton de Tuléar | 마다가스카르
+        - 뢰셴 | Little Lion Dog | 프랑스
+        - 스탠더드 푸들 | Poodle (Standard) | 프랑스
+        - 미디엄 푸들 | Poodle (Medium) | 프랑스
+        - 미니어처 푸들 | Poodle (Miniature) | 프랑스
+        - 토이 푸들 | Poodle (Toy) | 프랑스
+      + 토이 스패니얼·소형 반려견 | Toy Spaniels and Small Companions | FCI 9그룹 3·4·6·7·8·9·10섹션
+        - 그리펀 벨지 | Belgian Griffon | 벨기에
+        - 브뤼셀 그리펀 | Brussels Griffon | 벨기에
+        - 프티 브라방송 | Petit Brabançon | 벨기에
+        - 차이니스 크레스티드 독 | Chinese Crested Dog | 중국
+        - 치와와 | Chihuahua | 멕시코
+        - 캐벌리어 킹 찰스 스패니얼 | Cavalier King Charles Spaniel | 영국
+        - 킹 찰스 스패니얼 | King Charles Spaniel | 영국
+        - 재패니즈 친 | Japan Chin | 일본
+        - 페키니즈 | Pekingese | 중국
+        - 파피용 | Continental Toy Spaniel (Papillon) | 벨기에·프랑스
+        - 팔렌 | Continental Toy Spaniel (Phalène) | 벨기에·프랑스
+        - 러시안 토이 | Russian Toy | 러시아
+        - 크롬포를렌더 | Kromfohrländer | 독일
+      + 티베트 견종·소형 몰로소이드 | Tibetan Breeds and Small Molossian Dogs | FCI 9그룹 5·11섹션
+        - 라사 압소 | Lhasa Apso | 티베트
+        - 시추 | Shih Tzu | 티베트
+        - 티베탄 스패니얼 | Tibetan Spaniel | 티베트
+        - 티베탄 테리어 | Tibetan Terrier | 티베트
+        - 보스턴 테리어 | Boston Terrier | 미국
+        - 프렌치 불도그 | French Bulldog | 프랑스
+        - 퍼그 | Pug | 중국
+    + 사이트하운드 (FCI 10그룹) | Sighthounds | FCI 10그룹
+      - 아프간하운드 | Afghan Hound | 아프가니스탄
+      - 살루키 | Saluki | 중동
+      - 보르조이 | Borzoi | 러시아
+      - 아이리시 울프하운드 | Irish Wolfhound | 아일랜드
+      - 디어하운드 | Deerhound | 영국
+      - 그레이하운드 | Greyhound | 영국
+      - 휘핏 | Whippet | 영국
+      - 이탈리안 그레이하운드 | Italian Sighthound | 이탈리아
+      - 스패니시 그레이하운드 | Spanish Greyhound (Galgo) | 스페인
+      - 헝가리안 그레이하운드 | Hungarian Greyhound (Magyar Agár) | 헝가리
+      - 폴리시 그레이하운드 | Polish Greyhound (Chart Polski) | 폴란드
+      - 아자와크 | Azawakh | 말리
+      - 슬루기 | Sloughi | 모로코
+    + 그 밖의 개 | Other Dog Breeds | FCI가 공인하지 않은 품종
+      - 삽살개 | Sapsali | 한국
+      - 풍산개 | Pungsan Dog | 북한
+      - 동경이 | Donggyeong-i | 한국
+      - 아메리칸 핏불 테리어 | American Pit Bull Terrier | 미국
+      - 아메리칸 불리 | American Bully | 미국
+      - 래트 테리어 | Rat Terrier | 미국
+      - 토이 폭스 테리어 | Toy Fox Terrier | 미국
+      - 보이킨 스패니얼 | Boykin Spaniel | 미국
+      - 트리잉 워커 쿤하운드 | Treeing Walker Coonhound | 미국
+      - 블루틱 쿤하운드 | Bluetick Coonhound | 미국
+      - 레드본 쿤하운드 | Redbone Coonhound | 미국
+      - 플롯 하운드 | Plott Hound | 미국
+      - 알래스칸 클리 카이 | Alaskan Klee Kai | 미국
+      - 비버 테리어 | Biewer Terrier | 독일
+      - 볼론카 | Russian Tsvetnaya Bolonka | 러시아
+  + 고양이 | Cat | 들고양이에서 가축화된 반려동물 @cat
+    + 영국·서유럽 고양이 | British and Western European Cats | 품종 무리
+      - 브리티시 쇼트헤어 | British Shorthair | 영국
+      - 브리티시 롱헤어 | British Longhair | 영국
+      - 스코티시 폴드 | Scottish Fold | 영국
+      - 스코티시 스트레이트 | Scottish Straight | 영국
+      - 코니시 렉스 | Cornish Rex | 영국
+      - 데본 렉스 | Devon Rex | 영국
+      - 맹크스 | Manx | 영국
+      - 킴릭 | Cymric | 영국
+      - 하바나 브라운 | Havana Brown | 영국
+      - 버밀라 | Burmilla | 영국
+      - 오리엔탈 쇼트헤어 | Oriental Shorthair | 영국
+      - 오리엔탈 롱헤어 | Oriental Longhair | 영국
+      - 샤르트뢰 | Chartreux | 프랑스
+      - 유러피언 쇼트헤어 | European Shorthair | 유럽
+    + 러시아·북유럽 고양이 | Russian and Nordic Cats | 품종 무리
+      - 러시안 블루 | Russian Blue | 러시아
+      - 시베리안 | Siberian | 러시아
+      - 돈스코이 | Donskoy | 러시아
+      - 피터볼드 | Peterbald | 러시아
+      - 쿠릴리안 밥테일 | Kurilian Bobtail | 러시아
+      - 노르웨이 숲 고양이 | Norwegian Forest Cat | 노르웨이
+      - 네벨룽 | Nebelung | 미국
+    + 아시아·아프리카 고양이 | Asian and African Cats | 품종 무리
+      - 샴 | Siamese | 타이
+      - 코랫 | Korat | 타이
+      - 타이 | Thai | 타이
+      - 버미즈 | Burmese | 미얀마
+      - 버먼 | Birman | 미얀마
+      - 싱가퓨라 | Singapura | 싱가포르
+      - 재패니즈 밥테일 | Japanese Bobtail | 일본
+      - 터키시 앙고라 | Turkish Angora | 튀르키예
+      - 터키시 반 | Turkish Van | 튀르키예
+      - 페르시안 | Persian | 이란
+      - 아비시니안 | Abyssinian | 에티오피아
+      - 소말리 | Somali | 에티오피아계
+      - 이집션 마우 | Egyptian Mau | 이집트
+      - 아라비안 마우 | Arabian Mau | 아라비아반도
+      - 소코케 | Sokoke | 케냐
+    + 아메리카 단모 고양이 | American Shorthaired Cats | 품종 무리
+      - 아메리칸 쇼트헤어 | American Shorthair | 미국
+      - 아메리칸 와이어헤어 | American Wirehair | 미국
+      - 엑조틱 쇼트헤어 | Exotic Shorthair | 미국
+      - 벵골 | Bengal | 미국
+      - 봄베이 | Bombay | 미국
+      - 오시캣 | Ocicat | 미국
+      - 스핑크스 | Sphynx | 캐나다
+      - 토이거 | Toyger | 미국
+      - 사바나 | Savannah | 미국
+      - 차우시 | Chausie | 미국
+      - 픽시밥 | Pixiebob | 미국
+      - 스노슈 | Snowshoe | 미국
+      - 통키니즈 | Tonkinese | 캐나다
+      - 먼치킨 | Munchkin | 미국
+      - 셀커크 렉스 | Selkirk Rex | 미국
+      - 라팜 | LaPerm | 미국
+      - 아메리칸 컬 | American Curl | 미국
+    + 아메리카 장모 고양이 | American Longhaired Cats | 품종 무리
+      - 메인쿤 | Maine Coon | 미국
+      - 래그돌 | Ragdoll | 미국
+      - 라가머핀 | RagaMuffin | 미국
+      - 히말라얀 | Himalayan | 미국
+      - 발리니즈 | Balinese | 미국
+      - 자바니즈 | Javanese | 미국
+      - 아메리칸 밥테일 | American Bobtail | 미국
+      - 엑조틱 롱헤어 | Exotic Longhair | 미국
+      - 샹틸리 티파니 | Chantilly-Tiffany | 미국
+  + 말 | Horse | 초원의 야생마에서 가축화된 말과 그 친척 @horse
+    + 경종·미국 승용마 | Light Horses and American Breeds | 품종 무리
+      - 서러브레드 | Thoroughbred | 영국
+      - 아랍 | Arabian | 아라비아반도
+      - 아할테케 | Akhal-Teke | 투르크메니스탄
+      - 앵글로아랍 | Anglo-Arabian | 프랑스
+      - 스탠더드브레드 | Standardbred | 미국
+      - 쿼터 호스 | American Quarter Horse | 미국
+      - 아팔루사 | Appaloosa | 미국
+      - 페인트 호스 | American Paint Horse | 미국
+      - 모건 | Morgan | 미국
+      - 테네시 워킹 호스 | Tennessee Walking Horse | 미국
+      - 아메리칸 새들브레드 | American Saddlebred | 미국
+      - 미주리 폭스 트로터 | Missouri Fox Trotter | 미국
+      - 무스탕 | Mustang | 미국
+      - 파소 피노 | Paso Fino | 카리브해
+      - 페루비안 파소 | Peruvian Paso | 페루
+    + 유럽 승용마 | European Riding Horses | 품종 무리
+      - 하노버 | Hanoverian | 독일
+      - 트라케너 | Trakehner | 독일
+      - 홀슈타이너 | Holsteiner | 독일
+      - 올덴부르크 | Oldenburg | 독일
+      - 베스트팔렌 | Westphalian | 독일
+      - 더치 웜블러드 | Dutch Warmblood | 네덜란드
+      - 프리지안 | Friesian | 네덜란드
+      - 셀 프랑세 | Selle Français | 프랑스
+      - 카마르그 | Camargue | 프랑스
+      - 벨지안 웜블러드 | Belgian Warmblood | 벨기에
+      - 스웨디시 웜블러드 | Swedish Warmblood | 스웨덴
+      - 크나브스트루퍼 | Knabstrupper | 덴마크
+      - 아이리시 스포츠 호스 | Irish Sport Horse | 아일랜드
+      - 리피자너 | Lipizzaner | 슬로베니아
+      - 안달루시안 | Andalusian | 스페인
+      - 루시타노 | Lusitano | 포르투갈
+    + 견인마·산악마 | Draft and Mountain Horses | 품종 무리
+      - 클라이즈데일 | Clydesdale | 영국
+      - 샤이어 | Shire | 영국
+      - 서퍽 펀치 | Suffolk Punch | 영국
+      - 페르슈롱 | Percheron | 프랑스
+      - 불로네 | Boulonnais | 프랑스
+      - 아르덴 | Ardennes | 벨기에·프랑스
+      - 브라반트 | Brabant (Belgian Draft) | 벨기에
+      - 유틀란트 | Jutland | 덴마크
+      - 노리커 | Noriker | 오스트리아
+      - 하플링거 | Haflinger | 오스트리아
+      - 블랙 포레스트 호스 | Black Forest Horse | 독일
+    + 포니·작은 말 | Ponies and Small Horses | 품종 무리
+      - 셔틀랜드 포니 | Shetland Pony | 영국
+      - 웰시 포니 | Welsh Pony | 영국
+      - 엑스무어 포니 | Exmoor Pony | 영국
+      - 다트무어 포니 | Dartmoor Pony | 영국
+      - 뉴포레스트 포니 | New Forest Pony | 영국
+      - 펠 포니 | Fell Pony | 영국
+      - 데일스 포니 | Dales Pony | 영국
+      - 하일랜드 포니 | Highland Pony | 영국
+      - 코네마라 포니 | Connemara Pony | 아일랜드
+      - 아이슬란드 말 | Icelandic Horse | 아이슬란드
+      - 피오르 말 | Fjord Horse | 노르웨이
+      - 팔라벨라 | Falabella | 아르헨티나
+      - 미니어처 호스 | Miniature Horse | 미국
+      - 제주마 | Jeju Horse | 한국
+      - 몽골말 | Mongolian Horse | 몽골
+      - 도산코 | Hokkaido Pony | 일본
+      - 기소마 | Kiso Horse | 일본
+      - 카스피안 | Caspian Horse | 이란
+    + 당나귀·노새 | Donkeys and Mules | 말과의 다른 가축 @donkey
+      - 당나귀 | Donkey | 아프리카
+      - 푸아투 당나귀 | Poitou Donkey | 프랑스
+      - 카탈루냐 당나귀 | Catalan Donkey | 스페인
+      - 아메리칸 매머드 잭 | American Mammoth Jackstock | 미국
+      - 미니어처 당나귀 | Miniature Donkey | 지중해 연안
+      - 노새 | Mule | 수탕나귀와 암말의 잡종
+      - 버새 | Hinny | 수말과 암탕나귀의 잡종
+  + 소 | Cattle | 오록스에서 가축화된 소와 가까운 가축 @cow
+    + 젖소 | Dairy Cattle | 품종 무리
+      - 홀스타인 | Holstein Friesian | 네덜란드·독일
+      - 저지 | Jersey | 영국 저지섬
+      - 건지 | Guernsey | 영국 건지섬
+      - 에어셔 | Ayrshire | 영국
+      - 브라운 스위스 | Brown Swiss | 스위스
+      - 밀킹 쇼트혼 | Milking Shorthorn | 영국
+      - 몽벨리아르드 | Montbéliarde | 프랑스
+      - 노르망드 | Normande | 프랑스
+      - 앙글러 | Angeln | 독일
+      - 스웨디시 레드 | Swedish Red | 스웨덴
+      - 노르웨이 레드 | Norwegian Red | 노르웨이
+      - 시멘탈 | Simmental | 스위스
+    + 유럽 육우 | European Beef Cattle | 품종 무리
+      - 앵거스 | Aberdeen Angus | 영국
+      - 헤리퍼드 | Hereford | 영국
+      - 갤러웨이 | Galloway | 영국
+      - 하일랜드 소 | Highland Cattle | 영국
+      - 데번 | Devon | 영국
+      - 서식스 소 | Sussex Cattle | 영국
+      - 웰시 블랙 | Welsh Black | 영국
+      - 덱스터 | Dexter | 아일랜드
+      - 케리 | Kerry | 아일랜드
+      - 샤롤레 | Charolais | 프랑스
+      - 리무쟁 | Limousin | 프랑스
+      - 블롱드 다키텐 | Blonde d'Aquitaine | 프랑스
+      - 살레르 | Salers | 프랑스
+      - 벨지안 블루 | Belgian Blue | 벨기에
+      - 피에몬테세 | Piedmontese | 이탈리아
+      - 키아니나 | Chianina | 이탈리아
+      - 마르키자나 | Marchigiana | 이탈리아
+    + 동아시아 소 | East Asian Cattle | 품종 무리
+      - 한우 | Hanwoo | 한국
+      - 칡소 | Chikso | 한국
+      - 흑우 | Korean Black Cattle | 한국
+      - 흑모화종 | Japanese Black | 일본
+      - 갈모화종 | Japanese Brown | 일본
+      - 일본단각종 | Japanese Shorthorn | 일본
+      - 무각화종 | Japanese Polled | 일본
+      - 연변소 | Yanbian Cattle | 중국
+      - 친촨소 | Qinchuan Cattle | 중국
+      - 난양소 | Nanyang Cattle | 중국
+    + 혹소·신대륙 소 | Zebu and New World Cattle | 품종 무리
+      - 브라만 | Brahman | 미국
+      - 넬로르 | Nelore | 브라질
+      - 기르 | Gir | 인도
+      - 사히왈 | Sahiwal | 파키스탄
+      - 레드 신디 | Red Sindhi | 파키스탄
+      - 보란 | Boran | 에티오피아·케냐
+      - 앙콜레 와투시 | Ankole-Watusi | 동아프리카
+      - 아프리카너 | Afrikaner | 남아프리카
+      - 텍사스 롱혼 | Texas Longhorn | 미국
+      - 산타 거트루디스 | Santa Gertrudis | 미국
+      - 브랑거스 | Brangus | 미국
+      - 브라퍼드 | Braford | 미국·오스트레일리아
+    + 물소·야크와 가까운 가축 | Buffalo, Yak and Relatives | 소와 같은 소족의 다른 가축 @buffalo
+      - 강물소 | River Buffalo | 남아시아
+      - 늪물소 | Swamp Buffalo | 동남아시아
+      - 무라 물소 | Murrah Buffalo | 인도
+      - 지중해 물소 | Mediterranean Buffalo | 이탈리아
+      - 야크 | Domestic Yak | 티베트고원
+      - 발리소 | Bali Cattle | 인도네시아
+      - 가얄 | Gayal (Mithun) | 남아시아·동남아시아
+  + 돼지 | Pig | 멧돼지에서 가축화된 동물 @pig
+    - 랜드레이스 | Landrace | 덴마크
+    - 대요크셔 | Large White (Yorkshire) | 영국
+    - 버크셔 | Berkshire | 영국
+    - 탬워스 | Tamworth | 영국
+    - 라지 블랙 | Large Black | 영국
+    - 글로스터 올드 스폿 | Gloucestershire Old Spots | 영국
+    - 브리티시 새들백 | British Saddleback | 영국
+    - 피에트레인 | Piétrain | 벨기에
+    - 망갈리차 | Mangalica | 헝가리
+    - 이베리아 돼지 | Iberian Pig | 스페인·포르투갈
+    - 앙글러 자텔슈바인 | Angeln Saddleback | 독일
+    - 바스크 돼지 | Basque Pig | 프랑스
+    + 아시아·아메리카 돼지 | Asian and American Pigs | 품종 무리
+      - 듀록 | Duroc | 미국
+      - 햄프셔 | Hampshire | 미국
+      - 체스터 화이트 | Chester White | 미국
+      - 폴란드 차이나 | Poland China | 미국
+      - 레드 와틀 | Red Wattle | 미국
+      - 오사보 섬 돼지 | Ossabaw Island Hog | 미국
+      - 제주 흑돼지 | Jeju Black Pig | 한국
+      - 한국 재래돼지 | Korean Native Pig | 한국
+      - 메이산 | Meishan | 중국
+      - 진화 돼지 | Jinhua Pig | 중국
+      - 베트남 배불뚝이 돼지 | Vietnamese Pot-bellied Pig | 베트남
+      - 쿠네쿠네 | Kunekune | 뉴질랜드
+      - 괴팅겐 미니피그 | Göttingen Minipig | 독일
+  + 양 | Sheep | 무플론에서 가축화된 동물 @sheep
+    - 메리노 | Merino | 스페인
+    - 코리데일 | Corriedale | 뉴질랜드
+    - 롬니 | Romney | 영국
+    - 서퍽 | Suffolk | 영국
+    - 텍셀 | Texel | 네덜란드
+    - 도셋 | Dorset Horn | 영국
+    - 햄프셔 다운 | Hampshire Down | 영국
+    - 사우스다운 | Southdown | 영국
+    - 체비엇 | Cheviot | 영국
+    - 블랙페이스 | Scottish Blackface | 영국
+    + 그 밖의 양 | Other Sheep | 젖·털가죽·특이한 생김새의 양
+      - 이스트 프리지안 | East Friesian | 독일
+      - 라콘 | Lacaune | 프랑스
+      - 아와시 | Awassi | 중동
+      - 카라쿨 | Karakul | 중앙아시아
+      - 제이콥 | Jacob | 영국
+      - 소이 | Soay | 영국
+      - 셔틀랜드 양 | Shetland Sheep | 영국
+      - 아이슬란드 양 | Icelandic Sheep | 아이슬란드
+      - 발레 블랙노즈 | Valais Blacknose | 스위스
+      - 도르퍼 | Dorper | 남아프리카
+      - 카타딘 | Katahdin | 미국
+      - 라카 | Racka | 헝가리
+      - 핀시프 | Finnsheep | 핀란드
+      - 몽골양 | Mongolian Sheep | 몽골
+  + 염소 | Goat | 야생 염소(베조아르)에서 가축화된 동물 @goat
+    - 자넨 | Saanen | 스위스
+    - 알파인 | Alpine | 프랑스
+    - 토겐부르크 | Toggenburg | 스위스
+    - 오버하슬리 | Oberhasli | 스위스
+    - 앵글로누비안 | Anglo-Nubian | 영국
+    - 라만차 | LaMancha | 미국
+    - 나이지리안 드워프 | Nigerian Dwarf | 미국
+    - 피그미 염소 | Pygmy Goat | 서아프리카
+    - 보어 | Boer | 남아프리카
+    - 키코 | Kiko | 뉴질랜드
+    - 앙고라 염소 | Angora Goat | 튀르키예
+    - 캐시미어 염소 | Cashmere Goat | 중앙아시아
+    - 흑염소 | Korean Black Goat | 한국
+    - 다마스쿠스 | Damascus | 시리아
+    - 미오토닉 염소 | Myotonic Goat | 미국
+    - 발레 블랙넥 | Valais Blackneck | 스위스
+    - 기르젠타나 | Girgentana | 이탈리아
+  + 닭 | Chicken | 적색야계에서 가축화된 가금 @chicken
+    - 육계 | Broiler | 고기를 얻으려고 개량한 실용계
+    - 실용 산란계 | Commercial Layer | 알을 얻으려고 개량한 실용계
+    + 유럽 닭 | European Chickens | 품종 무리
+      - 레그혼 | Leghorn | 이탈리아
+      - 서식스 | Sussex | 영국
+      - 오핑턴 | Orpington | 영국
+      - 코니시 | Cornish (Indian Game) | 영국
+      - 도킹 | Dorking | 영국
+      - 미노르카 | Minorca | 스페인
+      - 안달루시안 | Andalusian | 스페인
+      - 마랑 | Marans | 프랑스
+      - 파베롤 | Faverolles | 프랑스
+      - 우당 | Houdan | 프랑스
+      - 브레스 | Bresse | 프랑스
+      - 바르네벨더 | Barnevelder | 네덜란드
+      - 벨줌머 | Welsummer | 네덜란드
+      - 함부르크 | Hamburg | 독일·네덜란드
+      - 라켄벨더 | Lakenvelder | 독일·네덜란드
+      - 폴리시 | Polish | 네덜란드
+      - 아펜첼러 슈피츠하우벤 | Appenzeller Spitzhauben | 스위스
+      - 오스트랄롭 | Australorp | 오스트레일리아
+    + 아메리카 닭 | American Chickens | 품종 무리
+      - 로드아일랜드 레드 | Rhode Island Red | 미국
+      - 플리머스록 | Plymouth Rock | 미국
+      - 뉴햄프셔 | New Hampshire | 미국
+      - 와이언도트 | Wyandotte | 미국
+      - 저지 자이언트 | Jersey Giant | 미국
+      - 도미니크 | Dominique | 미국
+      - 버키아이 | Buckeye | 미국
+      - 델라웨어 | Delaware | 미국
+      - 자바 | Java | 미국
+      - 아메라우카나 | Ameraucana | 미국
+      - 아라우카나 | Araucana | 칠레
+      - 샹트클레르 | Chantecler | 캐나다
+    + 아시아 닭 | Asian Chickens | 품종 무리
+      - 토종닭 | Korean Native Chicken | 한국
+      - 연산오계 | Yeonsan Ogye | 한국
+      - 실키 | Silkie | 중국
+      - 코친 | Cochin | 중국
+      - 브라마 | Brahma | 미국·아시아계
+      - 랑샨 | Langshan | 중국
+      - 샤모 | Shamo | 일본
+      - 오나가도리 | Onagadori | 일본
+      - 재패니즈 밴텀 | Japanese Bantam (Chabo) | 일본
+      - 토마루 | Tomaru | 일본
+      - 아실 | Aseel | 인도
+      - 말레이 | Malay | 말레이시아
+      - 동타오 | Đông Tảo | 베트남
+      - 세라마 | Serama | 말레이시아
+      - 아얌 세마니 | Ayam Cemani | 인도네시아
+  + 오리·거위 | Ducks and Geese | 물새에서 가축화된 가금 @duck
+    + 집오리 | Domestic Ducks | 청둥오리와 머스코비에서 가축화된 오리
+      - 페킨 | Pekin | 중국
+      - 아일즈버리 | Aylesbury | 영국
+      - 루앙 | Rouen | 프랑스
+      - 인디언 러너 | Indian Runner | 동남아시아
+      - 카키 캠벨 | Khaki Campbell | 영국
+      - 콜 덕 | Call Duck | 네덜란드
+      - 케이유가 | Cayuga | 미국
+      - 스웨디시 블루 | Swedish Blue | 스웨덴
+      - 맥파이 | Magpie Duck | 영국
+      - 크레스티드 덕 | Crested Duck | 유럽
+      - 웰시 할리퀸 | Welsh Harlequin | 영국
+      - 작센 오리 | Saxony Duck | 독일
+      - 머스코비 | Muscovy Duck | 남아메리카
+    + 집거위 | Domestic Geese | 회색기러기와 개리에서 가축화된 거위 @goose
+      - 엠덴 | Embden | 독일
+      - 툴루즈 | Toulouse | 프랑스
+      - 중국 거위 | Chinese Goose | 중국
+      - 아프리카 거위 | African Goose | 중국계
+      - 세바스토폴 | Sebastopol | 동유럽
+      - 필그림 | Pilgrim | 미국
+      - 아메리칸 버프 | American Buff | 미국
+      - 랑드 거위 | Landes Goose | 프랑스
+      - 한국 재래 거위 | Korean Native Goose | 한국
+  + 그 밖의 가금 | Other Poultry | 칠면조·메추라기·뿔닭·비둘기 @turkey
+    - 브로드 브레스티드 화이트 | Broad Breasted White Turkey | 미국
+    - 브론즈 칠면조 | Bronze Turkey | 미국
+    - 버번 레드 | Bourbon Red Turkey | 미국
+    - 나라간셋 | Narragansett Turkey | 미국
+    - 로열 팜 | Royal Palm Turkey | 미국
+    - 블랙 스패니시 | Black Spanish Turkey | 스페인
+    - 일본 메추라기 | Japanese Quail | 일본 @quail
+    - 헬멧 뿔닭 | Helmeted Guineafowl | 아프리카 @quail
+    - 인도 공작 | Indian Peafowl | 인도 @quail
+    + 집비둘기 | Domestic Pigeons | 바위비둘기에서 가축화된 비둘기 @pigeon
+      - 레이싱 호머 | Racing Homer | 벨기에
+      - 팬테일 | Fantail | 인도
+      - 파우터 | Pouter | 유럽
+      - 자코뱅 | Jacobin | 인도
+      - 텀블러 | Tumbler | 유럽
+      - 킹 비둘기 | King Pigeon | 미국
+      - 캐리어 | English Carrier | 영국
+      - 프릴백 | Frillback | 유럽
+      - 몰타 비둘기 | Maltese Pigeon | 몰타
+      - 공작 비둘기 | Peacock Pigeon | 인도
+  + 토끼 | Rabbit | 굴토끼에서 가축화된 동물 @rabbit
+    - 더치 | Dutch | 네덜란드
+    - 히말라얀 토끼 | Himalayan Rabbit | 아시아계
+    - 렉스 | Rex | 프랑스
+    + 작은 토끼 | Small Rabbits | 품종 무리
+      - 네덜란드 드워프 | Netherland Dwarf | 네덜란드
+      - 홀랜드 롭 | Holland Lop | 네덜란드
+      - 미니 렉스 | Mini Rex | 미국
+      - 라이언헤드 | Lionhead | 벨기에
+      - 저지 울리 | Jersey Wooly | 미국
+      - 폴리시 토끼 | Polish Rabbit | 영국
+      - 브리타니아 프티트 | Britannia Petite | 영국
+      - 미니 롭 | Mini Lop | 독일
+      - 드워프 호토 | Dwarf Hotot | 독일
+      - 아메리칸 퍼지 롭 | American Fuzzy Lop | 미국
+      - 미니 새틴 | Mini Satin | 미국
+      - 헤르멜린 | Hermelin | 독일
+    + 중형·대형 토끼 | Medium and Large Rabbits | 품종 무리
+      - 플레미시 자이언트 | Flemish Giant | 벨기에
+      - 뉴질랜드 화이트 | New Zealand White | 미국
+      - 캘리포니안 | Californian | 미국
+      - 잉글리시 앙고라 | English Angora | 영국
+      - 프렌치 앙고라 | French Angora | 프랑스
+      - 잉글리시 롭 | English Lop | 영국
+      - 프렌치 롭 | French Lop | 프랑스
+      - 친칠라 토끼 | Chinchilla Rabbit | 프랑스
+      - 벨지안 헤어 | Belgian Hare | 벨기에
+      - 잉글리시 스폿 | English Spot | 영국
+      - 하바나 토끼 | Havana Rabbit | 네덜란드
+      - 새틴 | Satin | 미국
+      - 실버 폭스 | Silver Fox | 미국
+      - 할리퀸 | Harlequin | 프랑스
+      - 시나몬 | Cinnamon | 미국
+      - 체커드 자이언트 | Checkered Giant | 독일·프랑스
+      - 브리티시 자이언트 | British Giant | 영국
+      - 베베렌 | Beveren | 벨기에
+  + 그 밖의 가축 | Other Domestic Animals | 낙타·순록·곤충·작은 반려동물·물고기 @camel
+    - 단봉낙타 | Dromedary | 아라비아반도
+    - 쌍봉낙타 | Bactrian Camel | 중앙아시아
+    - 라마 | Llama | 안데스산맥 @llama
+    - 알파카 | Alpaca | 안데스산맥 @llama
+    - 순록 | Reindeer | 북극권 @reindeer
+    - 서양 꿀벌 | Western Honey Bee | 유럽·아프리카 @bee
+    - 동양 꿀벌 | Asian Honey Bee | 아시아 @bee
+    - 누에 | Domestic Silkmoth | 중국 @silkworm
+    + 작은 반려동물 | Small Pets | 집에서 기르는 작은 포유류 @rodent
+      - 골든 햄스터 | Golden Hamster | 시리아
+      - 정글리안 햄스터 | Djungarian Hamster | 중앙아시아
+      - 캠벨 햄스터 | Campbell's Dwarf Hamster | 몽골
+      - 로보로브스키 햄스터 | Roborovski Hamster | 중앙아시아
+      - 차이니즈 햄스터 | Chinese Hamster | 중국
+      - 아메리칸 기니피그 | American Guinea Pig | 남아메리카
+      - 아비시니안 기니피그 | Abyssinian Guinea Pig | 남아메리카
+      - 페루비안 기니피그 | Peruvian Guinea Pig | 남아메리카
+      - 스키니 기니피그 | Skinny Pig | 캐나다
+      - 친칠라 | Chinchilla | 안데스산맥
+      - 데구 | Degu | 칠레
+      - 팬시 래트 | Fancy Rat | 영국
+      - 팬시 마우스 | Fancy Mouse | 유럽
+      - 저빌 | Mongolian Gerbil | 몽골
+      - 페럿 | Ferret | 유럽 @ferret
+    + 금붕어·비단잉어 | Goldfish and Koi | 붕어와 잉어에서 개량한 관상어 @fish
+      - 와킨 | Wakin | 일본
+      - 코멧 | Comet | 미국
+      - 샤부킨 | Shubunkin | 일본
+      - 오란다 | Oranda | 중국
+      - 난주 | Ranchu | 일본
+      - 류킨 | Ryukin | 일본
+      - 출목금 | Telescope Eye | 중국
+      - 수포안 | Bubble Eye | 중국
+      - 정천안 | Celestial Eye | 중국
+      - 진주린 | Pearlscale | 중국
+      - 고하쿠 | Kohaku Koi | 일본
+      - 다이쇼 산쇼쿠 | Taisho Sanshoku Koi | 일본
+      - 쇼와 산쇼쿠 | Showa Sanshoku Koi | 일본
+      - 우쓰리모노 | Utsurimono Koi | 일본

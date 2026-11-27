@@ -1,0 +1,145 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { coinNow, spendCoins, newCoin, tickOf, formatPrecise } from '../js/core/coins.js';
+import { COIN_MAX } from '../js/core/rules.js';
+import {
+  prepareLineage, newLinState, resolvePull, connTarget, convertDiamonds, maxConvert,
+  shardsTo5, shardSegments, rollDraws, openRandom, lineageStats,
+} from '../js/core/game.js';
+import { newSave, linStateFrom, linStateTo } from '../js/core/save.js';
+
+test('코인: 최대치에서 밀리초 133에 뽑으면 200에 첫 0.01이 더해진다', () => {
+  const c0 = newCoin(0);
+  const t = 1_000_000_133;
+  assert.equal(coinNow(c0, t), COIN_MAX);
+  const c1 = spendCoins(c0, t, 1);
+  assert.equal(coinNow(c1, t), COIN_MAX - 100);
+  assert.equal(coinNow(c1, 1_000_000_199), COIN_MAX - 100);
+  assert.equal(coinNow(c1, 1_000_000_200), COIN_MAX - 99);
+  assert.equal(coinNow(c1, 1_000_000_200 + 10_000 - 100), COIN_MAX); // 10초 뒤 다시 최대
+});
+
+test('코인: 모자라면 뽑을 수 없고, 접속하지 않은 동안 쌓인 양도 같은 식', () => {
+  const c = { base: 150, tick: tickOf(0) };
+  assert.equal(spendCoins(c, 0, 2), null);
+  assert.equal(coinNow(c, 10_000), 250); // 10초에 1개
+  assert.equal(coinNow(c, 1e12), COIN_MAX);
+  assert.equal(formatPrecise(742037), '7,420.37');
+});
+
+// 기획서 예시와 같은 모양의 작은 계통: 태양주변(0) > [태양계(1) > 소행성대(2), 토성계(3)]
+function sampleLineage() {
+  const cards = [];
+  const groups = [];
+  const G = (n, parent, conn, depth) => { groups.push({ n, e: n, i: '', parent, conn, depth, cards: [] }); return groups.length - 1; };
+  const C = (n, g, s, child = -1) => { cards.push({ k: n, n, e: n, i: '', g, c: child, s, p: 0, t: [] }); groups[g].cards.push(cards.length - 1); return cards.length - 1; };
+  const g0 = G('태양주변', -1, -1, 0);
+  const cSol = C('태양계', g0, 0); C('시리우스계', g0, 1);
+  const g1 = G('태양계', g0, cSol, 1); cards[cSol].c = g1;
+  C('태양', g1, 1); const cAst = C('소행성대*', g1, 0); const cSat = C('토성계*', g1, 0);
+  const g2 = G('소행성대', g1, cAst, 2); cards[cAst].c = g2; C('세레스', g2, 1); C('베스타', g2, 2);
+  const g3 = G('토성계', g1, cSat, 2); cards[cSat].c = g3; C('토성', g3, 1); C('타이탄', g3, 3);
+  return prepareLineage({ id: 't', name: 't', groups, cards });
+}
+
+test('순회: 깊은 계층부터, 컴플리트되면 바로 부모로 (기획서 예시)', () => {
+  const L = sampleLineage();
+  const st = newLinState(L);
+  const ci = (n) => L.cards.findIndex((c) => c.n === n);
+  // 소행성대 컴플리트 + 토성계 컴플리트 + 태양주변 카드
+  const res = resolvePull(L, st, [ci('세레스'), ci('베스타'), ci('토성'), ci('타이탄'), ci('시리우스계')]);
+  const order = res.visits.map((v) => `${L.groups[v.g].n}:${v.kind}`);
+  assert.deepEqual(order, ['소행성대:draw', '태양계:chain', '토성계:draw', '태양계:chain', '태양주변:draw']);
+  assert.equal(st.stars[ci('소행성대*')], 3);
+  assert.equal(res.rewards.pieces, 2);
+  assert.ok(res.visits[0].msgs.includes('first') && res.visits[0].msgs.includes('complete'));
+});
+
+test('연결 카드: 자식 평균(버림) 4 이상이면 4성, 모두 5성이면 5성, 연쇄 컴플리트와 금색 티켓', () => {
+  const L = sampleLineage();
+  const st = newLinState(L);
+  const ci = (n) => L.cards.findIndex((c) => c.n === n);
+  st.stars[ci('세레스')] = 5; st.stars[ci('베스타')] = 4;
+  assert.equal(connTarget(L, st, 2), 4);
+  st.stars[ci('베스타')] = 5;
+  assert.equal(connTarget(L, st, 2), 5);
+  // 새 상태에서 일반 카드를 모두 뽑으면 시조 그룹까지 연쇄 컴플리트
+  const st2 = newLinState(L);
+  const all = L.cards.map((c, i) => (c.c < 0 ? i : -2)).filter((i) => i >= 0);
+  const res = resolvePull(L, st2, all);
+  assert.equal(res.rewards.lineageComplete, true);
+  assert.equal(res.rewards.gold, 1);
+  assert.equal(res.rewards.pieces, 4);
+  assert.equal(st2.stars[ci('태양계')], 3);
+  // 1성 카드 둘뿐인 그룹을 중복으로 5성까지 올리면 연결 카드도 5성
+  const st3 = newLinState(L);
+  resolvePull(L, st3, [...new Array(8).fill(ci('세레스')), ...new Array(25).fill(ci('베스타'))]);
+  assert.equal(st3.stars[ci('소행성대*')], 5);
+});
+
+test('조각과 돌파: 필요 중복 1성 7장, 2성 24장, 3성 50장, MAX 중복은 다이아몬드', () => {
+  for (const [star, dups] of [[1, 7], [2, 24], [3, 50]]) {
+    const L = sampleLineage();
+    const target = L.cards.findIndex((c) => c.c < 0 && c.s === star);
+    const st = newLinState(L);
+    resolvePull(L, st, new Array(dups).fill(target)); // 첫 장은 신규
+    assert.equal(st.stars[target], 4, `${star}성: 중복 ${dups - 1}장이면 아직 4성`);
+    resolvePull(L, st, [target]);
+    assert.equal(st.stars[target], 5, `${star}성: 중복 ${dups}장이면 5성`);
+    const r = resolvePull(L, st, [target, target]);
+    assert.equal(r.rewards.dia, { 1: 10, 2: 3, 3: 1 }[star] * 2);
+  }
+});
+
+test('조각 막대 구간: 1성 + 60 → 30 돌파 후 2성 30/50', () => {
+  assert.deepEqual(shardSegments(1, 0, 60), [
+    { star: 1, need: 30, from: 0, to: 30, breakthrough: true },
+    { star: 2, need: 50, from: 0, to: 30, breakthrough: false },
+  ]);
+});
+
+test('다이아몬드 변환: 단위와 최댓값, 돌파 후 연결 카드 성급 상승', () => {
+  const L = sampleLineage();
+  const st = newLinState(L);
+  const ci = (n) => L.cards.findIndex((c) => c.n === n);
+  resolvePull(L, st, [ci('세레스'), ci('베스타')]);
+  st.stars[ci('세레스')] = 5;
+  st.dia = 100000;
+  const b = ci('베스타'); // 2성, 조각 1개 = 80
+  assert.equal(shardsTo5(st, b), 350);
+  assert.equal(maxConvert(L, st, b), 350 * 80);
+  assert.equal(convertDiamonds(L, st, b, 79), null);
+  const r = convertDiamonds(L, st, b, 350 * 80);
+  assert.equal(r.s1, 5);
+  assert.deepEqual(r.upgrades, [{ ci: ci('소행성대*'), from: 3, to: 5 }]);
+  assert.equal(st.dia, 100000 - 28000);
+});
+
+test('실제 데이터: 그룹 20장 상한, 성급 비율, 저장 왕복', () => {
+  const L = prepareLineage(JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url))));
+  for (const g of L.groups) assert.ok(g.cards.length <= 20, g.n);
+  const n = L.normalCount;
+  assert.equal(L.byStar[3].length, Math.round(n * 0.03));
+  assert.equal(L.byStar[2].length, Math.round(n * 0.10));
+  let seed = 7;
+  const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const st = newLinState(L);
+  resolvePull(L, st, rollDraws(L, 3000, rng, 0));
+  const st2 = linStateFrom(L, JSON.parse(JSON.stringify(linStateTo(L, st))));
+  assert.deepEqual([...st2.stars], [...st.stars]);
+  assert.deepEqual([...st2.shards], [...st.shards]);
+  assert.ok(lineageStats(L, st).owned > 0);
+});
+
+test('계통 개방: 조각 100개 또는 은색 티켓으로 무작위, 열 계통이 없으면 그대로 쌓인다', () => {
+  const s = newSave(0);
+  const all = ['livestock', 'b', 'c'];
+  s.tickets.pieces = 150;
+  assert.ok(openRandom(s, all, 'pieces', () => 0.9));
+  assert.equal(s.tickets.pieces, 50);
+  s.tickets.silver = 3;
+  openRandom(s, all, 'silver', () => 0);
+  assert.equal(openRandom(s, all, 'silver', () => 0), null);
+  assert.equal(s.tickets.silver, 2);
+});

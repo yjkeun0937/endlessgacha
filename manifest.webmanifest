@@ -1,0 +1,10 @@
+{
+  "name": "무한뽑기 · Endless Gacha",
+  "short_name": "무한뽑기",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#FAFAF7",
+  "theme_color": "#FAFAF7",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,293 @@
+// 뽑기·조각·돌파·연결 카드·계통 개방 규칙 (화면과 무관한 순수 로직)
+import {
+  NEED, DUP_SHARDS, MAX_DIA, DIA_PER_SHARD, RARITY_P, PIECES_PER_OPEN,
+} from './rules.js';
+
+// ------------------------------------------------------------ 계통 데이터 준비
+// json: data/<id>.json. 카드 c: {k,n,e,i,g,c,s,p,t}, 그룹 g: {n,e,i,parent,conn,depth,cards}
+export function prepareLineage(json) {
+  const L = json;
+  L.byStar = { 1: [], 2: [], 3: [] };
+  L.keyIndex = new Map();
+  L.normalCount = 0;
+  L.connCount = 0;
+  L.cards.forEach((c, i) => {
+    L.keyIndex.set(c.k, i);
+    if (c.c >= 0) L.connCount++;
+    else { L.normalCount++; L.byStar[c.s].push(i); }
+  });
+  L.maxDepth = 0;
+  L.groups.forEach((g, gi) => {
+    g.children = [];
+    L.maxDepth = Math.max(L.maxDepth, g.depth);
+  });
+  L.groups.forEach((g, gi) => { if (g.parent >= 0) L.groups[g.parent].children.push(gi); });
+  return L;
+}
+
+// ------------------------------------------------------------ 카드 상태
+// stars[ci]: 0 = 못 얻음, 1~5 = 현재 성급. shards[ci]: 현재 성급의 조각
+export function newLinState(L) {
+  return { stars: new Uint8Array(L.cards.length), shards: new Uint16Array(L.cards.length), dia: 0 };
+}
+
+export function groupStats(L, st, gi) {
+  const ids = L.groups[gi].cards;
+  let owned = 0, sum = 0, five = 0;
+  for (const ci of ids) {
+    const s = st.stars[ci];
+    if (s > 0) owned++;
+    if (s >= 5) five++;
+    sum += s;
+  }
+  const n = ids.length;
+  return {
+    owned, total: n, sum, avg: sum / n, avgFloor: Math.floor(sum / n),
+    any: owned > 0, complete: owned === n, all5: five === n,
+  };
+}
+
+// 연결 카드가 가져야 할 성급: 자식 그룹을 컴플리트하면 3성, 평균(버림) 4 이상이면 4성, 모두 5성이면 5성
+export function connTarget(L, st, childGi) {
+  const s = groupStats(L, st, childGi);
+  if (!s.complete) return 0;
+  if (s.all5) return 5;
+  if (s.avgFloor >= 4) return 4;
+  return 3;
+}
+
+export function lineageStats(L, st) {
+  let owned = 0, normalOwned = 0, connOwned = 0, sum = 0, five = 0;
+  L.cards.forEach((c, ci) => {
+    const s = st.stars[ci];
+    sum += s;
+    if (s > 0) { owned++; if (c.c >= 0) connOwned++; else normalOwned++; }
+    if (s >= 5) five++;
+  });
+  let complete = 0, empty = 0;
+  for (let gi = 0; gi < L.groups.length; gi++) {
+    const g = groupStats(L, st, gi);
+    if (g.complete) complete++;
+    if (!g.any) empty++;
+  }
+  return {
+    owned, total: L.cards.length, normalOwned, normal: L.normalCount, connOwned, conn: L.connCount,
+    avg: sum / L.cards.length, groups: L.groups.length, groupsComplete: complete, groupsEmpty: empty,
+    allComplete: owned === L.cards.length, all5: five === L.cards.length,
+  };
+}
+
+export const isMaxed = (L, st) => st.stars.every((s) => s >= 5);
+
+// 현재 성급에서 5성까지 남은 조각
+export function shardsTo5(st, ci) {
+  const s = st.stars[ci];
+  if (s <= 0 || s >= 5) return 0;
+  let need = NEED[s] - st.shards[ci];
+  for (let k = s + 1; k < 5; k++) need += NEED[k];
+  return need;
+}
+
+// 조각을 더하고 돌파를 자동 진행. 5성이 되면 남는 조각은 버린다.
+function addShards(st, ci, n) {
+  let s = st.stars[ci];
+  let sh = st.shards[ci] + n;
+  while (s < 5 && sh >= NEED[s]) { sh -= NEED[s]; s++; }
+  if (s >= 5) { s = 5; sh = 0; }
+  st.stars[ci] = s;
+  st.shards[ci] = sh;
+}
+
+// ------------------------------------------------------------ 뽑기
+// 결과 배열: 카드 번호, 또는 -1(발견: 은색 티켓)
+export function rollDraws(L, n, rng, discoveryRate) {
+  const out = new Array(n);
+  for (let i = 0; i < n; i++) {
+    if (rng() < discoveryRate) { out[i] = -1; continue; }
+    const r = rng();
+    let star = r < RARITY_P[3] ? 3 : r < RARITY_P[3] + RARITY_P[2] ? 2 : 1;
+    let list = L.byStar[star];
+    if (!list.length) list = L.byStar[1].length ? L.byStar[1] : L.byStar[2].length ? L.byStar[2] : L.byStar[3];
+    out[i] = list[Math.floor(rng() * list.length)];
+  }
+  return out;
+}
+
+function flagsOf(L, st, gi) {
+  const s = groupStats(L, st, gi);
+  return { any: s.any, complete: s.complete, all5: s.all5 };
+}
+
+function msgsBetween(pre, post) {
+  const m = [];
+  if (!pre.any && post.any) m.push('first');
+  if (!pre.complete && post.complete) m.push('complete');
+  if (!pre.all5 && post.all5) m.push('all5');
+  return m;
+}
+
+// 뽑기 결과를 상태에 반영하고 '뽑기 후 처리 화면'의 순회 목록을 만든다.
+// 순회: 카드가 나온 그룹을 가장 깊은 계층부터 한 계층씩 위로. 그룹이 컴플리트되거나
+// 연결 카드 성급이 오르면 바로 다음 차례로 부모 그룹에 가서 보여 준다(연쇄).
+export function resolvePull(L, st, draws) {
+  const before = lineageStats(L, st);
+  const counts = new Map();
+  const firstOrder = [];
+  let silver = 0;
+  for (const ci of draws) {
+    if (ci < 0) { silver++; continue; }
+    if (!counts.has(ci)) { counts.set(ci, 0); firstOrder.push(ci); }
+    counts.set(ci, counts.get(ci) + 1);
+  }
+
+  // 결과 요약 (성급별 장수와 신규, 3성 카드 목록)
+  const summary = { n: draws.length, silver, byStar: { 1: { n: 0, nw: 0 }, 2: { n: 0, nw: 0 }, 3: { n: 0, nw: 0 } }, three: [] };
+  for (const ci of firstOrder) {
+    const star = L.cards[ci].s;
+    const cnt = counts.get(ci);
+    const isNew = st.stars[ci] === 0;
+    summary.byStar[star].n += cnt;
+    if (isNew) summary.byStar[star].nw++;
+    if (star === 3) summary.three.push({ ci, cnt, isNew });
+  }
+
+  const drawnGroups = [...new Set(firstOrder.map((ci) => L.cards[ci].g))];
+  drawnGroups.sort((a, b) => L.groups[b].depth - L.groups[a].depth || a - b);
+
+  const visits = [];
+  const rewards = { pieces: 0, gold: 0, silver, dia: 0, lineageComplete: false, completedGroups: [] };
+
+  const onGroupChange = (gi, pre, post) => {
+    const msgs = msgsBetween(pre, post);
+    if (msgs.includes('complete')) {
+      rewards.pieces++;
+      rewards.completedGroups.push(gi);
+      if (gi === 0) { rewards.gold++; rewards.lineageComplete = true; }
+    }
+    return msgs;
+  };
+
+  const chainUp = (child) => {
+    while (L.groups[child].parent >= 0) {
+      const p = L.groups[child].parent;
+      const cc = L.groups[child].conn;
+      const target = connTarget(L, st, child);
+      const cur = st.stars[cc];
+      if (target <= cur) break;
+      const pre = flagsOf(L, st, p);
+      st.stars[cc] = target;
+      const post = flagsOf(L, st, p);
+      visits.push({
+        g: p, kind: 'chain', from: child,
+        changes: [{ ci: cc, conn: true, isNew: cur === 0, s0: cur, sh0: 0, s1: target, sh1: 0, gain: 0, dia: 0, cnt: 0 }],
+        msgs: onGroupChange(p, pre, post),
+      });
+      child = p;
+    }
+  };
+
+  for (const gi of drawnGroups) {
+    const pre = flagsOf(L, st, gi);
+    const changes = [];
+    for (const ci of L.groups[gi].cards) {
+      if (!counts.has(ci)) continue;
+      const cnt = counts.get(ci);
+      const natal = L.cards[ci].s;
+      const s0 = st.stars[ci], sh0 = st.shards[ci];
+      const isNew = s0 === 0;
+      let k = cnt, gain = 0, dia = 0;
+      if (isNew) { st.stars[ci] = natal; st.shards[ci] = 0; k--; }
+      while (k > 0) {
+        if (st.stars[ci] >= 5) dia += MAX_DIA[natal];
+        else { gain += DUP_SHARDS[natal]; addShards(st, ci, DUP_SHARDS[natal]); }
+        k--;
+      }
+      st.dia += dia;
+      rewards.dia += dia;
+      changes.push({ ci, conn: false, cnt, isNew, s0, sh0, s1: st.stars[ci], sh1: st.shards[ci], gain, dia });
+    }
+    const post = flagsOf(L, st, gi);
+    visits.push({ g: gi, kind: 'draw', changes, msgs: onGroupChange(gi, pre, post) });
+    chainUp(gi);
+  }
+
+  const after = lineageStats(L, st);
+  return { draws, summary, visits, rewards, before, after };
+}
+
+// ------------------------------------------------------------ 다이아몬드 변환 (도감)
+export function convertUnit(L, ci) { return DIA_PER_SHARD[L.cards[ci].s] || 0; }
+
+export function maxConvert(L, st, ci) {
+  const unit = convertUnit(L, ci);
+  if (!unit || st.stars[ci] === 0 || st.stars[ci] >= 5) return 0;
+  const byNeed = shardsTo5(st, ci) * unit;
+  const byHave = Math.floor(st.dia / unit) * unit;
+  return Math.min(byNeed, byHave);
+}
+
+// amount는 단위(unit)의 배수. 돌파와 연결 카드 성급 상승(아래 계층부터)을 돌려준다.
+export function convertDiamonds(L, st, ci, amount) {
+  const unit = convertUnit(L, ci);
+  if (!unit || amount <= 0 || amount % unit || amount > maxConvert(L, st, ci)) return null;
+  const s0 = st.stars[ci], sh0 = st.shards[ci];
+  const gain = amount / unit;
+  st.dia -= amount;
+  addShards(st, ci, gain);
+  const upgrades = [];
+  let child = L.cards[ci].g;
+  while (L.groups[child].parent >= 0) {
+    const cc = L.groups[child].conn;
+    const target = connTarget(L, st, child);
+    if (target <= st.stars[cc]) break;
+    upgrades.push({ ci: cc, from: st.stars[cc], to: target });
+    st.stars[cc] = target;
+    child = L.groups[child].parent;
+  }
+  return { ci, s0, sh0, s1: st.stars[ci], sh1: st.shards[ci], gain, upgrades };
+}
+
+// 조각 gain개를 (s0, sh0)에서 더할 때의 막대 구간들 (연출용)
+// [{star, need, from, to, breakthrough}] — to가 need에 닿으면 돌파
+export function shardSegments(s0, sh0, gain) {
+  const segs = [];
+  let s = s0, sh = sh0, left = gain;
+  while (left > 0 && s < 5) {
+    const need = NEED[s];
+    const room = need - sh;
+    const take = Math.min(room, left);
+    segs.push({ star: s, need, from: sh, to: sh + take, breakthrough: take === room });
+    left -= take;
+    if (take === room) { s++; sh = 0; } else { sh += take; }
+  }
+  return segs;
+}
+
+// ------------------------------------------------------------ 계통 개방
+export function lockedIds(save, allIds) {
+  return allIds.filter((id) => !save.opened.includes(id));
+}
+
+export function canOpenRandom(save, allIds) {
+  const anyLocked = lockedIds(save, allIds).length > 0;
+  return {
+    silver: anyLocked && save.tickets.silver >= 1,
+    pieces: anyLocked && save.tickets.pieces >= PIECES_PER_OPEN,
+  };
+}
+
+export function openLineage(save, id, via) {
+  if (save.opened.includes(id)) return false;
+  if (via === 'gold') { if (save.tickets.gold < 1) return false; save.tickets.gold--; }
+  else if (via === 'silver') { if (save.tickets.silver < 1) return false; save.tickets.silver--; }
+  else if (via === 'pieces') { if (save.tickets.pieces < PIECES_PER_OPEN) return false; save.tickets.pieces -= PIECES_PER_OPEN; }
+  save.opened.push(id);
+  return true;
+}
+
+export function openRandom(save, allIds, via, rng) {
+  const locked = lockedIds(save, allIds);
+  if (!locked.length) return null;
+  const id = locked[Math.floor(rng() * locked.length)];
+  return openLineage(save, id, via) ? id : null;
+}
