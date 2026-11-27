@@ -9,7 +9,8 @@ import { groupStats } from '../core/game.js';
 
 export const NODE = { W: 320, H: 150 };
 const GAP_T = 44;   // 같은 고리의 이웃 노드 사이
-const GAP_R = 150;  // 고리 사이 (연결선 자리)
+const GAP_R = 260;  // 계층 사이 (연결선 자리). 엇갈린 두 겹 사이(GAP_SUB)보다 확연히 넓게
+const GAP_SUB = 24; // 같은 계층의 안쪽·바깥쪽 겹 사이
 export const BORDER = { silver: '#B3B9C3', gold: '#E0A800' };
 
 const TAU = Math.PI * 2;
@@ -73,7 +74,7 @@ export function worldLayout(L) {
     if (ids.length > 3 && r1 > rmin + (W + GAP_R) * 0.8) {
       const ev = ids.filter((_, i) => i % 2 === 0), od = ids.filter((_, i) => i % 2 === 1);
       const ri = Math.ceil(Math.max(rmin, ringNeed(ev, ang), ringNeed(od, ang)));
-      const ro = Math.ceil(ri + W + GAP_R * 0.6);
+      const ro = Math.ceil(ri + W + GAP_SUB);
       if (ro < r1) {
         ev.forEach((gi) => { rad[gi] = ri; });
         od.forEach((gi) => { rad[gi] = ro; });
@@ -87,6 +88,13 @@ export function worldLayout(L) {
     outer = r1 + W / 2;
   }
   const radii = rings;
+  // 연결선의 호 반지름: 계층 d의 바깥 끝과 계층 d+1의 안쪽 끝 사이 가운데
+  const arcR = [];
+  for (let d = 0; d < byDepth.length - 1; d++) {
+    const outEdge = d === 0 ? rootHalf : Math.max(...byDepth[d].map((gi) => rad[gi])) + W / 2;
+    const inEdge = Math.min(...byDepth[d + 1].map((gi) => rad[gi])) - W / 2;
+    arcR.push((outEdge + inEdge) / 2);
+  }
   const pos = L.groups.map((g, gi) => {
     const r = rad[gi];
     const a = g.depth === 0 ? 0 : ang[gi];
@@ -100,7 +108,7 @@ export function worldLayout(L) {
       minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
     }
   }
-  const out = { pos, radii, bounds: { minX: minX - 40, minY: minY - 40, maxX: maxX + 40, maxY: maxY + 40 } };
+  const out = { pos, radii, arcR, bounds: { minX: minX - 40, minY: minY - 40, maxX: maxX + 40, maxY: maxY + 40 } };
   layoutCache.set(L, out);
   return out;
 }
@@ -149,20 +157,28 @@ export function buildWorld(L, st, { labels = true } = {}) {
   svg.setAttribute('viewBox', `${b.minX} ${b.minY} ${bw} ${bh}`);
   svg.style.left = `${b.minX}px`; svg.style.top = `${b.minY}px`;
   svg.classList.add('wlinks');
-  const rootHalf = Math.hypot(W, H) / 2;
+  // 연결선: 부모에서 바깥으로 직선 → 계층 사이의 호를 따라 자식 각도까지 → 자식까지 직선.
+  // 부모마다 자기 몫(각도 범위) 안에서만 호를 그리므로 선이 서로 엇갈리지 않는다. 시조 그룹에서는 곧게 뻗는다.
+  const f1 = (v) => v.toFixed(1);
+  const at = (r, a) => `${f1(r * Math.cos(a))} ${f1(r * Math.sin(a))}`;
   let d = '';
   L.groups.forEach((g, gi) => {
     if (g.parent < 0) return;
     const p = lay.pos[g.parent], c = lay.pos[gi];
-    const pa = Math.atan2(c.y - p.y, c.x - p.x);
-    const pr = g.parent === 0 ? 0 : p.r + W / 2;
-    const p0 = g.parent === 0 ? { x: Math.cos(pa) * rootHalf, y: Math.sin(pa) * rootHalf } : { x: pr * Math.cos(p.a), y: pr * Math.sin(p.a) };
+    const ca = Math.atan2(c.y, c.x);
     const cr = c.r - W / 2;
-    const p1 = { x: cr * Math.cos(c.a), y: cr * Math.sin(c.a) };
-    const mr = (Math.hypot(p0.x, p0.y) + cr) / 2;
-    const c1 = g.parent === 0 ? { x: p0.x * 1.4, y: p0.y * 1.4 } : { x: mr * Math.cos(p.a), y: mr * Math.sin(p.a) };
-    const c2 = { x: mr * Math.cos(c.a), y: mr * Math.sin(c.a) };
-    d += `M${p0.x.toFixed(1)} ${p0.y.toFixed(1)}C${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+    if (g.parent === 0) {
+      // 시조 그룹 상자의 가장자리에서 자식 쪽으로 곧게
+      const t = Math.min((W / 2) / Math.max(1e-6, Math.abs(Math.cos(ca))), (H / 2) / Math.max(1e-6, Math.abs(Math.sin(ca))));
+      d += `M${at(t, ca)}L${at(cr, ca)}`;
+      return;
+    }
+    const pa = Math.atan2(p.y, p.x);
+    const R = lay.arcR[p.depth];
+    d += `M${at(p.r + W / 2, pa)}L${at(R, pa)}`;
+    const da = ca - pa;
+    if (Math.abs(da) > 1e-4) d += `A${f1(R)} ${f1(R)} 0 ${Math.abs(da) > Math.PI ? 1 : 0} ${da > 0 ? 1 : 0} ${at(R, ca)}`;
+    d += `L${at(cr, ca)}`;
   });
   const path = document.createElementNS(NS, 'path');
   path.setAttribute('d', d);

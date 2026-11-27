@@ -86,7 +86,7 @@ function mountLineage(app, right, id, onDiaChange) {
     const { w, h: hh } = cam.size();
     const k = cam.cam.k;
     const want = new Set();
-    if (focused >= 0) want.add(focused); // 누른 노드는 늘 카드로
+    if (pinned >= 0) want.add(pinned); // 누른 노드는 옮겨 가는 동안만 카드로 고정 (도착 뒤에는 확대 정도로 판단)
     if (NODE.W * k >= w * LOD_SHOW) {
       const pad = (Math.hypot(NODE.W, NODE.H) / 2) * k;
       world.layout.pos.forEach((p, gi) => {
@@ -110,14 +110,15 @@ function mountLineage(app, right, id, onDiaChange) {
   }
 
   // ---- 노드로 가기, 머리줄
-  let focused = -1;
+  let focused = -1, pinned = -1;
   function focus(gi) {
     focused = gi;
+    pinned = gi;
     // 옮겨 가기 전에 그 노드의 내용을 먼저 만들어 두고, 그 크기에 맞춰 화면을 채운다
     if (!attached.has(gi)) { world.setContent(gi, contentFor(gi).el); attached.add(gi); }
     world.updateFlip(cam.cam.rot, true);
     const target = cam.contentTarget(world.layout.pos[gi], world.contentOf(gi), 0.86);
-    cam.flyTo(target, 750);
+    cam.flyTo(target, 750).then(() => { pinned = -1; updateLOD(); });
     world.setHighlight(gi);
     renderHead();
   }

@@ -21,6 +21,7 @@ export function newSave(nowMs) {
     selected: START_LINEAGE,
     dev: { discovery: null, palette: 256, hideSmallEn: false, sound: true, procView: 'tree', bigTest: false },
     stats: { pulls: 0 },
+    procSpeed: 1, // 뽑기 후 처리 배속 (1·2·3)
   };
 }
 

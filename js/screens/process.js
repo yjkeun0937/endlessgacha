@@ -29,20 +29,32 @@ export function processScreen(app, root, { id, res, snapshot }) {
   const treeMode = app.save.dev.procView !== 'panel';
 
   const progress = h('div', { class: 'progress num' });
-  let mode = 'manual'; // manual | auto | fast
-  const bPlay = h('button', { class: 'btn', title: '자동 진행', onclick: (e) => { e.stopPropagation(); setMode(mode === 'auto' ? 'manual' : 'auto'); } }, '▶');
-  const bFast = h('button', { class: 'btn', title: '자동 진행 3배속', onclick: (e) => { e.stopPropagation(); setMode(mode === 'fast' ? 'manual' : 'fast'); } }, '▶▶▶');
+  // 진행: ⏸(처음) = 그룹마다 눌러야 다음으로, ▶ = 자동 진행. 배속 x1·x2·x3은 다음 뽑기에도 유지
+  let mode = 'manual'; // manual | auto
+  let speed = [1, 2, 3].includes(app.save.procSpeed) ? app.save.procSpeed : 1;
   const bSkip = h('button', { class: 'btn', onclick: (e) => { e.stopPropagation(); skip(); } }, 'SKIP');
-  const ctrl = h('div', { class: 'ctrl' }, bSkip, bPlay, bFast);
-  for (const b of [bPlay, bFast, bSkip]) b.addEventListener('pointerup', (e) => e.stopPropagation());
+  const bPlay = h('button', { class: 'btn play', title: '자동 진행 켜기/끄기', onclick: (e) => { e.stopPropagation(); setMode(mode === 'auto' ? 'manual' : 'auto'); } });
+  const bSpeed = [1, 2, 3].map((x) => h('button', { class: 'btn speed', title: `${x}배속`, onclick: (e) => { e.stopPropagation(); setSpeed(x); } }, `x${x}`));
+  const ctrl = h('div', { class: 'ctrl' }, bSkip, bPlay, h('span', { class: 'ctrl-sep' }), ...bSpeed);
+  for (const b of [bSkip, bPlay, ...bSpeed]) b.addEventListener('pointerup', (e) => e.stopPropagation());
 
   function setMode(m) {
     mode = m;
+    bPlay.innerHTML = '';
+    bPlay.append(m === 'auto' ? icons.play(22) : icons.pause(22));
+    bPlay.setAttribute('aria-label', m === 'auto' ? '자동 진행 중' : '눌러서 진행');
     bPlay.classList.toggle('on', m === 'auto');
-    bFast.classList.toggle('on', m === 'fast');
-    if (m !== 'manual' && waiting) { const r = waiting; waiting = null; r(); }
+    if (m === 'auto' && waiting) { const r = waiting; waiting = null; r(); }
   }
-  const f = () => (mode === 'fast' ? 1 / 3 : 1);
+  function setSpeed(x) {
+    speed = x;
+    app.save.procSpeed = x;
+    app.persist();
+    bSpeed.forEach((b, i) => b.classList.toggle('on', i + 1 === x));
+  }
+  setMode('manual');
+  setSpeed(speed);
+  const f = () => 1 / speed;
 
   // ---- 시간 관리: 누르면(수동) 현재 그룹의 연출을 바로 끝낸다
   let hurry = false, dead = false, skipped = false, waiting = null;
