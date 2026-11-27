@@ -10,13 +10,14 @@ export const BORDER = { silver: '#B3B9C3', gold: '#E0A800' };
 
 const layoutCache = new WeakMap();
 
-export function radialLayout(L) {
-  if (layoutCache.has(L)) return layoutCache.get(L);
+// 그룹마다 각도: 잎 그룹 하나에 같은 몫을 주고(자식이 있는 마디는 1을 더함) 부모의 몫 안에서 나눈다
+const angleCache = new WeakMap();
+export function groupAngles(L) {
+  if (angleCache.has(L)) return angleCache.get(L);
   const G = L.groups.length;
   const weight = new Array(G).fill(0);
   const visit = (g) => {
     const ch = L.groups[g].children;
-    // 하위가 작은 가지도 자리를 얻도록, 자식이 있는 마디에는 1을 더한다
     weight[g] = ch.length ? ch.reduce((s, c) => s + visit(c), 0) + 1 : 1;
     return weight[g];
   };
@@ -32,6 +33,13 @@ export function radialLayout(L) {
     }
   };
   assign(0, -Math.PI / 2, Math.PI * 1.5);
+  angleCache.set(L, ang);
+  return ang;
+}
+
+export function radialLayout(L) {
+  if (layoutCache.has(L)) return layoutCache.get(L);
+  const ang = groupAngles(L);
   const pos = L.groups.map((g, gi) => {
     const r = RADII[Math.min(g.depth, RADII.length - 1)];
     return { x: r * Math.cos(ang[gi]), y: r * Math.sin(ang[gi]), a: ang[gi], r, nr: NODE_R[Math.min(g.depth, 5)] };
@@ -116,76 +124,6 @@ export function renderTree(L, st, { labels = true, size } = {}) {
   };
   api.update(st);
   return api;
-}
-
-// 끌어서 옮기기·휠·두 손가락으로 확대 (도감). onTap(gi)는 마디를 눌렀을 때.
-export function makePanZoom(app, wrap, tree, onTap) {
-  const v = { x: 0, y: 0, k: 1 };
-  const apply = () => { tree.svg.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.k})`; };
-  const fit = () => {
-    const w = wrap.clientWidth || wrap.offsetWidth, hgt = wrap.clientHeight || wrap.offsetHeight;
-    const D = 2 * tree.R;
-    v.k = Math.min(w, hgt) / D * 1.02;
-    v.x = (w - D * v.k) / 2; v.y = (hgt - D * v.k) / 2;
-    apply();
-  };
-  const zoomAt = (px, py, f) => {
-    const nk = Math.max(0.15, Math.min(3, v.k * f));
-    const ff = nk / v.k;
-    v.x = px - (px - v.x) * ff; v.y = py - (py - v.y) * ff; v.k = nk;
-    apply();
-  };
-  const local = (e) => {
-    // 회전 상태에서도 맞도록 무대 좌표로 바꾼 뒤 wrap의 무대 안 위치를 뺀다
-    const p = app.view.toStage(e.clientX, e.clientY);
-    const off = offsetInStage(wrap);
-    return { x: p.x - off.x, y: p.y - off.y };
-  };
-  const pts = new Map();
-  let moved = 0, pinch = null;
-  wrap.addEventListener('pointerdown', (e) => {
-    wrap.setPointerCapture(e.pointerId);
-    pts.set(e.pointerId, local(e));
-    moved = 0;
-    if (pts.size === 2) {
-      const [a, b] = [...pts.values()];
-      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: v.k };
-    }
-  });
-  wrap.addEventListener('pointermove', (e) => {
-    if (!pts.has(e.pointerId)) return;
-    const prev = pts.get(e.pointerId);
-    const cur = local(e);
-    pts.set(e.pointerId, cur);
-    if (pts.size === 2 && pinch) {
-      const [a, b] = [...pts.values()];
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, (pinch.k * d) / pinch.d / v.k);
-      moved += 10;
-      return;
-    }
-    v.x += cur.x - prev.x; v.y += cur.y - prev.y;
-    moved += Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y);
-    apply();
-  });
-  const end = (e) => {
-    if (!pts.has(e.pointerId)) return;
-    pts.delete(e.pointerId);
-    if (pts.size < 2) pinch = null;
-    if (moved < 8 && e.type === 'pointerup') {
-      const hit = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.closest && x.closest('.node'));
-      const node = hit && hit.closest('.node');
-      if (node) onTap(Number(node.getAttribute('data-g')));
-    }
-  };
-  wrap.addEventListener('pointerup', end);
-  wrap.addEventListener('pointercancel', end);
-  wrap.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const p = local(e);
-    zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015));
-  }, { passive: false });
-  return { fit, v, apply };
 }
 
 // 요소의 무대 안 위치 (변환 없는 offset 합)

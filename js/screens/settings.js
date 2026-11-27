@@ -35,6 +35,15 @@ export function settingsScreen(app, root) {
     disc.addEventListener('change', () => { sv.dev.discovery = disc.value === '' ? null : Number(disc.value); app.persist(); });
     const sound = h('input', { type: 'checkbox', checked: sv.dev.sound });
     sound.addEventListener('change', () => { sv.dev.sound = sound.checked; setSoundEnabled(sound.checked); app.persist(); if (sound.checked) sfxFull(); });
+    const procView = h('select', {}, [['tree', '계통수 안 (v0.3)'], ['panel', '카드 패널 (v0.2)']].map(([v, t]) => h('option', { value: v, selected: (sv.dev.procView || 'tree') === v }, t)));
+    procView.addEventListener('change', () => { sv.dev.procView = procView.value; app.persist(); });
+    const bigTest = h('input', { type: 'checkbox', checked: !!sv.dev.bigTest });
+    bigTest.addEventListener('change', () => {
+      sv.dev.bigTest = bigTest.checked;
+      if (!bigTest.checked) { sv.opened = sv.opened.filter((x) => x !== 'bigtest'); if (sv.selected === 'bigtest') sv.selected = sv.opened[0]; }
+      app.persist();
+      location.reload();
+    });
     const hideEn = h('input', { type: 'checkbox', checked: sv.dev.hideSmallEn });
     hideEn.addEventListener('change', () => { sv.dev.hideSmallEn = hideEn.checked; app.persist(); });
 
@@ -70,6 +79,7 @@ export function settingsScreen(app, root) {
           btn('+10,000', () => { app.st(selId).dia += 10000; app.persistLin(selId); })),
         h('h3', {}, '뽑기'),
         row('발견 확률', disc),
+        row('뽑기 후 처리 방식', procView),
         row(`연출 없이 즉시 뽑기 (${L.name}, 코인 쓰지 않음)`,
           btn('100회', () => instantPull(100)), btn('1,000회', () => instantPull(1000)), btn('8,640회 (하루치)', () => instantPull(8640))),
         h('h3', {}, '화면'),
@@ -77,6 +87,7 @@ export function settingsScreen(app, root) {
         row('작은 카드의 영문명', h('label', { class: 'toggle' }, hideEn, '카드 폭 70px 이하에서 숨기기')),
         row('효과음 (시험)', h('label', { class: 'toggle' }, sound, '게이지가 차는 소리와 가득 찼을 때 소리')),
         h('h3', {}, '계통과 저장'),
+        row('대형 시험 계통 (약 4,000장)', h('label', { class: 'toggle' }, bigTest, '켜면 계통 목록에 추가 (다시 불러옴)')),
         row('계통', btn('모든 계통 열기', () => { app.order.forEach((id) => { if (!sv.opened.includes(id)) sv.opened.push(id); }); toast(app, '모든 계통을 열었습니다'); }),
           btn(`선택 계통 초기화 (${L.name})`, async () => {
             const ok = await dialog(app, '계통 초기화', `‘${L.name}’ 계통의 카드와 다이아몬드를 모두 지웁니다.`, [{ label: '취소', value: false }, { label: '지우기', value: true, cls: 'danger' }]);

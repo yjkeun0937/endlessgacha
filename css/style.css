@@ -210,9 +210,12 @@ button { font-family: inherit; color: inherit; }
 .camera { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .gpanel { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(250,250,247,.94); opacity: 0; transition: opacity .25s; pointer-events: none; }
 .gpanel.show { opacity: 1; }
-.gpanel h2 { margin: 0 0 6px; font-size: 34px; }
-.gpanel .groupgrid { row-gap: 36px; }
-.gpanel .gsub { font-size: 18px; color: var(--sub); margin-bottom: 22px; display: flex; gap: 14px; align-items: center; }
+/* 그룹 카드 묶음 (패널, 계통수 노드 안 공통) */
+.gview { display: flex; flex-direction: column; align-items: center; }
+.gview .ghead { display: flex; flex-direction: column; align-items: center; margin-bottom: 34px; }
+.gview .ghead h2 { margin: 0 0 6px; font-size: 34px; white-space: nowrap; }
+.gview .gsub { font-size: 18px; color: var(--sub); display: flex; gap: 14px; align-items: center; white-space: nowrap; }
+.gview .groupgrid { row-gap: 36px; }
 .ctrl { position: absolute; right: 22px; top: 18px; display: flex; gap: 10px; z-index: 10; }
 .ctrl .btn { height: 48px; min-width: 70px; font-size: 18px; }
 .ctrl .btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -258,3 +261,25 @@ button { font-family: inherit; color: inherit; }
 .card .tb b { display: flex; align-items: center; gap: .3em; }
 .page a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .logo .mini-card { filter: drop-shadow(0 1px 1px rgba(0,0,0,.15)); }
+
+/* v0.3 계통수 월드 */
+.wview { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+.world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.wlinks { position: absolute; overflow: visible; pointer-events: none; }
+.wlinks path { fill: none; stroke: #BDBDB6; stroke-width: 7; }
+.tnode { position: absolute; box-sizing: border-box; border: 6px solid #B3B9C3; border-radius: 26px; display: flex; align-items: center; justify-content: center; transform-origin: 50% 50%; }
+.tnode .tlabel { display: flex; flex-direction: column; align-items: center; line-height: 1.12; font-weight: 800; color: #222; text-align: center; white-space: nowrap; pointer-events: none; }
+.tnode.flip .tlabel { transform: rotate(180deg); }
+.tnode.has-content .tlabel { visibility: hidden; }
+.tnode.hl { box-shadow: 0 0 0 5px #3D6BE0; }
+.tnode.hl.has-content { box-shadow: 0 0 0 2px #3D6BE0; }
+.ncontent { position: absolute; left: 50%; top: 50%; width: max-content; transform-origin: 50% 50%; background: #FAFAF7; border-radius: 60px; padding: 36px 40px 30px; }
+.nolabels .tlabel { visibility: hidden; }
+.bookview { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+.bookview.dragging { cursor: grabbing; }
+.bookhead { position: absolute; left: 18px; top: 14px; right: 18px; display: flex; align-items: center; gap: 14px; pointer-events: none; z-index: 3; }
+.bookhead > * { pointer-events: auto; }
+.bookhead .gname { font-size: 26px; font-weight: 800; background: rgba(250,250,247,.9); padding: 4px 12px; border-radius: 10px; }
+.bookctl { position: absolute; right: 16px; bottom: 14px; display: flex; gap: 8px; z-index: 3; }
+.bookctl .btn { width: 48px; height: 48px; padding: 0; font-size: 22px; }
+.bookhint { position: absolute; left: 18px; bottom: 16px; font-size: 15px; color: #9A9A94; pointer-events: none; z-index: 3; max-width: 70%; }

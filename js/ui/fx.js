@@ -1,6 +1,5 @@
 // 시각 효과(입자 터짐)와 시험용 효과음
 // 효과음은 파일 없이 Web Audio로 합성한다. 브라우저 정책상 첫 터치·클릭 뒤부터 소리가 난다.
-import { offsetInStage } from './tree.js';
 
 // ------------------------------------------------------------ 입자
 // layer: 위치 기준이 되는 요소(무대 좌표와 같은 화면 요소). x, y: 무대 좌표
@@ -28,11 +27,12 @@ export function particles(layer, x, y, { colors = ['#FFD35A'], count = 14, sprea
   }
 }
 
-// 요소 안의 한 점(비율 fx, fy)에서 입자를 터뜨린다. layer는 무대 바로 아래의 화면 요소
+// 요소 안의 한 점(비율 fx, fy)에서 입자를 터뜨린다. layer는 el의 위치 기준 조상(position이 있는 요소).
+// 위치는 offset 합으로 구하므로, layer 위쪽에 확대·회전이 걸려 있어도(계통수 노드 안) 맞다.
 export function particlesAt(layer, el, fx, fy, opts) {
-  const o = offsetInStage(el);
-  const lo = offsetInStage(layer);
-  particles(layer, o.x - lo.x + el.offsetWidth * fx, o.y - lo.y + el.offsetHeight * fy, opts);
+  let x = el.offsetWidth * fx, y = el.offsetHeight * fy, e = el;
+  while (e && e !== layer) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+  particles(layer, x, y, opts);
 }
 
 // 화면 가운데에서 크게 터지는 효과 (그룹 컴플리트 메시지 뒤)

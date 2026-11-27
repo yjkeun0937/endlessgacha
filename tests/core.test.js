@@ -155,3 +155,27 @@ test('v0.2: 충전 완료 시각', async () => {
   assert.equal(coinFullAt(c), (1000 + 100) * 100); // 10초 뒤
   assert.equal(formatFullAt(new Date(2026, 11, 3, 14, 2, 20).getTime()), '26.12. 3. 14:02:20');
 });
+
+test('v0.3: 계통수 노드는 같은 크기이고 서로 겹치지 않는다 (가축 동물, 약 4,000장 시험 계통)', async () => {
+  const { worldLayout, NODE } = await import('../js/ui/world.js');
+  const { makeBigTest } = await import('../js/core/synthetic.js');
+  const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
+  const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
+  assert.ok(big.normalCount > 3800 && big.groups.every((g) => g.cards.length <= 20));
+  for (const L of [prepareLineage(base), big]) {
+    const { pos } = worldLayout(L);
+    const corners = (p) => {
+      const c = Math.cos(p.a), s = Math.sin(p.a);
+      return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [p.x + (u * NODE.W / 2) * c - (v * NODE.H / 2) * s, p.y + (u * NODE.W / 2) * s + (v * NODE.H / 2) * c]);
+    };
+    const proj = (cs, ax) => { let a = Infinity, b = -Infinity; for (const [x, y] of cs) { const d = x * ax[0] + y * ax[1]; a = Math.min(a, d); b = Math.max(b, d); } return [a, b]; };
+    const C = pos.map(corners);
+    let overlaps = 0;
+    for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) {
+      if (Math.hypot(pos[i].x - pos[j].x, pos[i].y - pos[j].y) > NODE.W + NODE.H) continue;
+      const axes = [pos[i].a, pos[i].a + Math.PI / 2, pos[j].a, pos[j].a + Math.PI / 2].map((a) => [Math.cos(a), Math.sin(a)]);
+      if (!axes.some((ax) => { const a = proj(C[i], ax), b = proj(C[j], ax); return a[1] < b[0] || b[1] < a[0]; })) overlaps++;
+    }
+    assert.equal(overlaps, 0, L.id);
+  }
+});

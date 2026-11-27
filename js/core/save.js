@@ -19,7 +19,7 @@ export function newSave(nowMs) {
     lin: {},
     sort: { pull: defaultSort(), book: defaultSort() },
     selected: START_LINEAGE,
-    dev: { discovery: null, palette: 256, hideSmallEn: false, sound: true },
+    dev: { discovery: null, palette: 256, hideSmallEn: false, sound: true, procView: 'tree', bigTest: false },
     stats: { pulls: 0 },
   };
 }

@@ -2,6 +2,7 @@
 import { VERSION, COIN_MAX } from './core/rules.js';
 import { coinNow, formatPrecise, formatWhole, formatMax, msToNextTick } from './core/coins.js';
 import { prepareLineage } from './core/game.js';
+import { makeBigTest, BIG_TEST_ID } from './core/synthetic.js';
 import { loadSave, writeSave, linStateFrom, linStateTo } from './core/save.js';
 import { setupStage } from './ui/stage.js';
 import { h } from './ui/dom.js';
@@ -82,7 +83,15 @@ async function boot() {
     app.order.push(L.id);
     app.states.set(L.id, linStateFrom(L, app.save.lin[L.id]));
   }
-  if (!app.save.selected || !app.save.opened.includes(app.save.selected)) app.save.selected = app.openedIds()[0];
+  // 개발용 대형 시험 계통 (설정에서 켰을 때만)
+  if (app.save.dev.bigTest && app.lineages.has('livestock')) {
+    const L = prepareLineage(makeBigTest(app.L('livestock')));
+    app.lineages.set(L.id, L);
+    app.order.push(L.id);
+    app.states.set(L.id, linStateFrom(L, app.save.lin[L.id]));
+    if (!app.save.opened.includes(BIG_TEST_ID)) app.save.opened.push(BIG_TEST_ID);
+  }
+  if (!app.save.selected || !app.save.opened.includes(app.save.selected) || !app.lineages.has(app.save.selected)) app.save.selected = app.openedIds()[0];
   app.persist();
   if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) { /* 무시 */ } }
   app.stage.querySelector('.boot')?.remove();

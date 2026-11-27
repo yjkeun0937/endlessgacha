@@ -1,36 +1,21 @@
 // 뽑기 후 처리 화면: 이번 뽑기로 변화가 생긴 그룹을 하나씩 돌며 결과를 보여 준다.
-// 계통수 전체를 그려 두고, 그룹마다 확대해 옮겨 간 뒤 그룹의 카드 배열을 보여 준다.
-import { h, icons, cardEl, unknownCard, avgStars, openOverlay, messageBox, n } from '../ui/dom.js';
+// 기본(계통수 방식): 계통수 전체를 그려 두고, 그룹(노드)마다 회전·확대해 옮겨 가며 노드 안의 카드로 보여 준다.
+//   다음 노드의 내용은 옮겨 가기 전에 미리 만들어 두고, 도착하면 이전 노드의 내용은 바로 지운다.
+//   그래서 한때 카드가 들어 있는 노드는 많아야 둘이다(계통 크기와 무관).
+// 개발 도구에서 v0.2의 패널 방식(노드로 간 뒤 카드 화면이 뜸)으로 바꿔 비교할 수 있다.
+import { h, icons, cardEl, avgStars, openOverlay, messageBox, n } from '../ui/dom.js';
 import { STAR_COLORS, NEED } from '../core/rules.js';
-import { shardSegments, groupStats, lineageStats } from '../core/game.js';
+import { shardSegments, lineageStats } from '../core/game.js';
 import { renderTree, radialLayout } from '../ui/tree.js';
+import { buildWorld, makeCamera } from '../ui/world.js';
+import { groupContent, barEl, CONTENT_CARD_W } from '../ui/groupview.js';
 import { particlesAt, bigBurst, sfxFill, sfxFull } from '../ui/fx.js';
+
+export { groupCols, slotFor } from '../ui/groupview.js';
 
 // 연출 시간 (기획서 '연출 시간' 표, 잠정). [▶▶▶]는 모두 3분의 1
 const T = { move: 600, isNew: 300, fill: 1000, bt: 800, conn: 1000, msg: 1500, pause: 400 };
 const MSG_TEXT = { first: '첫 카드 획득!', complete: '그룹 컴플리트!', all5: '모든 카드 5성!' };
-
-export function slotFor(app, L, ci, s, sh, cw) {
-  const card = s > 0 ? cardEl(app, L, ci, s, { size: cw, variant: cw < 100 ? 'small' : 'full' }) : unknownCard(cw);
-  const status = h('div', { class: 'status' });
-  if (s > 0 && L.cards[ci].c < 0) {
-    status.append(barEl(s, sh, 0), h('div', { class: 'bartext num' }, s >= 5 ? '' : `${sh}/${NEED[s]}`));
-  }
-  return { el: h('div', { class: 'slot', style: { width: `${cw}px` } }, card, status), card, status };
-}
-
-function barEl(s, from, to) {
-  if (s >= 5) return h('div', { class: 'maxtag' }, 'MAX');
-  const need = NEED[s];
-  return h('div', { class: 'bar' },
-    h('i', { class: 'new', style: { width: `${(to / need) * 100}%` } }),
-    h('i', { class: 'old', style: { width: `${(from / need) * 100}%` } }));
-}
-
-// 그룹 카드 배치: 5장까지 한 줄, 6장부터 두 줄로 폭이 가장 좁게 (홀수면 마지막 칸을 비운다)
-export function groupCols(count) {
-  return count <= 5 ? count : Math.ceil(count / 2);
-}
 
 export function gridCardWidth(app) {
   return Math.min(128, Math.floor((app.view.W - 100 - 9 * 12) / 10));
@@ -41,20 +26,14 @@ export function processScreen(app, root, { id, res, snapshot }) {
   const L = app.L(id), st = app.st(id);
   const disp = { stars: snapshot.stars.slice(), shards: snapshot.shards.slice(), dia: snapshot.dia };
   const W = app.view.W, H = app.view.H;
-  const { pos, R } = radialLayout(L);
-  const D = 2 * R;
-  const tree = renderTree(L, disp, { labels: true, size: D });
-  const camera = h('div', { class: 'camera', style: { width: `${D}px`, height: `${D}px` } }, tree.svg);
-  const title = h('h2', {});
-  const sub = h('div', { class: 'gsub' });
-  const grid = h('div', { class: 'groupgrid' });
-  const panel = h('div', { class: 'gpanel' }, title, sub, grid);
+  const treeMode = app.save.dev.procView !== 'panel';
+
   const progress = h('div', { class: 'progress num' });
   let mode = 'manual'; // manual | auto | fast
   const bPlay = h('button', { class: 'btn', title: '자동 진행', onclick: (e) => { e.stopPropagation(); setMode(mode === 'auto' ? 'manual' : 'auto'); } }, '▶');
   const bFast = h('button', { class: 'btn', title: '자동 진행 3배속', onclick: (e) => { e.stopPropagation(); setMode(mode === 'fast' ? 'manual' : 'fast'); } }, '▶▶▶');
   const bSkip = h('button', { class: 'btn', onclick: (e) => { e.stopPropagation(); skip(); } }, 'SKIP');
-  root.append(camera, panel, progress, h('div', { class: 'ctrl' }, bSkip, bPlay, bFast));
+  const ctrl = h('div', { class: 'ctrl' }, bSkip, bPlay, bFast);
   for (const b of [bPlay, bFast, bSkip]) b.addEventListener('pointerup', (e) => e.stopPropagation());
 
   function setMode(m) {
@@ -78,69 +57,89 @@ export function processScreen(app, root, { id, res, snapshot }) {
   root.addEventListener('pointerup', () => {
     if (waiting) { const r = waiting; waiting = null; r(); return; }
     hurry = true; flush();
+    if (cam) cam.finish();
   });
 
-  // ---- 카메라
-  const k0 = Math.min(W, H - 40) / D;
-  const setCam = (x, y, k, ms) => {
-    camera.style.transition = ms ? `transform ${ms}ms ease-in-out` : 'none';
-    camera.style.transform = `translate(${W / 2 - (x + R) * k}px, ${H / 2 - (y + R) * k}px) scale(${k})`;
-  };
-  setCam(0, 0, k0, 0);
+  // ---- 무대 준비: 계통수 방식 / 패널 방식
+  let world = null, cam = null;           // 계통수 방식
+  let tree = null, panel = null, panelBox = null, setPanelCam = null, k0 = 1; // 패널 방식
+  const contents = new Map();             // gi → groupContent (계통수 방식에서 카드가 들어 있는 노드)
+  let cur = null;                         // 지금 보여 주는 그룹의 groupContent
+  let layer = root;                       // 입자를 붙일 요소
 
-  const cw = gridCardWidth(app);
-  let slots = new Map();
-  function renderGroup(gi) {
-    const g = L.groups[gi];
-    title.textContent = g.n;
-    grid.innerHTML = '';
-    grid.style.gridTemplateColumns = `repeat(${groupCols(g.cards.length)}, auto)`;
-    slots = new Map();
-    for (const ci of g.cards) {
-      const s = slotFor(app, L, ci, disp.stars[ci], disp.shards[ci], cw);
-      slots.set(ci, s);
-      grid.append(s.el);
-    }
-    renderSub(gi);
+  if (treeMode) {
+    const view = h('div', { class: 'wview' });
+    world = buildWorld(L, disp);
+    view.append(world.el);
+    root.append(view, progress, ctrl);
+    cam = makeCamera(view, world.el, { onChange: (c) => world.updateFlip(c.rot, false) });
+    cam.set(cam.fitBoundsTarget(world.layout.bounds, 0, 0.96));
+  } else {
+    const { R } = radialLayout(L);
+    const D = 2 * R;
+    tree = renderTree(L, disp, { labels: true, size: D });
+    const camera = h('div', { class: 'camera', style: { width: `${D}px`, height: `${D}px` } }, tree.svg);
+    panelBox = h('div', {});
+    panel = h('div', { class: 'gpanel' }, panelBox);
+    root.append(camera, panel, progress, ctrl);
+    k0 = Math.min(W, H - 40) / D;
+    setPanelCam = (x, y, k, ms) => {
+      camera.style.transition = ms ? `transform ${ms}ms ease-in-out` : 'none';
+      camera.style.transform = `translate(${W / 2 - (x + R) * k}px, ${H / 2 - (y + R) * k}px) scale(${k})`;
+    };
+    setPanelCam(0, 0, k0, 0);
   }
-  function renderSub(gi) {
-    const gs = groupStats(L, disp, gi);
-    sub.innerHTML = '';
-    sub.append(h('span', { class: 'num' }, `카드 ${gs.owned} / ${gs.total}`), avgStars(gs.avg, 18));
-    if (gs.complete) sub.append(h('span', { style: { color: '#D99A00', fontWeight: 800 } }, '컴플리트'));
+  const cardW = treeMode ? CONTENT_CARD_W : gridCardWidth(app);
+
+  // 계통수 방식: 노드 안 내용 만들기 / 지우기
+  function prepare(gi) {
+    if (contents.has(gi)) return contents.get(gi);
+    const gc = groupContent(app, L, disp, gi, { cw: cardW });
+    contents.set(gi, gc);
+    world.setContent(gi, gc.el);
+    return gc;
   }
+  function clearContent(gi) {
+    if (!contents.has(gi)) return;
+    contents.delete(gi);
+    world.setContent(gi, null);
+  }
+
+  // ---- 카드 칸 다루기 (cur의 slots)
+  const slots = () => cur.slots;
   function replaceCard(ci, s) {
-    const slot = slots.get(ci);
-    const nc = cardEl(app, L, ci, s, { size: cw, variant: cw < 100 ? 'small' : 'full' });
+    const slot = slots().get(ci);
+    const nc = cardEl(app, L, ci, s, { size: cardW, variant: cardW < 100 ? 'small' : 'full' });
     slot.card.replaceWith(nc);
     slot.card = nc;
   }
   function tag(ci, text, star, fx = true) {
-    const slot = slots.get(ci);
+    const slot = slots().get(ci);
     slot.el.querySelectorAll('.tag').forEach((x) => x.remove());
     const t = h('div', { class: 'tag', style: { color: STAR_COLORS[star].line } }, text);
     slot.el.append(t);
-    if (fx && !hurry) particlesAt(root, t, 0.5, 0.5, { colors: [STAR_COLORS[star].line, STAR_COLORS[star].fill, '#FFD35A'], count: 20, spread: 64, size: 10 });
+    if (fx && !hurry) particlesAt(layer, t, 0.5, 0.5, { colors: [STAR_COLORS[star].line, STAR_COLORS[star].fill, '#FFD35A'], count: 20, spread: 64, size: 10 });
   }
   function burst(ci, star) {
-    const slot = slots.get(ci);
-    const b = h('div', { class: 'burst', style: { '--bc': STAR_COLORS[star].fill } });
+    const slot = slots().get(ci);
+    const b = h('div', { class: 'burst' });
     b.style.setProperty('--bc', STAR_COLORS[star].fill);
     slot.el.prepend(b);
     setTimeout(() => b.remove(), 900);
   }
   function setStatus(ci, nodes) {
-    const slot = slots.get(ci);
+    const slot = slots().get(ci);
     slot.status.innerHTML = '';
     slot.status.append(...nodes);
   }
   function bigMsg(text, burstFx) {
-    const m = h('div', { class: 'bigmsg', style: { '--d': `${T.msg * f()}ms` } }, text);
+    const m = h('div', { class: 'bigmsg' }, text);
     m.style.setProperty('--d', `${T.msg * f()}ms`);
     root.append(m);
     if (burstFx && !hurry) bigBurst(root, W / 2, H / 2, ['#F5B800', '#FFE07A', '#FF9F1C', '#FFFFFF']);
     setTimeout(() => m.remove(), T.msg * f() + 50);
   }
+  const maxTag = (dia) => h('div', { class: 'maxtag' }, 'MAX', dia ? icons.gem(16) : null, dia ? `+${n(dia)}` : null);
 
   // ---- 그룹 하나의 연출
   async function animateVisit(v) {
@@ -170,10 +169,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
         const sh = c.isNew ? 0 : c.sh0;
         return { c, segs: shardSegments(s, sh, c.gain) };
       });
-      // MAX 카드 중복: 막대 대신 MAX와 다이아몬드
-      for (const p of plans) {
-        if (!p.segs.length) setStatus(p.c.ci, [h('div', { class: 'maxtag' }, 'MAX', icons.gem(16), `+${n(p.c.dia)}`)]);
-      }
+      for (const p of plans) if (!p.segs.length) setStatus(p.c.ci, [maxTag(p.c.dia)]);
       const stages = Math.max(0, ...plans.map((p) => p.segs.length));
       const fillMs = T.fill / Math.max(1, stages);
       for (let j = 0; j < stages; j++) {
@@ -182,8 +178,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
           const seg = p.segs[j];
           if (!seg) continue;
           const bar = barEl(seg.star, seg.from, seg.from);
-          const txt = h('div', { class: 'bartext num' }, `+${p.c.gain} → ${seg.to}/${seg.need}`);
-          setStatus(p.c.ci, [bar, txt]);
+          setStatus(p.c.ci, [bar, h('div', { class: 'bartext num' }, `+${p.c.gain} → ${seg.to}/${seg.need}`)]);
           const nb = bar.querySelector('.new');
           p.bar = bar;
           // 시작 폭을 먼저 그린 뒤(강제 리플로) 목표 폭으로 바꿔야 차오르는 애니메이션이 보인다
@@ -199,14 +194,13 @@ export function processScreen(app, root, { id, res, snapshot }) {
           for (const p of plans) {
             const seg = p.segs[j];
             if (!seg || !seg.breakthrough) continue;
-            // 게이지 오른쪽 끝에서 입자가 터진다
-            if (!hurry && p.bar) particlesAt(root, p.bar, 1, 0.5, { colors: ['#F2C230', '#FFB020', '#3D7BE0', '#FFE680'], count: 20, spread: 56, size: 9 });
+            if (!hurry && p.bar) particlesAt(layer, p.bar, 1, 0.5, { colors: ['#F2C230', '#FFB020', '#3D7BE0', '#FFE680'], count: 20, spread: 56, size: 9 });
             const ns = seg.star + 1;
             disp.stars[p.c.ci] = ns;
             replaceCard(p.c.ci, ns);
             burst(p.c.ci, ns);
             tag(p.c.ci, '돌파!', ns);
-            if (ns >= 5) setStatus(p.c.ci, [h('div', { class: 'maxtag' }, 'MAX', p.c.dia ? icons.gem(16) : null, p.c.dia ? `+${n(p.c.dia)}` : null)]);
+            if (ns >= 5) setStatus(p.c.ci, [maxTag(p.c.dia)]);
           }
           await wait(T.bt);
         }
@@ -223,7 +217,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
   function finishVisit(v) {
     for (const c of v.changes) {
       disp.stars[c.ci] = c.s1; disp.shards[c.ci] = c.sh1;
-      const slot = slots.get(c.ci);
+      const slot = slots().get(c.ci);
       if (!slot) continue;
       replaceCard(c.ci, c.s1);
       if (!slot.el.querySelector('.tag')) {
@@ -231,7 +225,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
         else if (c.s1 > c.s0) tag(c.ci, '돌파!', c.s1, false);
       }
       if (!c.conn) {
-        if (c.s1 >= 5) setStatus(c.ci, [h('div', { class: 'maxtag' }, 'MAX', c.dia ? icons.gem(16) : null, c.dia ? `+${n(c.dia)}` : null)]);
+        if (c.s1 >= 5) setStatus(c.ci, [maxTag(c.dia)]);
         else {
           const sameLevel = c.s1 === (c.isNew ? L.cards[c.ci].s : c.s0);
           const from = sameLevel && !c.isNew ? c.sh0 : 0;
@@ -239,13 +233,40 @@ export function processScreen(app, root, { id, res, snapshot }) {
         }
       }
     }
-    renderSub(v.g);
-    tree.update(disp);
+    cur.renderSub();
+    if (world) world.update(disp); else tree.update(disp);
   }
 
   // ---- 순회
   const visits = res.visits;
-  async function run() {
+  async function runTree() {
+    await new Promise((r) => setTimeout(r, 500));
+    let prev = -1;
+    if (visits.length) prepare(visits[0].g);
+    for (let i = 0; i < visits.length && !skipped && !dead; i++) {
+      const v = visits[i];
+      const next = visits[i + 1];
+      hurry = false;
+      progress.textContent = `그룹 ${i + 1} / ${visits.length}`;
+      cur = prepare(v.g);
+      layer = cur.el;
+      world.setHighlight(v.g);
+      await cam.flyTo(cam.contentTarget(world.layout.pos[v.g], cur.el, 0.88), T.move * f());
+      if (skipped || dead) break;
+      // 도착: 이전 노드의 내용은 바로 지우고(다음 노드가 같은 그룹이면 둔다), 다음 노드의 내용을 미리 만든다
+      if (prev >= 0 && prev !== v.g && (!next || prev !== next.g)) clearContent(prev);
+      if (next && next.g !== v.g) prepare(next.g);
+      await animateVisit(v);
+      if (skipped || dead) break;
+      if (mode === 'manual') await waitTap();
+      else await (hurry = false, wait(T.pause));
+      prev = v.g;
+    }
+    if (!dead) finish();
+  }
+
+  async function runPanel() {
+    const { pos } = radialLayout(L);
     await new Promise((r) => setTimeout(r, 500));
     for (let i = 0; i < visits.length && !skipped && !dead; i++) {
       const v = visits[i];
@@ -254,10 +275,12 @@ export function processScreen(app, root, { id, res, snapshot }) {
       panel.classList.remove('show');
       tree.setHighlight(v.g);
       const p = pos[v.g];
-      setCam(p.x, p.y, 2.4, T.move * f());
+      setPanelCam(p.x, p.y, 2.4, T.move * f());
       await wait(T.move * 0.7);
       if (skipped || dead) break;
-      renderGroup(v.g);
+      cur = groupContent(app, L, disp, v.g, { cw: cardW });
+      panelBox.innerHTML = '';
+      panelBox.append(cur.el);
       panel.classList.add('show');
       await wait(T.move * 0.3);
       await animateVisit(v);
@@ -268,16 +291,27 @@ export function processScreen(app, root, { id, res, snapshot }) {
     if (!dead) finish();
   }
 
-  function skip() { skipped = true; hurry = true; flush(); if (waiting) { const r = waiting; waiting = null; r(); } }
+  function skip() {
+    skipped = true; hurry = true; flush();
+    if (cam) cam.finish();
+    if (waiting) { const r = waiting; waiting = null; r(); }
+  }
 
   let endOv = null;
   function finish() {
     if (dead || endOv) return;
-    panel.classList.remove('show');
-    tree.setHighlight(-1);
-    tree.update(st);
-    setCam(0, 0, k0, 500);
     progress.textContent = '';
+    if (world) {
+      [...contents.keys()].forEach(clearContent);
+      world.setHighlight(-1);
+      world.update(st);
+      cam.flyTo(cam.fitBoundsTarget(world.layout.bounds, 0, 0.96), 700);
+    } else {
+      panel.classList.remove('show');
+      tree.setHighlight(-1);
+      tree.update(st);
+      setPanelCam(0, 0, k0, 500);
+    }
     const b = res.before, a = lineageStats(L, st);
     const r = res.rewards;
     const row = (k, v) => h('div', { style: { display: 'flex', gap: '20px', alignItems: 'center', margin: '8px 0' } }, h('span', { style: { width: '150px', color: '#6A6A66' } }, k), v);
@@ -299,6 +333,6 @@ export function processScreen(app, root, { id, res, snapshot }) {
     }
   }
 
-  if (!visits.length) finish(); else run();
-  return { destroy: () => { dead = true; flush(); } };
+  if (!visits.length) finish(); else (treeMode ? runTree() : runPanel());
+  return { destroy: () => { dead = true; flush(); if (cam) cam.stop(); } };
 }

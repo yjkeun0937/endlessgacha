@@ -3,7 +3,7 @@ import { h, icons, avgStars, dialog, n } from '../ui/dom.js';
 import { lineageStats, isMaxed, rollDraws, resolvePull } from '../core/game.js';
 import { spendCoins, wholeCoins } from '../core/coins.js';
 import { PULL_SIZES, DISCOVERY_RATE, COIN_UNIT } from '../core/rules.js';
-import { renderTree } from '../ui/tree.js';
+import { buildWorld, makeCamera } from '../ui/world.js';
 import { topbar, lineageList } from './common.js';
 import { addButtons } from './open.js';
 
@@ -20,11 +20,11 @@ export function pullScreen(app, root) {
     const id = app.save.selected;
     const L = app.L(id), st = app.st(id);
     const s = lineageStats(L, st);
-    const bg = h('div', { class: 'bgtree' });
-    const tree = renderTree(L, st, { labels: false });
-    tree.svg.setAttribute('width', '100%');
-    tree.svg.setAttribute('height', '100%');
-    bg.append(tree.svg);
+    // 배경: 이 계통의 계통수(이름 없이)가 희미하게 떠다닌다
+    const bg = h('div', { class: 'bgtree nolabels' });
+    const world = buildWorld(L, st, { labels: false });
+    bg.append(world.el);
+    requestAnimationFrame(() => { const c = makeCamera(bg, world.el); c.set(c.fitBoundsTarget(world.layout.bounds, 0, 1.0)); });
     const maxed = isMaxed(L, st);
     pullBtns = PULL_SIZES.map((k) => {
       const b = h('button', { class: 'pullbtn', disabled: maxed, onclick: () => confirmPull(k) },

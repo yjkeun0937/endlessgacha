@@ -1,12 +1,20 @@
-// 도감 화면: 왼쪽 계통 목록(아래에 잠긴 계통 버튼), 오른쪽 계통수. 그룹을 누르면 카드 목록(2×10),
-// 얻은 카드를 누르면 글 팝업과 다이아몬드 변환 창이 함께 나온다.
+// 도감 화면: 왼쪽 계통 목록(아래에 잠긴 계통 버튼), 오른쪽 계통수(이동·확대·회전).
+// - 노드 서너 개만 보일 만큼 확대하면, 화면에 보이는 노드의 이름이 카드로 바뀐다(보이는 노드만, 작은 캐시)
+// - 노드를 누르면 그 노드가 바로 서서 화면을 채우도록 회전·확대해 옮겨 간다
+// - 얻은 카드를 누르면 아래에 글 팝업과 다이아몬드 변환 창
+// 조작: 터치 — 한 손가락 이동, 두 손가락 확대·회전 / 마우스 — 왼쪽 끌기 이동, 오른쪽 끌기 회전,
+//       양쪽 버튼 끌기·휠 확대
 import { h, icons, cardEl, avgStars, openOverlay, n } from '../ui/dom.js';
 import { STAR_COLORS, NEED } from '../core/rules.js';
 import { groupStats, convertUnit, maxConvert, shardsTo5, convertDiamonds, shardSegments } from '../core/game.js';
-import { renderTree, makePanZoom } from '../ui/tree.js';
+import { buildWorld, makeCamera, NODE } from '../ui/world.js';
+import { groupContent } from '../ui/groupview.js';
+import { offsetInStage } from '../ui/tree.js';
 import { topbar, lineageList } from './common.js';
 import { lockedWindow } from './open.js';
-import { slotFor, groupCols } from './process.js';
+
+const LOD_SHOW = 0.28;   // 노드 폭이 화면 폭의 이 비율 이상이면 카드로
+const CACHE_MAX = 24;    // 만들어 둔 노드 내용을 이만큼까지 재사용
 
 export function bookScreen(app, root) {
   const tb = topbar(app);
@@ -19,168 +27,323 @@ export function bookScreen(app, root) {
   };
   lockedBtn.addEventListener('click', () => lockedWindow(app));
   renderLocked();
-  const list = lineageList(app, 'book', { onSelect: () => showTree(), footer });
+  const list = lineageList(app, 'book', { onSelect: () => show(), footer });
   root.append(tb.el, h('div', { class: 'split' }, list.el, right));
 
-  let pz = null;
-  function showTree() {
+  let cleanup = () => {};
+  function show() {
+    cleanup();
     right.innerHTML = '';
-    const id = app.save.selected;
-    const L = app.L(id), st = app.st(id);
-    const wrap = h('div', { class: 'treewrap' });
-    const tree = renderTree(L, st, { labels: true });
-    wrap.append(tree.svg);
-    right.append(wrap, h('div', { style: { position: 'absolute', left: '20px', bottom: '14px', fontSize: '16px', color: '#9A9A94', pointerEvents: 'none' } },
-      '그룹을 누르면 카드 목록 · 끌어서 옮기기 · 휠이나 두 손가락으로 확대'));
-    pz = makePanZoom(app, wrap, tree, (gi) => showGroup(gi));
-    requestAnimationFrame(() => pz.fit());
+    cleanup = mountLineage(app, right, app.save.selected, () => list.refresh());
   }
+  show();
+  return { destroy: () => { cleanup(); tb.off(); } };
+}
 
-  function showGroup(gi, focusCi = -1) {
-    right.innerHTML = '';
-    const id = app.save.selected;
-    const L = app.L(id), st = app.st(id);
-    const g = L.groups[gi];
-    const gs = groupStats(L, st, gi);
-    const W = right.clientWidth || app.view.W - 344;
-    const cw = Math.min(124, Math.floor((W - 60 - 9 * 12) / 10));
-    const grid = h('div', { class: 'groupgrid', style: { gridTemplateColumns: `repeat(${groupCols(g.cards.length)}, auto)` } });
-    const slots = new Map();
-    for (const ci of g.cards) {
-      const s = slotFor(app, L, ci, st.stars[ci], st.shards[ci], cw);
-      s.el.style.cursor = st.stars[ci] > 0 ? 'pointer' : 'default';
-      s.el.addEventListener('click', () => { if (st.stars[ci] > 0) inspect(ci); });
-      slots.set(ci, s);
-      grid.append(s.el);
+function mountLineage(app, right, id, onDiaChange) {
+  const L = app.L(id), st = app.st(id);
+  const view = h('div', { class: 'bookview' });
+  const world = buildWorld(L, st);
+  view.append(world.el);
+  const head = h('div', { class: 'bookhead' });
+  const inspectBox = h('div', {});
+  const touch = app.view.mobile;
+  const hint = h('div', { class: 'bookhint' }, touch
+    ? '한 손가락: 이동 · 두 손가락: 확대·회전 · 그룹을 누르면 그 그룹으로'
+    : '왼쪽 끌기: 이동 · 휠/양쪽 버튼 끌기: 확대 · 오른쪽 버튼 끌기: 회전 · 그룹을 누르면 그 그룹으로');
+  const ctl = h('div', { class: 'bookctl' });
+  right.append(view, head, hint, ctl, inspectBox);
+
+  // ---- 카메라와 보이는 노드만 카드로 바꾸기
+  const cache = new Map();      // gi → groupContent (최근 사용 순)
+  const attached = new Set();
+  let lodQueued = false;
+  const cam = makeCamera(view, world.el, {
+    onChange: (c) => {
+      world.updateFlip(c.rot, true);
+      if (!lodQueued) { lodQueued = true; requestAnimationFrame(updateLOD); }
+    },
+  });
+  const fitAll = () => cam.fitBoundsTarget(world.layout.bounds, 0, 0.96);
+  const limits = () => {
+    const { w, h: hh } = cam.size();
+    const kFit = fitAll().k;
+    const kNode = Math.min(w / NODE.W, hh / NODE.H);
+    return { kMin: kFit * 0.5, kMax: kNode * 1.7 };
+  };
+
+  function contentFor(gi) {
+    if (cache.has(gi)) { const gc = cache.get(gi); cache.delete(gi); cache.set(gi, gc); return gc; }
+    const gc = groupContent(app, L, st, gi);
+    cache.set(gi, gc);
+    if (cache.size > CACHE_MAX) {
+      for (const k of cache.keys()) { if (!attached.has(k)) { cache.delete(k); break; } }
     }
-    const inspectBox = h('div', {});
-    const head = h('div', { class: 'head' },
-      h('h2', {}, g.n), avgStars(gs.avg, 20),
-      h('span', { class: 'num', style: { fontSize: '18px', color: '#6A6A66' } }, `카드 ${gs.owned} / ${gs.total}`),
-      gs.complete ? h('span', { style: { color: '#D99A00', fontWeight: 800, fontSize: '18px' } }, '컴플리트') : null,
-      g.parent >= 0 ? h('button', { class: 'btn small', onclick: () => showGroup(g.parent) }, `↑ 상위 그룹: ${L.groups[g.parent].n}`) : null,
-      h('button', { class: 'btn icon x', title: '계통수로', onclick: () => showTree() }, '×'));
-    right.append(h('div', { class: 'cardlist' }, head, grid), inspectBox);
-
-    function inspect(ci) {
-      inspectBox.innerHTML = '';
-      slots.forEach((s, k) => { s.card.style.outline = k === ci ? '4px solid #3D6BE0' : ''; s.card.style.outlineOffset = '3px'; });
-      const c = L.cards[ci];
-      const s = st.stars[ci];
-      const col = STAR_COLORS[s];
-      // 팝업 글: 3성 미만 요약, 3성 상세 일부, 4성 이상 전체
-      const lines = s >= 4 ? c.t : s >= 3 ? c.t.slice(0, 2) : c.t.slice(0, 1);
-      const lvl = s >= 4 ? '모든 내용' : s >= 3 ? '요약 + 상세 일부' : '요약';
-      const pop = h('div', { class: 'popup' },
-        h('h3', {}, `${c.n} · ${c.e}`, h('span', { class: 'lvl' }, `${s}성: ${lvl}`)),
-        ...lines.filter(Boolean).map((t) => h('div', {}, t)),
-        s < 4 ? h('div', { style: { color: '#888', fontSize: '15px', marginTop: '6px' } }, s < 3 ? '3성이 되면 상세 내용이 더 보입니다.' : '4성이 되면 모든 내용이 보입니다.') : null,
-        h('div', { class: 'src' }, '출처: 그림 임시(자체 제작) · 글 데이터로 자동 생성 · 개 품종 이름과 분류 FCI'));
-      pop.style.setProperty('--c-line', col.line);
-      pop.style.setProperty('--c-tint', col.tint);
-      const panel = h('div', { class: 'inspect' }, pop);
-      if (c.c >= 0) {
-        panel.append(h('div', { class: 'convert', style: { borderColor: '#CFCFC9', background: '#F6F6F2' } },
-          h('div', { style: { fontWeight: 800 } }, '연결 카드'),
-          h('div', { class: 'why' }, '연결 카드는 하위 그룹의 평균 성급으로 오르며 다이아몬드로 변환할 수 없습니다.'),
-          h('div', { class: 'row' }, h('button', { class: 'btn small primary', onclick: () => showGroup(c.c) }, `↓ 하위 그룹: ${L.groups[c.c].n}`))));
-      } else {
-        panel.append(convertPanel(ci));
-      }
-      panel.append(h('button', { class: 'btn icon', style: { alignSelf: 'flex-start' }, title: '닫기', onclick: () => { inspectBox.innerHTML = ''; slots.forEach((x) => { x.card.style.outline = ''; }); } }, '×'));
-      inspectBox.append(panel);
-    }
-
-    function convertPanel(ci) {
-      const unit = convertUnit(L, ci);
-      const s = st.stars[ci];
-      const box = h('div', { class: 'convert' });
-      const max = maxConvert(L, st, ci);
-      let amt = max > 0 ? unit : 0;
-      const amtEl = h('div', { class: 'amt num' });
-      const resEl = h('div', { class: 'num', style: { fontWeight: 700 } });
-      const prevEl = h('div', { style: { marginTop: '8px' } });
-      const go = h('button', { class: 'btn small solid', style: { marginLeft: 'auto' } }, '변환');
-      const minus = h('button', { class: 'btn small icon', style: { width: '44px' } }, '−');
-      const plus = h('button', { class: 'btn small icon', style: { width: '44px' } }, '+');
-      const maxB = h('button', { class: 'btn small' }, '최대');
-      const draw = () => {
-        amtEl.textContent = n(amt);
-        resEl.textContent = `→ 조각 +${n(amt / unit || 0)}`;
-        prevEl.innerHTML = '';
-        if (s < 5) {
-          const segs = shardSegments(s, st.shards[ci], amt / unit);
-          const last = segs[segs.length - 1];
-          const endStar = segs.filter((x) => x.breakthrough).length + s;
-          const after = endStar >= 5 ? h('span', { class: 'maxtag' }, '5성 MAX') :
-            h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
-              h('span', {}, `변환 뒤 ${endStar}성`),
-              h('div', { class: 'bar', style: { width: '200px' } },
-                h('i', { class: 'new', style: { width: `${((last && last.star === endStar ? last.to : st.shards[ci]) / NEED[endStar]) * 100}%` } }),
-                h('i', { class: 'old', style: { width: `${(endStar === s ? st.shards[ci] / NEED[s] : 0) * 100}%` } })),
-              h('span', { class: 'bartext num' }, `${last && last.star === endStar ? last.to : st.shards[ci]}/${NEED[endStar]}`));
-          prevEl.append(after);
-        }
-        minus.disabled = amt <= unit;
-        plus.disabled = amt + unit > max;
-        maxB.disabled = amt >= max;
-        go.disabled = amt <= 0;
-      };
-      minus.onclick = () => { amt = Math.max(unit, amt - unit); draw(); };
-      plus.onclick = () => { amt = Math.min(max, amt + unit); draw(); };
-      maxB.onclick = () => { amt = max; draw(); };
-      go.onclick = async () => {
-        const r = convertDiamonds(L, st, ci, amt);
-        if (!r) return;
-        app.persistLin(id);
-        list.refresh(); // 왼쪽 계통 버튼의 다이아몬드 수
-        showGroup(gi, ci);
-        // 돌파 연출과 연결 카드 성급 메시지 (아래 계층부터)
-        if (r.s1 > r.s0) {
-          const slot = rootSlot(ci);
-          if (slot) {
-            const b = h('div', { class: 'burst' });
-            b.style.setProperty('--bc', STAR_COLORS[r.s1].fill);
-            slot.prepend(b);
-            slot.append(h('div', { class: 'tag', style: { color: STAR_COLORS[r.s1].line } }, '돌파!'));
-          }
-        }
-        for (const u of r.upgrades) await connMessage(u);
-      };
-      box.append(
-        h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } }, h('b', {}, '변환'),
-          h('span', { style: { marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: '6px' }, class: 'num' }, '보유', icons.gem(18), n(st.dia), ' · 5성까지', icons.gem(18), n(shardsTo5(st, ci) * unit))),
-      );
-      if (s >= 5) box.append(h('div', { class: 'why' }, '5성(MAX) 카드는 변환할 수 없습니다.'));
-      else if (max <= 0) box.append(h('div', { class: 'why' }, `다이아몬드가 모자랍니다. 이 카드는 ${n(unit)}개 단위로 조각 1개가 됩니다.`));
-      else {
-        box.append(h('div', { class: 'row' }, minus, amtEl, plus, maxB, resEl), prevEl, h('div', { class: 'row' },
-          h('span', { class: 'why', style: { marginTop: 0 } }, `태생 ${L.cards[ci].s}성: ${n(unit)}개 = 조각 1개`), go));
-        draw();
-      }
-      return box;
-    }
-
-    function rootSlot(ci) {
-      const all = right.querySelectorAll('.slot');
-      const idx = g.cards.indexOf(ci);
-      return all[idx];
-    }
-
-    function connMessage(u) {
-      return new Promise((resolve) => {
-        const c = L.cards[u.ci];
-        const d = h('div', { class: 'dialog' }, h('div', { class: 'msgcard' },
-          cardEl(app, L, u.ci, u.to, { size: 150 }),
-          h('div', { style: { fontSize: '26px', fontWeight: 700, maxWidth: '520px', lineHeight: 1.4 } }, `‘${c.n}’ 연결 카드가 ${u.to}성이 되었다`)),
-        h('div', { class: 'hint' }, '아무 곳이나 누르면 닫힙니다'));
-        openOverlay(app, d, { tapToClose: true, onClose: resolve });
+    return gc;
+  }
+  function updateLOD() {
+    lodQueued = false;
+    const { w, h: hh } = cam.size();
+    const k = cam.cam.k;
+    const want = new Set();
+    if (focused >= 0) want.add(focused); // 누른 노드는 늘 카드로
+    if (NODE.W * k >= w * LOD_SHOW) {
+      const pad = (Math.hypot(NODE.W, NODE.H) / 2) * k;
+      world.layout.pos.forEach((p, gi) => {
+        const s = cam.toScreen(p.x, p.y);
+        if (s.x > -pad && s.x < w + pad && s.y > -pad && s.y < hh + pad) want.add(gi);
       });
     }
-
-    if (focusCi >= 0 && st.stars[focusCi] > 0) inspect(focusCi);
+    for (const gi of [...attached]) if (!want.has(gi)) { world.setContent(gi, null); attached.delete(gi); }
+    for (const gi of want) if (!attached.has(gi)) { world.setContent(gi, contentFor(gi).el); attached.add(gi); }
+    // 새로 붙인 내용의 뒤집힘을 맞춘다
+    world.nodes.forEach((nd) => { nd.flipContent = undefined; });
+    world.updateFlip(cam.cam.rot, true);
+  }
+  function refreshGroups(gis) {
+    for (const gi of gis) {
+      cache.delete(gi);
+      if (attached.has(gi)) { world.setContent(gi, null); attached.delete(gi); }
+    }
+    world.update(st);
+    updateLOD();
   }
 
-  showTree();
-  return { destroy: () => tb.off() };
+  // ---- 노드로 가기, 머리줄
+  let focused = -1;
+  function focus(gi) {
+    focused = gi;
+    // 옮겨 가기 전에 그 노드의 내용을 먼저 만들어 두고, 그 크기에 맞춰 화면을 채운다
+    if (!attached.has(gi)) { world.setContent(gi, contentFor(gi).el); attached.add(gi); }
+    world.updateFlip(cam.cam.rot, true);
+    const target = cam.contentTarget(world.layout.pos[gi], world.contentOf(gi), 0.86);
+    cam.flyTo(target, 750);
+    world.setHighlight(gi);
+    renderHead();
+  }
+  function renderHead() {
+    head.innerHTML = '';
+    if (focused < 0) return;
+    const g = L.groups[focused];
+    const gs = groupStats(L, st, focused);
+    head.append(h('span', { class: 'gname' }, g.n), avgStars(gs.avg, 18),
+      h('span', { class: 'num', style: { fontSize: '17px', color: '#6A6A66' } }, `카드 ${gs.owned} / ${gs.total}`));
+    if (g.parent >= 0) head.append(h('button', { class: 'btn small', onclick: () => focus(g.parent) }, `↑ 상위 그룹: ${L.groups[g.parent].n}`));
+  }
+  const center = () => { const { w, h: hh } = cam.size(); return { x: w / 2, y: hh / 2 }; };
+  const turn = (deg) => { const c = center(); cam.rotateAt(c.x, c.y, (deg * Math.PI) / 180); };
+  ctl.append(
+    h('button', { class: 'btn', title: '왼쪽으로 돌리기', onclick: () => turn(-15) }, '⟲'),
+    h('button', { class: 'btn', title: '오른쪽으로 돌리기', onclick: () => turn(15) }, '⟳'),
+    h('button', { class: 'btn', title: '회전 처음으로', onclick: () => cam.flyTo({ ...cam.cam, rot: 0 }, 400) }, 'N'),
+    h('button', { class: 'btn', title: '전체 보기', onclick: () => { focused = -1; world.setHighlight(-1); renderHead(); closeInspect(); cam.flyTo(fitAll(), 600); } }, icons.full(22)));
+  // 끌거나 돌려서 누른 노드가 화면 밖으로 나가면 고정을 푼다
+  const releaseFocus = () => {
+    if (focused < 0) return;
+    const p = world.layout.pos[focused];
+    const s = cam.toScreen(p.x, p.y);
+    const { w, h: hh } = cam.size();
+    if (s.x < 0 || s.x > w || s.y < 0 || s.y > hh) { focused = -1; world.setHighlight(-1); renderHead(); }
+  };
+
+  // ---- 입력: 끌기·핀치·휠·오른쪽 버튼 회전·양쪽 버튼 확대, 누르기
+  const local = (e) => {
+    const p = app.view.toStage(e.clientX, e.clientY);
+    const o = offsetInStage(view);
+    return { x: p.x - o.x, y: p.y - o.y };
+  };
+  const pts = new Map();
+  let moved = 0, lastMouse = null;
+  view.addEventListener('contextmenu', (e) => e.preventDefault());
+  view.addEventListener('pointerdown', (e) => {
+    view.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, local(e));
+    moved = 0;
+    lastMouse = local(e);
+    cam.stop();
+    view.classList.add('dragging');
+  });
+  view.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    const p = local(e);
+    const { kMin, kMax } = limits();
+    if (e.pointerType !== 'mouse') {
+      const prev = new Map(pts);
+      pts.set(e.pointerId, p);
+      if (pts.size >= 2) {
+        const ids = [...pts.keys()].slice(0, 2);
+        cam.pinch(prev.get(ids[0]), prev.get(ids[1]), pts.get(ids[0]), pts.get(ids[1]), kMin, kMax);
+        moved += 20;
+      } else {
+        const q = prev.get(e.pointerId);
+        cam.pan(p.x - q.x, p.y - q.y);
+        moved += Math.abs(p.x - q.x) + Math.abs(p.y - q.y);
+      }
+      return;
+    }
+    const q = lastMouse;
+    lastMouse = p;
+    const dx = p.x - q.x, dy = p.y - q.y;
+    moved += Math.abs(dx) + Math.abs(dy);
+    const c = center();
+    if (e.buttons === 1) cam.pan(dx, dy);
+    else if (e.buttons === 2) {
+      // 화면 가운데를 중심으로, 누른 점이 도는 각도만큼 돌린다
+      const a0 = Math.atan2(q.y - c.y, q.x - c.x), a1 = Math.atan2(p.y - c.y, p.x - c.x);
+      let da = a1 - a0;
+      if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
+      cam.rotateAt(c.x, c.y, da);
+    } else if (e.buttons === 3) cam.zoomAt(c.x, c.y, Math.exp(-dy * 0.006), kMin, kMax);
+  });
+  const end = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (!pts.size) { view.classList.remove('dragging'); releaseFocus(); }
+    if (e.type !== 'pointerup' || moved >= 8 || e.button > 0) return;
+    const hit = document.elementsFromPoint(e.clientX, e.clientY);
+    const slot = hit.map((x) => x.closest && x.closest('.slot')).find(Boolean);
+    if (slot) { const ci = Number(slot.dataset.ci); if (st.stars[ci] > 0) inspect(ci); return; }
+    const node = hit.map((x) => x.closest && x.closest('.tnode')).find(Boolean);
+    if (node) focus(Number(node.dataset.g));
+  };
+  view.addEventListener('pointerup', end);
+  view.addEventListener('pointercancel', end);
+  view.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const p = local(e);
+    const { kMin, kMax } = limits();
+    cam.zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015), kMin, kMax);
+  }, { passive: false });
+
+  // ---- 카드 누르기: 글 팝업 + 변환 창
+  let inspected = -1;
+  function closeInspect() {
+    inspectBox.innerHTML = '';
+    inspected = -1;
+    view.querySelectorAll('.slot .card').forEach((x) => { x.style.outline = ''; });
+  }
+  function markInspected() {
+    view.querySelectorAll('.slot').forEach((x) => {
+      const card = x.querySelector('.card');
+      if (card) { card.style.outline = Number(x.dataset.ci) === inspected ? '6px solid #3D6BE0' : ''; card.style.outlineOffset = '4px'; }
+    });
+  }
+  function inspect(ci) {
+    inspectBox.innerHTML = '';
+    inspected = ci;
+    markInspected();
+    const c = L.cards[ci];
+    const s = st.stars[ci];
+    const col = STAR_COLORS[s];
+    // 팝업 글: 3성 미만 요약, 3성 상세 일부, 4성 이상 전체
+    const lines = s >= 4 ? c.t : s >= 3 ? c.t.slice(0, 2) : c.t.slice(0, 1);
+    const lvl = s >= 4 ? '모든 내용' : s >= 3 ? '요약 + 상세 일부' : '요약';
+    const pop = h('div', { class: 'popup' },
+      h('h3', {}, `${c.n} · ${c.e}`, h('span', { class: 'lvl' }, `${s}성: ${lvl}`)),
+      ...lines.filter(Boolean).map((t) => h('div', {}, t)),
+      s < 4 ? h('div', { style: { color: '#888', fontSize: '15px', marginTop: '6px' } }, s < 3 ? '3성이 되면 상세 내용이 더 보입니다.' : '4성이 되면 모든 내용이 보입니다.') : null,
+      h('div', { class: 'src' }, '출처: 그림 임시(자체 제작) · 글 데이터로 자동 생성 · 개 품종 이름과 분류 FCI'));
+    pop.style.setProperty('--c-line', col.line);
+    pop.style.setProperty('--c-tint', col.tint);
+    const panel = h('div', { class: 'inspect' }, pop);
+    if (c.c >= 0) {
+      panel.append(h('div', { class: 'convert', style: { borderColor: '#CFCFC9', background: '#F6F6F2' } },
+        h('div', { style: { fontWeight: 800 } }, '연결 카드'),
+        h('div', { class: 'why' }, '연결 카드는 하위 그룹의 평균 성급으로 오르며 다이아몬드로 변환할 수 없습니다.'),
+        h('div', { class: 'row' }, h('button', { class: 'btn small primary', onclick: () => { closeInspect(); focus(c.c); } }, `↓ 하위 그룹: ${L.groups[c.c].n}`))));
+    } else {
+      panel.append(convertPanel(ci));
+    }
+    panel.append(h('button', { class: 'btn icon', style: { alignSelf: 'flex-start' }, title: '닫기', onclick: closeInspect }, '×'));
+    inspectBox.append(panel);
+  }
+
+  function convertPanel(ci) {
+    const unit = convertUnit(L, ci);
+    const s = st.stars[ci];
+    const box = h('div', { class: 'convert' });
+    const max = maxConvert(L, st, ci);
+    let amt = max > 0 ? unit : 0;
+    const amtEl = h('div', { class: 'amt num' });
+    const resEl = h('div', { class: 'num', style: { fontWeight: 700 } });
+    const prevEl = h('div', { style: { marginTop: '8px' } });
+    const go = h('button', { class: 'btn small solid', style: { marginLeft: 'auto' } }, '변환');
+    const minus = h('button', { class: 'btn small icon', style: { width: '44px' } }, '−');
+    const plus = h('button', { class: 'btn small icon', style: { width: '44px' } }, '+');
+    const maxB = h('button', { class: 'btn small' }, '최대');
+    const draw = () => {
+      amtEl.textContent = n(amt);
+      resEl.textContent = `→ 조각 +${n(amt / unit || 0)}`;
+      prevEl.innerHTML = '';
+      if (s < 5) {
+        const segs = shardSegments(s, st.shards[ci], amt / unit);
+        const last = segs[segs.length - 1];
+        const endStar = segs.filter((x) => x.breakthrough).length + s;
+        const after = endStar >= 5 ? h('span', { class: 'maxtag' }, '5성 MAX') :
+          h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
+            h('span', {}, `변환 뒤 ${endStar}성`),
+            h('div', { class: 'bar', style: { width: '200px' } },
+              h('i', { class: 'new', style: { width: `${((last && last.star === endStar ? last.to : st.shards[ci]) / NEED[endStar]) * 100}%` } }),
+              h('i', { class: 'old', style: { width: `${(endStar === s ? st.shards[ci] / NEED[s] : 0) * 100}%` } })),
+            h('span', { class: 'bartext num' }, `${last && last.star === endStar ? last.to : st.shards[ci]}/${NEED[endStar]}`));
+        prevEl.append(after);
+      }
+      minus.disabled = amt <= unit;
+      plus.disabled = amt + unit > max;
+      maxB.disabled = amt >= max;
+      go.disabled = amt <= 0;
+    };
+    minus.onclick = () => { amt = Math.max(unit, amt - unit); draw(); };
+    plus.onclick = () => { amt = Math.min(max, amt + unit); draw(); };
+    maxB.onclick = () => { amt = max; draw(); };
+    go.onclick = async () => {
+      const r = convertDiamonds(L, st, ci, amt);
+      if (!r) return;
+      app.persistLin(id);
+      onDiaChange();
+      // 바뀐 그룹(카드의 그룹, 성급이 오른 연결 카드의 그룹)의 내용을 다시 만든다
+      refreshGroups([L.cards[ci].g, ...r.upgrades.map((u) => L.cards[u.ci].g)]);
+      renderHead();
+      inspect(ci);
+      // 도감에서도 돌파 연출
+      if (r.s1 > r.s0) {
+        const gc = cache.get(L.cards[ci].g);
+        const slot = gc && gc.slots.get(ci);
+        if (slot) {
+          const b = h('div', { class: 'burst' });
+          b.style.setProperty('--bc', STAR_COLORS[r.s1].fill);
+          slot.el.prepend(b);
+          slot.el.append(h('div', { class: 'tag', style: { color: STAR_COLORS[r.s1].line } }, '돌파!'));
+        }
+      }
+      for (const u of r.upgrades) await connMessage(u);
+    };
+    box.append(
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } }, h('b', {}, '변환'),
+        h('span', { style: { marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: '6px' }, class: 'num' }, '보유', icons.gem(18), n(st.dia), ' · 5성까지', icons.gem(18), n(shardsTo5(st, ci) * unit))),
+    );
+    if (s >= 5) box.append(h('div', { class: 'why' }, '5성(MAX) 카드는 변환할 수 없습니다.'));
+    else if (max <= 0) box.append(h('div', { class: 'why' }, `다이아몬드가 모자랍니다. 이 카드는 ${n(unit)}개 단위로 조각 1개가 됩니다.`));
+    else {
+      box.append(h('div', { class: 'row' }, minus, amtEl, plus, maxB, resEl), prevEl, h('div', { class: 'row' },
+        h('span', { class: 'why', style: { marginTop: 0 } }, `태생 ${L.cards[ci].s}성: ${n(unit)}개 = 조각 1개`), go));
+      draw();
+    }
+    return box;
+  }
+
+  function connMessage(u) {
+    return new Promise((resolve) => {
+      const c = L.cards[u.ci];
+      const d = h('div', { class: 'dialog' }, h('div', { class: 'msgcard' },
+        cardEl(app, L, u.ci, u.to, { size: 150 }),
+        h('div', { style: { fontSize: '26px', fontWeight: 700, maxWidth: '520px', lineHeight: 1.4 } }, `‘${c.n}’ 연결 카드가 ${u.to}성이 되었다`)),
+      h('div', { class: 'hint' }, '아무 곳이나 누르면 닫힙니다'));
+      openOverlay(app, d, { tapToClose: true, onClose: resolve });
+    });
+  }
+
+  // 처음: 전체가 보이게 (레이아웃이 잡힌 뒤)
+  requestAnimationFrame(() => cam.set(fitAll()));
+  return () => { cam.stop(); };
 }
