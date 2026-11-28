@@ -26,7 +26,8 @@ python3 -m http.server 8000     # 또는 npm run serve
 | `js/audio/` | 소리: 출력 경로·음량(`chain.js`, `mixer.js`), 배경음악 악기(`instruments.js`, 테마용 범용 악기 `synth.js`와 설정 `presets.js`), 재생기(`sequencer.js`), 테마 파트 음량 표(`mixtable.js`, 생성), 화면별 곡 고르기(`bgm.js`) |
 | `js/ui/` | 공통 부품(아이콘, 별, 카드, 창), 화면 비율·방향(`stage.js`), 계통수 월드·카메라(`world.js`), 그룹 카드 묶음(`groupview.js`), 효과(`fx.js`), v0.2 방사형 트리(`tree.js`, 패널 방식용) |
 | `js/screens/` | 시작, 뽑기, 뽑기 결과, 뽑기 후 처리, 도감, CREDIT, 설정 화면 |
-| `data-src/*.txt` | 계통 원본(가축 동물, 우주, 세계 지리, 공룡). 들여쓰기로 그룹 계층을 적는다. `world.txt`는 만든 파일이다 |
+| `data-src/*.txt` | 계통 원본(큰 계통: 가축 동물, 우주, 세계 지리, 공룡, 한국 행정구역 / 작은 계통: 원소 주기율표, 동계·하계 올림픽). 들여쓰기로 그룹 계층을 적는다. `world.txt`, `korea.txt`, `winter.txt`, `summer.txt`는 만든 파일이다 |
+| `tools/korea/admdong-20261001.csv`, `tools/make_korea.py` | 한국 행정구역 계통 원본(공공데이터포털 행정동 정보, 2026-10-01 기준)과, 이를 `data-src/korea.txt`로 바꾸는 생성기(v0.14) |
 | `tools/notdino/genera.txt`, `tools/make_notdino.py` | 공룡 계통 ‘공룡이 아닌 고대 파충류’ 원본(속·시대·산지·한글 이름)과, 이를 시대·가나다순 그룹으로 나눠 `dinosaurs.txt`에 넣는 생성기(v0.8) |
 | `tools/geo/` | 세계 지리 원본을 만드는 도구: 원자료 받기(`get-data.sh`), 도시 목록(`cities.txt`), 생성기(`make_world.py`) |
 | `data/` | 빌드된 계통 데이터(JSON) |
@@ -44,6 +45,7 @@ pip install fonttools brotli pillow
 sh tools/geo/get-data.sh         # 세계 지리 원자료를 tools/geo/raw/에 받는다
 python3 tools/geo/make_world.py  # data-src/world.txt 를 만든다
 python3 tools/make_notdino.py    # data-src/dinosaurs.txt 의 ‘공룡이 아닌 고대 파충류’ 부분을 다시 쓴다
+python3 tools/make_korea.py      # data-src/korea.txt 를 만든다 (행정동 CSV → 한국 행정구역)
 python3 tools/build.py           # data/, assets/sprites/, assets/fonts/ 를 다시 만든다
 ```
 
@@ -94,6 +96,16 @@ python3 tools/build.py           # data/, assets/sprites/, assets/fonts/ 를 다
 - 다섯 테마는 뽑기 화면 후보 곡을 바탕으로 원래 곡과 같은 규칙으로 만들었다: 시작은 느리게 베이스 없이, 연출은 뽑기 + 드럼(빠르기 같음), 도감은 더 느리고 부드러운 소리와 잔잔한 반주. 네 곡의 멜로디는 같다.
 - 파트 음량은 혼자 연주해 잰 평균 음량으로 맞췄다(`npm run bgm:mix`). 곡 전체 RMS는 테마끼리 -18.5~-22.7 dBFS로 원래 곡과 비슷하다.
 - 개발 도구 ‘곡 골라 듣기’는 지금 테마의 곡을 고르고, 지금 테마 이름도 보여 준다.
+
+## v0.14에서 바뀐 점
+
+- 큰 계통 **한국 행정구역** 추가(3,923장: 읍·면·동 3,561 + 연결 362, 그룹 363, 5단계). 자료는 사용자가 공공데이터포털에서 받아 준 행정동 정보(2026-10-01 기준, `tools/korea/`)이고, `tools/make_korea.py`가 `data-src/korea.txt`를 만든다.
+- 구조: 대한민국 › 광역자치단체 16곳(2026-07 출범한 전남광주통합특별시 포함) › 시·군·구(시 아래 일반구) › 읍·면·동. 세종은 읍·면·동이 바로 달린다.
+- 20장 넘는 묶음 나누기: 서울은 한강 이북·이남, 경기도는 북부(경기도북부청 관할 10개 시·군)·남부, 경북·전남광주는 구·시·군 종류별, 시·군·구는 읍·면과 동, 그래도 넘으면 가나다순(이웃 묶음 경계 글자가 같으면 글자를 늘림: 경기 남부 (과~안성) / (안양~화)).
+- 같은 이름: 겹치는 것끼리 구별될 때까지 상위 이름을 괄호에 붙인다 — 중구(대전시), 고성군(강원도), 남구(포항시), 사직동(종로구). 괄호 안 시·군·구 이름이 다시 겹치면 시·도까지: 회현동(서울시 중구).
+- 계통 이름은 이름 길이 규칙(폭 8) 때문에 ‘대한민국 행정구역’(8.55) 대신 **한국 행정구역**, 시조 그룹은 ‘대한민국’.
+- 시작 계통: 서울특별시(460장) / 부산·울산(284장) / 강원·제주(266장).
+- 카드 그림 9종(대한민국, 특별·광역시, 도, 시, 구, 군, 동, 읍, 면). 영문명은 로마자 표기법을 기계적으로 적용(단위 앞 붙임표: Jongno 1.2.3.4-ga-dong).
 
 ## v0.13에서 바뀐 점
 

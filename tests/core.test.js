@@ -162,7 +162,7 @@ test('v0.3: 계통수 노드는 같은 크기이고 서로 겹치지 않는다 (
   const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
   const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
   assert.ok(big.normalCount > 3800 && big.groups.every((g) => g.cards.length <= 20));
-  const more = ['space', 'world', 'dinosaurs', 'elements', 'winter', 'summer'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
+  const more = ['space', 'world', 'dinosaurs', 'elements', 'winter', 'summer', 'korea'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
   for (const L of [prepareLineage(base), big, ...more]) {
     const { pos } = worldLayout(L);
     const corners = (p) => {
@@ -187,7 +187,7 @@ test('v0.5: 연결선의 호는 짧은 쪽으로 돌고, 같은 단계의 다른
   const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
   const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
   const TAU = Math.PI * 2, mod = (a) => ((a % TAU) + TAU) % TAU;
-  const more = ['space', 'world', 'dinosaurs', 'elements', 'winter', 'summer'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
+  const more = ['space', 'world', 'dinosaurs', 'elements', 'winter', 'summer', 'korea'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
   for (const L of [prepareLineage(base), big, ...more]) {
     const lay = worldLayout(L);
     const { arcs } = edgePath(L, lay);
@@ -215,7 +215,7 @@ test('v0.6: 부모 그룹은 자식 그룹 배치의 가운데에 있고, 자식
   const { makeBigTest } = await import('../js/core/synthetic.js');
   const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
   const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
-  const more = ['space', 'world', 'dinosaurs', 'elements', 'winter', 'summer'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
+  const more = ['space', 'world', 'dinosaurs', 'elements', 'winter', 'summer', 'korea'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
   for (const L of [prepareLineage(base), big, ...more]) {
     const ang = angles(L);
     for (const g of L.groups) {
@@ -317,7 +317,7 @@ test('v0.9: 모든 카드 5성 돌파 — 못 얻은 카드가 있으면 불가,
 
 test('v0.12: 큰 계통의 시작 계통 — 크기, 연결 관계, 컴플리트 보상(조각 20), 전체로 넓혀도 카드가 이어진다', async () => {
   const { startLineage, lineagePhase, isMaxed } = await import('../js/core/game.js');
-  for (const id of ['livestock', 'space', 'world', 'dinosaurs']) {
+  for (const id of ['livestock', 'space', 'world', 'dinosaurs', 'korea']) {
     const full = prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url))));
     assert.equal(full.size, 'large');
     assert.ok(full.starts.length >= 2 && full.starts.length <= 4, `${id} 시작 계통 수`);
@@ -380,4 +380,19 @@ test('v0.13: 작은 계통(원소·동계·하계)과 큰 계통 크기, 그룹 
   assert.deepEqual(small, ['elements', 'summer', 'winter']);
   const W = idx.find((m) => m.id === 'winter'), S = idx.find((m) => m.id === 'summer'), E = idx.find((m) => m.id === 'elements');
   assert.equal(W.normal, 116); assert.equal(S.normal, 329); assert.equal(E.normal, 118);
+});
+
+test('v0.14: 한국 행정구역 — 시·도 16곳, 읍·면·동 3,561곳, 겹치는 이름 없음, 시작 계통 3개', () => {
+  const L = prepareLineage(JSON.parse(readFileSync(new URL('../data/korea.json', import.meta.url))));
+  assert.equal(L.size, 'large');
+  assert.equal(L.groups[0].n, '대한민국');
+  assert.equal(L.groups.filter((g) => g.parent === 0).length, 16);
+  const normal = L.cards.filter((c) => c.c < 0);
+  assert.equal(normal.length, 3561);
+  assert.equal(new Set(L.cards.map((c) => c.n)).size, L.cards.length, '카드 이름이 겹친다');
+  for (const n of ['중구(대전시)', '고성군(강원도)', '고성군(경상남도)', '남구(포항시)', '종로1·2·3·4가동']) {
+    assert.ok(L.cards.some((c) => c.n === n), n);
+  }
+  assert.deepEqual(L.starts.map((s) => s.n), ['서울특별시', '부산·울산', '강원·제주']);
+  for (const s of L.starts) assert.ok(s.cards >= 200 && s.cards <= 500, `${s.n} ${s.cards}`);
 });

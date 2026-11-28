@@ -799,3 +799,7 @@ EXTRA.update({
 # v0.12: 별자리·반려동물·원소·올림픽 종목
 from sprites_v12 import V12  # noqa: E402
 EXTRA.update(V12)
+
+# v0.14: 한국 행정구역
+from sprites_v14 import KR  # noqa: E402
+EXTRA.update(KR)
