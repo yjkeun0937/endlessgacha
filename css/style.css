@@ -338,3 +338,30 @@ button { font-family: inherit; color: inherit; }
 .splitnotice.show { display: block; }
 .splitnotice .main { font-size: 26px; font-weight: 800; }
 .splitnotice .sub { font-size: 17px; margin-top: 6px; opacity: .9; }
+
+/* ---------- v0.9 도감 계통 버튼: 다이아 오른쪽 위, 그룹·카드 수, 모든 카드 5성 돌파 가능 ---------- */
+.linlist.book { padding-top: 16px; gap: 18px; }
+.linbtn.book .top { display: flex; align-items: center; gap: 8px; }
+.linbtn.book .nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linbtn.book .top .dia { flex: none; font-size: 14px; }
+.linbtn .cnt { font-size: 13px; color: var(--sub); white-space: nowrap; }
+.linbtn .dia.blink { animation: diaspark .9s ease-in-out infinite; }
+.linbtn .dia.blink svg { animation: gemspark .9s ease-in-out infinite; }
+@keyframes diaspark { 50% { color: #1C8FD6; text-shadow: 0 0 8px rgba(80,190,255,.9); } }
+@keyframes gemspark { 50% { transform: scale(1.25) rotate(-8deg); filter: drop-shadow(0 0 5px #7FD3FF) brightness(1.35); } }
+.can5tag { position: absolute; top: -13px; right: 10px; z-index: 1; font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 7px;
+  border: 2px solid #F07800; background: #FFC07A; color: #5A2C00; white-space: nowrap; animation: can5blink 1s ease-in-out infinite; pointer-events: none; }
+@keyframes can5blink { 50% { opacity: .25; } }
+
+/* 도감 오른쪽 위 ‘모든 카드 5성 돌파’ 버튼과 달성 메시지 */
+.allfive { position: absolute; right: 18px; top: 14px; z-index: 5; height: 44px; font-weight: 800; border: 2.5px solid #F07800; background: #FFC07A; color: #5A2C00; }
+.allfive .gemc { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: 15px; color: #5A2C00; }
+.five-layer { position: absolute; inset: 0; z-index: 9; cursor: pointer; }
+.five-msg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 26px 54px; border-radius: 26px; border: 4px solid #F07800;
+  background: #FFF0DF; color: #B85700; font-size: 58px; font-weight: 900; white-space: nowrap; box-shadow: 0 16px 60px rgba(240,120,0,.35); animation: fivepop .5s ease-out; z-index: 2; }
+.five-msg .hint { display: block; font-size: 16px; font-weight: 500; color: var(--sub); text-align: center; margin-top: 8px; }
+@keyframes fivepop { 0% { transform: translate(-50%,-50%) scale(.5); opacity: 0; } 70% { transform: translate(-50%,-50%) scale(1.06); opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1); } }
+
+/* 계통 정보 상자 이름 옆 달성 표시 */
+.infobox .ttl { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.infobox .achv { font-size: 17px; font-weight: 800; padding: 3px 10px; border-radius: 8px; border: 2px solid var(--c-line); background: var(--c-tint); color: var(--c-line); }

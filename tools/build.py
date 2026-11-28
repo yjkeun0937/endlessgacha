@@ -26,6 +26,14 @@ OUT_SPRITES = ROOT / "assets" / "sprites"
 OUT_FONTS = ROOT / "assets" / "fonts"
 
 MAX_GROUP = 20
+
+# v0.9: 계통 이름 길이 규칙. 도감 계통 버튼에서 이름이 오른쪽 위 다이아 수 자리를 침범하지 않도록,
+# 글자 폭 합(한글·한자 등 1, 영문·숫자·공백·문장부호 0.55)이 NAME_MAX_EM 이하여야 한다. 넘으면 빌드를 멈춘다.
+NAME_MAX_EM = 8.0
+
+
+def name_em(s):
+    return sum(0.55 if ord(ch) < 0x1100 else 1.0 for ch in s)
 RARITY_SHARE = {3: 0.03, 2: 0.10}  # 나머지는 1성
 
 # 테스트용 복제 계통: (원본 id, 새 id, 이름 접미어, 영문 접미어). v0.6에서 우주·세계 지리·공룡이 들어와 없앴다.
@@ -107,6 +115,8 @@ def slug(s):
 # ---------------------------------------------------------------- 계통 데이터 만들기
 def build_lineage(meta, root):
     groups, cards = [], []
+    if name_em(meta.get("name", "")) > NAME_MAX_EM:
+        sys.exit(f"계통 이름 '{meta.get('name')}'이 너무 길다: 폭 {name_em(meta['name']):.2f} > {NAME_MAX_EM} (한글 8자까지)")
 
     def add_group(node, parent_gi, conn_ci, depth, path):
         gi = len(groups)

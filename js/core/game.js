@@ -226,6 +226,32 @@ export function maxConvert(L, st, ci) {
   return Math.min(byNeed, byHave);
 }
 
+// v0.9: 계통의 모든 카드를 5성으로 만드는 데 드는 다이아몬드.
+// 변환은 얻은 일반 카드만 되므로, 못 얻은 일반 카드가 있으면 할 수 없다(연결 카드는 자식이 모두 5성이면 따라서 5성).
+export function allTo5(L, st) {
+  let cost = 0, missing = 0, left = 0;
+  L.cards.forEach((c, ci) => {
+    if (c.c >= 0) return;
+    const s = st.stars[ci];
+    if (s === 0) { missing++; return; }
+    if (s < 5) { left++; cost += shardsTo5(st, ci) * convertUnit(L, ci); }
+  });
+  return { cost, missing, left, possible: missing === 0 && left > 0 && st.dia >= cost };
+}
+
+// 모든 카드를 한 번에 5성으로 (allTo5가 possible일 때만). 쓴 다이아와 돌파한 카드 수를 돌려준다
+export function convertAllTo5(L, st) {
+  const a = allTo5(L, st);
+  if (!a.possible) return null;
+  let spent = 0, cards = 0;
+  L.cards.forEach((c, ci) => {
+    if (c.c >= 0 || st.stars[ci] >= 5) return;
+    const amt = shardsTo5(st, ci) * convertUnit(L, ci);
+    if (convertDiamonds(L, st, ci, amt)) { spent += amt; cards++; }
+  });
+  return { spent, cards };
+}
+
 // amount는 단위(unit)의 배수. 돌파와 연결 카드 성급 상승(아래 계층부터)을 돌려준다.
 export function convertDiamonds(L, st, ci, amount) {
   const unit = convertUnit(L, ci);

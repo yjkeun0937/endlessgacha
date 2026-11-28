@@ -5,7 +5,7 @@ import { coinNow, spendCoins, newCoin, tickOf, formatPrecise } from '../js/core/
 import { COIN_MAX } from '../js/core/rules.js';
 import {
   prepareLineage, newLinState, resolvePull, connTarget, convertDiamonds, maxConvert,
-  shardsTo5, shardSegments, rollDraws, openRandom, lineageStats,
+  shardsTo5, shardSegments, rollDraws, openRandom, lineageStats, allTo5, convertAllTo5,
 } from '../js/core/game.js';
 import { newSave, linStateFrom, linStateTo } from '../js/core/save.js';
 
@@ -293,4 +293,24 @@ test('v0.8: 공룡 계통의 공룡이 아닌 고대 파충류 그룹', () => {
   assert.ok(cards.length >= 500, `${cards.length}장`);
   for (const c of cards) assert.ok(c.t[0].endsWith('공룡은 아니다.'), c.n);
   assert.ok(L.book && L.book.length > 20);
+});
+
+test('v0.9: 모든 카드 5성 돌파 — 못 얻은 카드가 있으면 불가, 다이아가 충분하면 한 번에 모두 5성', () => {
+  const L = sampleLineage();
+  const st = newLinState(L);
+  L.cards.forEach((c, ci) => { if (c.c < 0) st.stars[ci] = 1; });
+  st.stars[L.cards.findIndex((c) => c.c < 0)] = 0;
+  st.dia = 1e9;
+  assert.equal(allTo5(L, st).possible, false); // 못 얻은 카드
+  L.cards.forEach((c, ci) => { if (c.c < 0) st.stars[ci] = Math.max(1, st.stars[ci]); });
+  const a = allTo5(L, st);
+  assert.ok(a.possible && a.cost > 0);
+  st.dia = a.cost - 1;
+  assert.equal(allTo5(L, st).possible, false); // 다이아 모자람
+  st.dia = a.cost + 5;
+  const r = convertAllTo5(L, st);
+  assert.equal(r.spent, a.cost);
+  assert.equal(st.dia, 5);
+  assert.ok([...st.stars].every((s) => s === 5), '연결 카드까지 모두 5성');
+  assert.equal(allTo5(L, st).possible, false);
 });

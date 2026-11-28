@@ -4,9 +4,10 @@
 // - 얻은 카드를 누르면 아래에 글 팝업과 다이아몬드 변환 창
 // 조작: 터치 — 한 손가락 이동, 두 손가락 확대·회전 / 마우스 — 왼쪽 끌기 이동, 오른쪽 끌기 회전,
 //       양쪽 버튼 끌기·휠 확대
-import { h, icons, cardEl, avgStars, openOverlay, n } from '../ui/dom.js';
+import { h, icons, cardEl, avgStars, openOverlay, dialog, n } from '../ui/dom.js';
 import { STAR_COLORS, NEED } from '../core/rules.js';
-import { groupStats, convertUnit, maxConvert, shardsTo5, convertDiamonds, shardSegments } from '../core/game.js';
+import { groupStats, convertUnit, maxConvert, shardsTo5, convertDiamonds, shardSegments, lineageStats, allTo5, convertAllTo5 } from '../core/game.js';
+import { bigBurst, sfxTada } from '../ui/fx.js';
 import { buildWorld, makeCamera, NODE } from '../ui/world.js';
 import { groupContent } from '../ui/groupview.js';
 import { offsetInStage } from '../ui/tree.js';
@@ -55,7 +56,18 @@ function mountLineage(app, right, id, onDiaChange) {
   const ctl = h('div', { class: 'bookctl' });
   // 왼쪽 위 ‘계통 정보’: 누르면 위에서 상자가 내려오고, 버튼은 상자 바로 아래로 따라 내려간다
   const info = infoDrop(L, st);
-  right.append(view, head, hint, ctl, inspectBox, info.el);
+  // 오른쪽 위 ‘모든 카드 5성 돌파’: 모은 다이아로 모든 카드를 5성으로 만들 수 있을 때만 보인다
+  const fiveCost = h('span', { class: 'gemc num' });
+  const fiveBtn = h('button', { class: 'btn allfive', onclick: () => allFive() }, '모든 카드 5성 돌파', fiveCost);
+  const updateAllFive = () => {
+    const a = allTo5(L, st);
+    fiveBtn.style.display = a.possible ? '' : 'none';
+    fiveCost.innerHTML = '';
+    fiveCost.append(icons.gem(16), n(a.cost));
+  };
+  updateAllFive();
+  const diaChanged = () => { onDiaChange(); info.refresh(); updateAllFive(); };
+  right.append(view, head, hint, ctl, inspectBox, fiveBtn, info.el);
 
   // ---- 카메라와 보이는 노드만 카드로 바꾸기
   const cache = new Map();      // gi → groupContent (최근 사용 순)
@@ -304,8 +316,7 @@ function mountLineage(app, right, id, onDiaChange) {
       const r = convertDiamonds(L, st, ci, amt);
       if (!r) return;
       app.persistLin(id);
-      onDiaChange();
-      info.refresh();
+      diaChanged();
       // 바뀐 그룹(카드의 그룹, 성급이 오른 연결 카드의 그룹)의 내용을 다시 만든다
       refreshGroups([L.cards[ci].g, ...r.upgrades.map((u) => L.cards[u.ci].g)]);
       renderHead();
@@ -348,9 +359,53 @@ function mountLineage(app, right, id, onDiaChange) {
     });
   }
 
+  // ---- 모든 카드 5성 돌파 → 오른쪽 패널 가운데에 ‘모든 카드 5성 달성!’ (누르면 닫힌다)
+  async function allFive() {
+    const a = allTo5(L, st);
+    if (!a.possible) return;
+    const ok = await dialog(app, '모든 카드 5성 돌파',
+      h('div', { style: { fontSize: '20px', lineHeight: 1.6 } },
+        h('div', {}, `5성이 아닌 카드 ${n(a.left)}장을 다이아몬드로 모두 5성까지 돌파합니다.`),
+        h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px' } }, icons.gem(22),
+          h('span', { class: 'num' }, `${n(st.dia)} → ${n(st.dia - a.cost)} (−${n(a.cost)})`))),
+      [{ label: '취소', value: false }, { label: '돌파', value: true, cls: 'solid' }]);
+    if (!ok || !convertAllTo5(L, st)) return;
+    app.persistLin(id);
+    closeInspect();
+    refreshGroups(L.groups.map((_, gi) => gi));
+    renderHead();
+    diaChanged();
+    const layer = h('div', { class: 'five-layer' },
+      h('div', { class: 'five-msg' }, '모든 카드 5성 달성!', h('span', { class: 'hint' }, '화면을 누르면 닫힙니다')));
+    layer.addEventListener('click', (e) => { e.stopPropagation(); layer.remove(); });
+    right.append(layer);
+    const cx = right.clientWidth / 2, cy = right.clientHeight / 2;
+    const colors = ['#F07800', '#FFC07A', '#FFE07A', '#FFFFFF'];
+    bigBurst(layer, cx, cy, colors, 1);
+    setTimeout(() => { if (layer.isConnected) bigBurst(layer, cx, cy, colors, 1); }, 450);
+    sfxTada();
+  }
+
   // 처음: 전체가 보이게 (레이아웃이 잡힌 뒤)
   requestAnimationFrame(() => cam.set(fitAll()));
   return () => { cam.stop(); info.destroy(); };
+}
+
+// 계통 이름 옆 달성 표시: ‘#컴플리트’(카드를 모두 모음) + 성급 표시 하나(평균 3성 이상 / 평균 4성 이상 / 모두 5성)
+function achievements(L, st) {
+  const s = lineageStats(L, st);
+  const tag = (text, line, tint) => {
+    const t = h('span', { class: 'achv' }, text);
+    t.style.setProperty('--c-line', line);
+    t.style.setProperty('--c-tint', tint);
+    return t;
+  };
+  const out = [];
+  if (s.allComplete) out.push(tag('#컴플리트', '#B8901A', '#FBF3D6'));
+  const k = s.all5 ? 5 : s.avg >= 4 ? 4 : s.avg >= 3 ? 3 : 0;
+  const text = { 5: '#모든 카드 5성 달성!', 4: '#모든 카드 4성 이상', 3: '#모든 카드 3성 이상' }[k];
+  if (text) out.push(tag(text, STAR_COLORS[k].line, STAR_COLORS[k].tint));
+  return out;
 }
 
 // ---- 계통 정보 상자: 뽑기 화면 오른쪽 패널의 내용 + 도감 전용 안내 글. 글의 양에 따라 높이가 바뀐다
@@ -363,7 +418,7 @@ function infoDrop(L, st) {
   function render() {
     body.innerHTML = '';
     body.append(
-      h('h2', {}, L.name),
+      h('div', { class: 'ttl' }, h('h2', {}, L.name), ...achievements(L, st)),
       h('div', { class: 'desc' }, L.desc),
       L.flavor ? h('div', { class: 'flavor' }, L.flavor) : null,
       L.book ? h('div', { class: 'bookguide' }, h('b', {}, '도감 안내'), L.book) : null,
