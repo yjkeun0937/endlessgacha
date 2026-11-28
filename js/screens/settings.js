@@ -2,8 +2,7 @@
 import { h, icons, toast, dialog, n } from '../ui/dom.js';
 import { setCoins, coinNow } from '../core/coins.js';
 import { COIN_MAX, COIN_UNIT, DISCOVERY_RATE } from '../core/rules.js';
-import { rollDraws, resolvePull, newLinState, lineageStats } from '../core/game.js';
-import { SAVE_KEY } from '../core/save.js';
+import { rollDraws, resolvePull, lineageStats } from '../core/game.js';
 import { setSoundEnabled, sfxFull } from '../ui/fx.js';
 import { setVolumes } from '../audio/mixer.js';
 import { setBgmEnabled, setBgmOverride, bgmOverride, bgmNow, setBgmTheme } from '../audio/bgm.js';
@@ -16,6 +15,18 @@ export function settingsScreen(app, root) {
     h('div', { class: 'topbar' }, h('button', { class: 'btn small', onclick: () => app.go('start') }, icons.home(22), '홈'),
       h('b', { style: { fontSize: '24px' } }, '설정')),
     page);
+
+  // v0.12 게임 초기화: 두 번 확인한 뒤 저장을 지우고 다시 불러온다
+  async function resetGame() {
+    const ok = await dialog(app, '게임 초기화', h('div', { style: { lineHeight: 1.6 } },
+      '모든 진행 상황을 지우고 처음부터 다시 시작합니다.', h('br'),
+      '열린 계통, 모은 카드와 다이아몬드, 골드코인, 티켓, 소리·연출 설정이 모두 사라지며 되돌릴 수 없습니다.'),
+    [{ label: '취소', value: false }, { label: '초기화', value: true, cls: 'danger' }]);
+    if (!ok) return;
+    const ok2 = await dialog(app, '정말 초기화할까요?', '이 작업은 되돌릴 수 없습니다.',
+      [{ label: '취소', value: false }, { label: '모두 지우고 다시 시작', value: true, cls: 'danger' }]);
+    if (ok2) app.resetGame();
+  }
 
   const render = () => {
     cleanup();
@@ -78,15 +89,16 @@ export function settingsScreen(app, root) {
     hideEn.addEventListener('change', () => { sv.dev.hideSmallEn = hideEn.checked; app.persist(); });
 
     const instantPull = async (k) => {
+      if (app.phase(selId) === 'choose') { toast(app, '뽑기 화면에서 시작 계통을 먼저 고르세요'); return; }
       const st = app.st(selId);
       const res = resolvePull(L, st, rollDraws(L, k, Math.random, sv.dev.discovery ?? DISCOVERY_RATE));
-      sv.tickets.pieces += res.rewards.pieces;
-      sv.tickets.gold += res.rewards.gold;
-      sv.tickets.silver += res.rewards.silver;
       sv.stats.pulls += k;
       app.persistLin(selId);
+      app.applyRewards(selId, res);
       const a = lineageStats(L, st);
-      toast(app, `${L.name}: ${n(k)}회 → 카드 ${n(a.owned)}/${n(a.total)}, 평균 ${a.avg.toFixed(2)}성, 조각 +${res.rewards.pieces}${res.rewards.gold ? ', 금색 티켓 +1' : ''}`, 3500);
+      const expanded = res.rewards.completeKind === 'start';
+      app.applyExpand();
+      toast(app, `${L.name}${L.sub ? `(시작 계통 ${L.sub.name})` : ''}: ${n(k)}회 → 카드 ${n(a.owned)}/${n(a.total)}, 평균 ${a.avg.toFixed(2)}성, 조각 +${res.rewards.pieces}${res.rewards.gold ? ', 금색 티켓 +1' : ''}${expanded ? ' · 전체로 넓어짐' : ''}`, 3500);
     };
 
     page.append(
@@ -95,6 +107,10 @@ export function settingsScreen(app, root) {
       bgmRow,
       themeRow,
       sfxRow,
+      h('h3', {}, '게임'),
+      h('div', { class: 'devrow' }, h('span', { class: 'k' }, '게임 초기화'),
+        h('button', { class: 'btn small danger', onclick: () => resetGame() }, '처음부터 다시 시작'),
+        h('span', { style: { color: '#6A6A66' } }, '모든 계통·카드·재화·설정을 지우고 처음 상태로 되돌립니다')),
       h('div', { class: 'devbox' },
         h('h2', { style: { marginTop: '14px' } }, '개발용 설정과 도구'),
         h('p', { style: { color: '#8A6A2A', marginTop: 0 } }, '개발 버전에서만 보입니다. 1.0부터는 숨깁니다.'),
@@ -124,19 +140,16 @@ export function settingsScreen(app, root) {
         row('대형 시험 계통 (약 4,000장)', h('label', { class: 'toggle' }, bigTest, '켜면 계통 목록에 추가 (다시 불러옴)')),
         row('계통', btn('모든 계통 열기', () => { app.order.forEach((id) => { if (!sv.opened.includes(id)) sv.opened.push(id); }); toast(app, '모든 계통을 열었습니다'); }),
           btn(`선택 계통 초기화 (${L.name})`, async () => {
-            const ok = await dialog(app, '계통 초기화', `‘${L.name}’ 계통의 카드와 다이아몬드를 모두 지웁니다.`, [{ label: '취소', value: false }, { label: '지우기', value: true, cls: 'danger' }]);
-            if (ok) { app.states.set(selId, newLinState(L)); app.persistLin(selId); }
+            const ok = await dialog(app, '계통 초기화', `‘${L.name}’ 계통의 카드와 다이아몬드, 시작 계통 선택을 모두 지웁니다.`, [{ label: '취소', value: false }, { label: '지우기', value: true, cls: 'danger' }]);
+            if (ok) { delete sv.lin[selId]; delete sv.starts[selId]; app.activate(selId); app.persist(); }
           }, 'danger')),
-        row('저장', btn('모든 저장 지우기', async () => {
-          const ok = await dialog(app, '모든 저장 지우기', '진행 상황을 모두 지우고 처음부터 시작합니다.', [{ label: '취소', value: false }, { label: '지우기', value: true, cls: 'danger' }]);
-          if (ok) { localStorage.removeItem(SAVE_KEY); location.reload(); }
-        }, 'danger')),
         h('h3', {}, '정보'),
         row('버전', h('span', { class: 'val' }, `v${app.version}`)),
         row('누적 뽑기', h('span', { class: 'val num' }, `${n(sv.stats.pulls)}회`)),
         ...app.order.map((id) => {
-          const X = app.L(id);
-          return row(X.name, h('span', { class: 'num' }, `카드 ${n(X.cards.length)}장 (일반 ${n(X.normalCount)} · 연결 ${n(X.connCount)}) · 그룹 ${n(X.groups.length)}개 · 깊이 ${X.maxDepth + 1}단계${sv.opened.includes(id) ? '' : ' · 잠김'}`));
+          const X = app.fullL(id), A = app.L(id), ph = app.phase(id);
+          const phase = ph === 'start' ? ` · 시작 계통 ${A.sub.name}(${n(A.cards.length)}장)` : ph === 'choose' ? ' · 시작 계통 고르기 전' : '';
+          return row(X.name, h('span', { class: 'num' }, `${X.size === 'small' ? '작은' : '큰'} 계통 · 카드 ${n(X.cards.length)}장 (일반 ${n(X.normalCount)} · 연결 ${n(X.connCount)}) · 그룹 ${n(X.groups.length)}개 · 깊이 ${X.maxDepth + 1}단계${sv.opened.includes(id) ? phase : ' · 잠김'}`));
         }),
       ));
   };

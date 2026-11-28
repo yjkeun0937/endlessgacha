@@ -8,7 +8,7 @@
 //   분할은 연출 도중에도 바꿀 수 있다. 모든 칸이 지금 그룹의 연출을 마칠 때까지 기다렸다가 칸을 다시 만든다.
 // 개발 도구에서 v0.2의 패널 방식(노드로 간 뒤 카드 화면이 뜸)으로 바꿔 비교할 수 있다(분할 없음).
 import { h, icons, cardEl, avgStars, openOverlay, messageBox, n, coinLabel } from '../ui/dom.js';
-import { STAR_COLORS, NEED } from '../core/rules.js';
+import { STAR_COLORS, NEED, SMALL_COMPLETE_PIECES } from '../core/rules.js';
 import { shardSegments, lineageStats } from '../core/game.js';
 import { renderTree, radialLayout } from '../ui/tree.js';
 import { buildWorld, makeCamera } from '../ui/world.js';
@@ -563,7 +563,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
     const b = res.before, a = lineageStats(L, st);
     const r = res.rewards;
     const row = (k, v) => h('div', { style: { display: 'flex', gap: '20px', alignItems: 'center', margin: '8px 0' } }, h('span', { style: { width: '150px', color: '#6A6A66' } }, k), v);
-    const d = h('div', { class: 'dialog' }, h('h2', {}, `${L.name} · 이번 뽑기`),
+    const d = h('div', { class: 'dialog' }, h('h2', {}, `${L.name}${L.sub ? ` (시작 계통 ${L.sub.name})` : ''} · 이번 뽑기`),
       h('div', { class: 'body' },
         row('카드', h('span', { class: 'num' }, `${n(b.owned)} → ${n(a.owned)} / ${n(a.total)}장`)),
         row('평균 성급', h('span', { style: { display: 'inline-flex', gap: '12px', alignItems: 'center' } }, avgStars(b.avg, 20), '→', avgStars(a.avg, 20))),
@@ -577,7 +577,15 @@ export function processScreen(app, root, { id, res, snapshot }) {
   function back() {
     if (dead) return;
     app.go('pull');
-    if (res.rewards.lineageComplete) {
+    const r = res.rewards;
+    if (!r.lineageComplete) return;
+    if (r.completeKind === 'start') {
+      const full = app.fullL(id);
+      messageBox(app, `시작 계통 컴플리트: ${L.sub.name}`,
+        `계통 뽑기 조각 ${SMALL_COMPLETE_PIECES}개를 받았습니다. 이제 ‘${full.name}’ 전체(카드 ${n(full.cards.length)}장)로 넓어집니다. 지금까지 모은 카드는 그대로 이어집니다.`);
+    } else if (r.completeKind === 'small') {
+      messageBox(app, `계통 컴플리트: ${L.name}`, `계통 뽑기 조각 ${SMALL_COMPLETE_PIECES}개를 받았습니다. 뽑기 화면에서 계통 랜덤 추가에 쓸 수 있습니다.`);
+    } else {
       messageBox(app, `계통 컴플리트: ${L.name}`, '새 계통을 여는 티켓을 획득하였습니다. 뽑기 화면에서 사용 가능합니다.');
     }
   }

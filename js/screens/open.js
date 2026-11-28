@@ -6,7 +6,8 @@ import { PIECES_PER_OPEN } from '../core/rules.js';
 function openedMessage(app, id) {
   return messageBox(app, null, h('div', { style: { textAlign: 'center' } },
     h('div', { style: { fontSize: '22px', color: '#6A6A66' } }, '개방:'),
-    h('div', { style: { fontSize: '40px', fontWeight: 800, marginTop: '6px' } }, app.L(id).name)));
+    h('div', { style: { fontSize: '40px', fontWeight: 800, marginTop: '6px' } }, app.L(id).name),
+    app.phase(id) === 'choose' ? h('div', { style: { fontSize: '18px', color: '#6A6A66', marginTop: '10px' } }, '큰 계통입니다. 처음 뽑을 때 시작 계통을 고릅니다.') : null));
 }
 
 export function addButtons(app, onChange) {
@@ -33,8 +34,9 @@ export function addButtons(app, onChange) {
 
 // 계통 버튼: 이름 아래 줄에 계통 안의 카드 수
 function linButton(app, id, onclick) {
-  const L = app.L(id);
-  return h('button', { class: 'linpick', onclick }, h('span', { class: 'nm' }, L.name), h('span', { class: 'cnt num' }, `카드 ${n(L.cards.length)}장`));
+  const L = app.fullL(id);
+  return h('button', { class: 'linpick', onclick }, h('span', { class: 'nm' }, L.name),
+    h('span', { class: 'cnt num' }, `${L.size === 'small' ? '작은' : '큰'} 계통 · 카드 ${n(L.cards.length)}장`));
 }
 
 async function selectWindow(app, done) {
@@ -85,12 +87,13 @@ export function lockedWindow(app) {
     body.append(h('div', { class: 'grid3' }, ids.map((id) => linButton(app, id, () => showOne(id)))));
   };
   const showOne = (id) => {
-    const L = app.L(id);
+    const L = app.fullL(id);
     body.innerHTML = '';
     body.append(h('div', { style: { minWidth: '760px' } },
       h('h3', { style: { fontSize: '30px', margin: '4px 0 12px' } }, L.name),
       h('div', { class: 'body', style: { color: '#555', fontStyle: 'italic' } }, L.flavor),
-      h('div', { class: 'body', style: { marginTop: '16px' } }, `카드 ${n(L.cards.length)}장 · 그룹 ${n(L.groups.length)}개`),
+      h('div', { class: 'body', style: { marginTop: '16px' } }, `${L.size === 'small' ? '작은' : '큰'} 계통 · 카드 ${n(L.cards.length)}장 · 그룹 ${n(L.groups.length)}개`),
+      L.starts && L.starts.length ? h('div', { class: 'body', style: { marginTop: '8px' } }, `시작 계통: ${L.starts.map((x) => `${x.n}(${n(x.cards)}장)`).join(' · ')}`) : null,
       h('div', { class: 'btns', style: { justifyContent: 'flex-start' } }, h('button', { class: 'btn small', onclick: showList }, '← 목록'))));
   };
   showList();

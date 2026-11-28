@@ -1,6 +1,6 @@
 // 뽑기·조각·돌파·연결 카드·계통 개방 규칙 (화면과 무관한 순수 로직)
 import {
-  NEED, DUP_SHARDS, MAX_DIA, DIA_PER_SHARD, RARITY_P, PIECES_PER_OPEN,
+  NEED, DUP_SHARDS, MAX_DIA, DIA_PER_SHARD, RARITY_P, PIECES_PER_OPEN, SMALL_COMPLETE_PIECES,
 } from './rules.js';
 
 // ------------------------------------------------------------ 계통 데이터 준비
@@ -23,6 +23,63 @@ export function prepareLineage(json) {
   });
   L.groups.forEach((g, gi) => { if (g.parent >= 0) L.groups[g.parent].children.push(gi); });
   return L;
+}
+
+// ------------------------------------------------------------ v0.12 큰 계통의 시작 계통
+// 시작 계통 = 큰 계통 안의 작은 부분. 고른 그룹이 하나면 그 그룹이 뿌리, 여럿이면 가장 가까운 공통 조상이 뿌리이고,
+// 뿌리에서 고른 그룹까지 가는 길의 그룹에는 길에 놓인 자식의 연결 카드만 넣는다(tools/build.py 의 start_subset 과 같은 규칙).
+// 카드 키·태생 성급·그림은 원래 계통 것을 그대로 쓰므로, 저장(카드 키 기준)은 시작 계통과 전체 계통 사이에서 그대로 이어진다.
+export function startLineage(full, si) {
+  const start = full.starts[si];
+  const G = full.groups;
+  const anc = (gi) => { const out = []; for (let x = gi; x >= 0; x = G[x].parent) out.push(x); return out; };
+  const sel = start.g;
+  let root = sel[0];
+  if (sel.length > 1) {
+    let common = new Set(anc(sel[0]));
+    for (const g of sel.slice(1)) { const a = new Set(anc(g)); common = new Set([...common].filter((x) => a.has(x))); }
+    root = [...common].sort((a, b) => G[b].depth - G[a].depth)[0];
+  }
+  const inFull = new Set();
+  const stack = [...sel];
+  while (stack.length) { const g = stack.pop(); inFull.add(g); stack.push(...G[g].children); }
+  const path = new Set();
+  for (const g of sel) {
+    if (g === root) continue;
+    for (const a of anc(g).slice(1)) { path.add(a); if (a === root) break; }
+  }
+  for (const g of inFull) path.delete(g);
+  const inc = [...new Set([...inFull, ...path])].sort((a, b) => a - b);
+  const gmap = new Map(inc.map((g, i) => [g, i]));
+  const keepCard = (c) => inFull.has(c.g) || (path.has(c.g) && gmap.has(c.c));
+  const cis = [];
+  full.cards.forEach((c, ci) => { if (keepCard(c)) cis.push(ci); });
+  const cmap = new Map(cis.map((ci, i) => [ci, i]));
+  const cards = cis.map((ci) => {
+    const c = full.cards[ci];
+    return { ...c, g: gmap.get(c.g), c: c.c >= 0 ? gmap.get(c.c) : -1 };
+  });
+  const groups = inc.map((gi) => {
+    const g = G[gi];
+    return {
+      n: g.n, e: g.e, i: g.i, parent: gi === root ? -1 : gmap.get(g.parent), conn: gi === root ? -1 : cmap.get(g.conn),
+      depth: g.depth - G[root].depth, cards: g.cards.filter((ci) => cmap.has(ci)).map((ci) => cmap.get(ci)),
+    };
+  });
+  const L = prepareLineage({
+    id: full.id, name: full.name, en: full.en, desc: full.desc, flavor: full.flavor, book: full.book,
+    order: full.order, size: full.size, starts: [], sprite: full.sprite, groups, cards,
+  });
+  L.sub = { si, name: start.n, info: start.i, fullCards: full.cards.length, fullGroups: full.groups.length };
+  return L;
+}
+
+// 계통의 지금 단계: 'full' 전체, 'start' 시작 계통, 'choose' 아직 시작 계통을 고르지 않음
+// phase = save.starts[id] ({ si, full })
+export function lineagePhase(full, phase) {
+  if (!full.starts || !full.starts.length) return 'full';
+  if (!phase) return 'choose';
+  return phase.full ? 'full' : 'start';
 }
 
 // ------------------------------------------------------------ 카드 상태
@@ -162,7 +219,13 @@ export function resolvePull(L, st, draws) {
     if (msgs.includes('complete')) {
       rewards.pieces++;
       rewards.completedGroups.push(gi);
-      if (gi === 0) { rewards.gold++; rewards.lineageComplete = true; }
+      if (gi === 0) {
+        // 작은 계통·시작 계통 컴플리트는 계통 뽑기 조각 20개, 큰 계통 전체 컴플리트는 금색 티켓 1장
+        rewards.lineageComplete = true;
+        rewards.completeKind = L.sub ? 'start' : L.size === 'small' ? 'small' : 'large';
+        if (rewards.completeKind === 'large') rewards.gold++;
+        else rewards.pieces += SMALL_COMPLETE_PIECES;
+      }
     }
     return msgs;
   };

@@ -7,6 +7,7 @@ import { PULL_SIZES, DISCOVERY_RATE, COIN_UNIT } from '../core/rules.js';
 import { buildWorld, makeCamera } from '../ui/world.js';
 import { topbar, lineageList } from './common.js';
 import { addButtons } from './open.js';
+import { pickStart, phaseNote } from './startpick.js';
 
 export function pullScreen(app, root) {
   const tb = topbar(app);
@@ -34,6 +35,7 @@ export function pullScreen(app, root) {
     });
     right.append(bg, h('div', { class: 'lininfo' },
       h('h1', {}, L.name),
+      phaseNote(app, id),
       h('div', { class: 'desc' }, L.desc),
       h('div', { class: 'flavor' }, L.flavor),
       lineageStatsEl(L, st)),
@@ -51,6 +53,13 @@ export function pullScreen(app, root) {
   const offTick = app.onTick(updateButtons);
 
   async function confirmPull(k) {
+    // 큰 계통을 처음 뽑을 때: 시작 계통부터 고른다
+    if (app.phase(app.save.selected) === 'choose') {
+      const chosen = await pickStart(app, app.save.selected);
+      renderInfo();
+      list.refresh();
+      if (!chosen) return;
+    }
     const cur = app.coinUnits();
     const ok = await dialog(app, `${k}회 뽑기`,
       h('div', { style: { display: 'flex', alignItems: 'center', gap: '12px', fontSize: '26px' } }, icons.coin(30),
@@ -68,11 +77,10 @@ export function pullScreen(app, root) {
     const draws = rollDraws(L, k, Math.random, rate);
     const res = resolvePull(L, st, draws);
     app.save.coin = coin;
-    app.save.tickets.pieces += res.rewards.pieces;
-    app.save.tickets.gold += res.rewards.gold;
-    app.save.tickets.silver += res.rewards.silver;
     app.save.stats.pulls += k;
     app.persistLin(id);
+    app.applyRewards(id, res);
+    app.persist();
     app.go('result', { id, res, snapshot });
   }
 

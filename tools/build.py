@@ -32,6 +32,52 @@ MAX_GROUP = 20
 NAME_MAX_EM = 8.0
 
 
+# v0.12: 계통 크기. 작은 계통 100~500장(시작 계통 없이 전체로 시작), 큰 계통 1,000~5,000장(시작 계통 2~4개,
+# 시작 계통은 200~500장). 범위를 벗어나면 경고만 한다.
+SIZE_RANGE = {"small": (100, 500), "large": (1000, 5000)}
+START_RANGE = (200, 500)
+
+
+def start_subset(groups, cards, sel):
+    """시작 계통에 드는 카드와 그룹 (js/core/game.js 의 startLineage 와 같은 규칙).
+    고른 그룹이 하나면 그 그룹이 뿌리, 여럿이면 가장 가까운 공통 조상이 뿌리이고,
+    뿌리에서 고른 그룹까지 가는 길의 그룹에는 길에 놓인 자식의 연결 카드만 넣는다."""
+    def anc(gi):
+        out = []
+        while gi >= 0:
+            out.append(gi)
+            gi = groups[gi]["parent"]
+        return out
+    if len(sel) == 1:
+        root = sel[0]
+    else:
+        common = set(anc(sel[0]))
+        for g in sel[1:]:
+            common &= set(anc(g))
+        root = max(common, key=lambda g: groups[g]["depth"])
+    full = set()
+    kids = {}
+    for gi, g in enumerate(groups):
+        kids.setdefault(g["parent"], []).append(gi)
+    stack = list(sel)
+    while stack:
+        g = stack.pop()
+        full.add(g)
+        stack += kids.get(g, [])
+    path = set()
+    for g in sel:
+        if g == root:
+            continue
+        for a in anc(g)[1:]:
+            path.add(a)
+            if a == root:
+                break
+    path -= full
+    inc = full | path
+    cis = [ci for ci, c in enumerate(cards) if c["g"] in full or (c["g"] in path and c["c"] in inc)]
+    return root, sorted(inc), cis
+
+
 def name_em(s):
     return sum(0.55 if ord(ch) < 0x1100 else 1.0 for ch in s)
 RARITY_SHARE = {3: 0.03, 2: 0.10}  # 나머지는 1성
@@ -71,7 +117,10 @@ def parse_source(path):
             continue
         if line.startswith("@"):
             k, _, v = line[1:].partition(" ")
-            meta[k] = v.strip()
+            if k == "start":  # v0.12: 큰 계통의 시작 계통 (여러 줄)
+                meta.setdefault("starts", []).append(v.strip())
+            else:
+                meta[k] = v.strip()
             continue
         m = LINE_RE.match(line)
         if not m:
@@ -189,10 +238,35 @@ def build_lineage(meta, root):
             ]
         del c["path"]
 
+    size = meta.get("size", "large")
+    if size not in SIZE_RANGE:
+        sys.exit(f"{meta['id']}: @size 는 small 또는 large: {size}")
+    lo, hi = SIZE_RANGE[size]
+    if not lo <= len(cards) <= hi:
+        print(f"  경고: {meta['id']}: {'작은' if size == 'small' else '큰'} 계통 카드 수 {len(cards)}장이 {lo}~{hi}장 밖이다")
+    starts = []
+    for line in meta.get("starts", []):
+        parts = [x.strip() for x in line.split("|")]
+        if len(parts) != 3:
+            sys.exit(f"{meta['id']}: @start 형식은 '이름 | 설명 | 그룹, 그룹': {line}")
+        sel = []
+        for gname in [x.strip() for x in parts[2].split(",") if x.strip()]:
+            hits = [gi for gi, g in enumerate(groups) if g["n"] == gname]
+            if len(hits) != 1:
+                sys.exit(f"{meta['id']}: @start 그룹 '{gname}'을 하나로 찾지 못했다({len(hits)}개)")
+            sel.append(hits[0])
+        root, inc, cis = start_subset(groups, cards, sel)
+        if not START_RANGE[0] <= len(cis) <= START_RANGE[1]:
+            print(f"  경고: {meta['id']}: 시작 계통 '{parts[0]}' {len(cis)}장이 {START_RANGE[0]}~{START_RANGE[1]}장 밖이다")
+        if name_em(parts[0]) > NAME_MAX_EM:
+            sys.exit(f"{meta['id']}: 시작 계통 이름 '{parts[0]}'이 너무 길다")
+        starts.append({"n": parts[0], "i": parts[1], "g": sel, "cards": len(cis), "groups": len(inc)})
+    if size == "small" and starts:
+        sys.exit(f"{meta['id']}: 작은 계통에는 시작 계통을 두지 않는다")
     return {
         "id": meta["id"], "name": meta["name"], "en": meta.get("en", ""),
         "desc": meta.get("desc", ""), "flavor": meta.get("flavor", ""), "book": meta.get("book", ""),
-        "order": int(meta.get("order", 99)),
+        "order": int(meta.get("order", 99)), "size": size, "starts": starts,
         "groups": groups, "cards": cards,
     }
 
@@ -297,6 +371,8 @@ def main():
         lin["sprite"] = {"sheet": info["sheet"], "cols": info["cols"], "rows": info["rows"]}
         built[lin["id"]] = lin
         n_norm = sum(1 for c in lin["cards"] if c["c"] < 0)
+        for stt in lin["starts"]:
+            print(f"  시작 계통 {stt['n']}: 카드 {stt['cards']}장, 그룹 {stt['groups']}개")
         print(f"{lin['id']}: 그룹 {len(lin['groups'])}개, 일반 카드 {n_norm}장, "
               f"연결 카드 {len(lin['cards']) - n_norm}장, 최대 깊이 {max(g['depth'] for g in lin['groups'])}, "
               f"그림 시트 {info['bytes']}")
@@ -314,7 +390,7 @@ def main():
                                               encoding="utf-8")
         n_norm = sum(1 for c in lin["cards"] if c["c"] < 0)
         index.append({"id": lid, "name": lin["name"], "en": lin["en"], "desc": lin["desc"],
-                      "flavor": lin["flavor"], "book": lin.get("book", ""), "cards": len(lin["cards"]), "normal": n_norm,
+                      "flavor": lin["flavor"], "book": lin.get("book", ""), "size": lin.get("size", "large"), "cards": len(lin["cards"]), "normal": n_norm,
                       "groups": len(lin["groups"])})
     (OUT_DATA / "lineages.json").write_text(json.dumps({"lineages": index}, ensure_ascii=False, indent=1),
                                             encoding="utf-8")
@@ -323,6 +399,7 @@ def main():
         texts = []
         for lin in built.values():
             texts += [lin["name"], lin["en"], lin["desc"], lin["flavor"], lin.get("book", "")]
+            texts += [x for stt in lin.get("starts", []) for x in (stt["n"], stt["i"])]
             for g in lin["groups"]:
                 texts += [g["n"], g["e"], g["i"]]
             for c in lin["cards"]:

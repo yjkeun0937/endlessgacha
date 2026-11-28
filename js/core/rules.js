@@ -1,6 +1,6 @@
 // 게임 규칙 상수 (기획서 '재화', '성급과 조각', '뽑기 시스템')
 
-export const VERSION = '0.11';
+export const VERSION = '0.12';
 
 // 골드코인: 0.01 단위 정수로 다룬다. 10초당 1개 = 0.1초당 0.01(=1 단위)
 export const COIN_UNIT = 100;          // 코인 1개 = 100 단위
@@ -25,6 +25,10 @@ export const DISCOVERY_RATE = 0.00001;   // 0.001%
 export const PIECES_PER_OPEN = 100;      // 계통 뽑기 조각 100개 = 무작위 계통 1개
 
 export const START_LINEAGE = 'livestock';
+
+// v0.12 계통 크기: 작은 계통(100~500장)은 처음부터 전체, 큰 계통(1,000~5,000장)은 시작 계통(200~500장)부터.
+// 작은 계통이나 시작 계통을 컴플리트하면 계통 뽑기 조각 20개(큰 계통 전체 컴플리트는 금색 티켓 1장)
+export const SMALL_COMPLETE_PIECES = 20;
 
 // 별의 색 (기획서 '별의 색' 가안 값)
 export const STAR_COLORS = {

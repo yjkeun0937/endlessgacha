@@ -13,6 +13,7 @@ import { groupContent } from '../ui/groupview.js';
 import { offsetInStage } from '../ui/tree.js';
 import { topbar, lineageList } from './common.js';
 import { lineageStatsEl } from '../ui/lininfo.js';
+import { phaseNote } from './startpick.js';
 import { lockedWindow } from './open.js';
 
 const LOD_SHOW = 0.28;   // 노드 폭이 화면 폭의 이 비율 이상이면 카드로
@@ -55,7 +56,7 @@ function mountLineage(app, right, id, onDiaChange) {
     : '왼쪽 끌기: 이동 · 휠/양쪽 버튼 끌기: 확대 · 오른쪽 버튼 끌기: 회전 · 그룹을 누르면 그 그룹으로');
   const ctl = h('div', { class: 'bookctl' });
   // 왼쪽 위 ‘계통 정보’: 누르면 위에서 상자가 내려오고, 버튼은 상자 바로 아래로 따라 내려간다
-  const info = infoDrop(L, st);
+  const info = infoDrop(app, id, L, st);
   // 오른쪽 위 ‘모든 카드 5성 돌파’: 모은 다이아로 모든 카드를 5성으로 만들 수 있을 때만 보인다
   const fiveCost = h('span', { class: 'gemc num' });
   const fiveBtn = h('button', { class: 'btn allfive', onclick: () => allFive() }, '모든 카드 5성 돌파', fiveCost);
@@ -412,7 +413,7 @@ function achievements(L, st) {
 }
 
 // ---- 계통 정보 상자: 뽑기 화면 오른쪽 패널의 내용 + 도감 전용 안내 글. 글의 양에 따라 높이가 바뀐다
-function infoDrop(L, st) {
+function infoDrop(app, id, L, st) {
   const body = h('div', { class: 'ib-body' });
   const box = h('div', { class: 'infobox', 'aria-hidden': 'true' }, body);
   const btn = h('button', { class: 'btn small infobtn', 'aria-expanded': 'false' });
@@ -422,6 +423,7 @@ function infoDrop(L, st) {
     body.innerHTML = '';
     body.append(
       h('div', { class: 'ttl' }, h('h2', {}, L.name), ...achievements(L, st)),
+      phaseNote(app, id),
       h('div', { class: 'desc' }, L.desc),
       L.flavor ? h('div', { class: 'flavor' }, L.flavor) : null,
       L.book ? h('div', { class: 'bookguide' }, h('b', {}, '도감 안내'), L.book) : null,

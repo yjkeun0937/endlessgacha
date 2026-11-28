@@ -17,6 +17,7 @@ export function newSave(nowMs) {
     opened: [START_LINEAGE],
     tickets: { gold: 0, silver: 0, pieces: 0 },
     lin: {},
+    starts: {}, // v0.12: 큰 계통의 시작 계통 { id: { si: 고른 시작 계통 번호, full: 전체로 넓어졌는지 } }
     sort: { pull: defaultSort(), book: defaultSort() },
     selected: START_LINEAGE,
     dev: { discovery: null, palette: 256, hideSmallEn: false, sound: true, procView: 'tree', bigTest: false },
@@ -65,6 +66,7 @@ export function loadSave(storage, nowMs) {
       sort: { pull: { ...d.sort.pull, ...(s.sort || {}).pull }, book: { ...d.sort.book, ...(s.sort || {}).book } },
       dev: { ...d.dev, ...s.dev },
       stats: { ...d.stats, ...s.stats },
+      starts: { ...(s.starts || {}) },
       audio,
     };
   } catch (e) {

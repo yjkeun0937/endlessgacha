@@ -57,7 +57,7 @@ export function lineageList(app, which, { onSelect, footer }) {
           h('div', { class: 'top' }, h('div', { class: 'nm' }, L.name),
             h('span', { class: `dia num${can ? ' blink' : ''}` }, icons.gem(16), n(st.dia))),
           h('div', { class: 'row' }, avgStars(s.avg, 16),
-            h('span', { class: 'cnt num' }, `그룹 ${n(L.groups.length)} / 카드 ${n(L.cards.length)}`)));
+            h('span', { class: 'cnt num' }, `${app.phase(id) === 'start' ? '시작 · ' : ''}그룹 ${n(L.groups.length)} / 카드 ${n(L.cards.length)}`)));
       } else {
         b = h('button', { class: cls, onclick: pick },
           h('div', { class: 'nm' }, L.name),

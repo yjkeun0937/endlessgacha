@@ -314,3 +314,54 @@ test('v0.9: 모든 카드 5성 돌파 — 못 얻은 카드가 있으면 불가,
   assert.ok([...st.stars].every((s) => s === 5), '연결 카드까지 모두 5성');
   assert.equal(allTo5(L, st).possible, false);
 });
+
+test('v0.12: 큰 계통의 시작 계통 — 크기, 연결 관계, 컴플리트 보상(조각 20), 전체로 넓혀도 카드가 이어진다', async () => {
+  const { startLineage, lineagePhase, isMaxed } = await import('../js/core/game.js');
+  for (const id of ['livestock', 'space', 'world', 'dinosaurs']) {
+    const full = prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url))));
+    assert.equal(full.size, 'large');
+    assert.ok(full.starts.length >= 2 && full.starts.length <= 4, `${id} 시작 계통 수`);
+    assert.equal(lineagePhase(full, undefined), 'choose');
+    assert.equal(lineagePhase(full, { si: 0, full: false }), 'start');
+    assert.equal(lineagePhase(full, { si: 0, full: true }), 'full');
+    full.starts.forEach((s, si) => {
+      const L = startLineage(full, si);
+      assert.equal(L.cards.length, s.cards, `${id}/${s.n} 카드 수`);
+      assert.equal(L.groups.length, s.groups, `${id}/${s.n} 그룹 수`);
+      assert.ok(s.cards >= 200 && s.cards <= 500, `${id}/${s.n} ${s.cards}장`);
+      assert.equal(L.groups[0].parent, -1);
+      L.groups.forEach((g, gi) => {
+        for (const ci of g.cards) assert.equal(L.cards[ci].g, gi);
+        if (gi > 0) { assert.equal(L.cards[g.conn].c, gi); assert.ok(g.parent < gi); }
+      });
+      L.cards.forEach((c, ci) => assert.ok(L.groups[c.g].cards.includes(ci)));
+      // 모두 얻으면 시작 계통 컴플리트: 조각(그룹 수 + 20), 금색 티켓 없음
+      const st = newLinState(L);
+      const draws = [];
+      L.cards.forEach((c, ci) => { if (c.c < 0) draws.push(ci); });
+      const res = resolvePull(L, st, draws);
+      assert.equal(res.rewards.completeKind, 'start');
+      assert.equal(res.rewards.gold, 0);
+      assert.equal(res.rewards.pieces, L.groups.length + 20);
+      // 카드 키로 저장 → 전체 계통에서 그대로
+      const back = linStateFrom(full, linStateTo(L, st));
+      const owned = [...back.stars].filter((x) => x > 0).length;
+      assert.equal(owned, L.cards.length);
+      assert.ok(!isMaxed(full, back));
+    });
+  }
+});
+
+test('v0.12: 작은 계통 컴플리트는 조각 20개, 큰 계통 전체 컴플리트는 금색 티켓', () => {
+  const L = sampleLineage();
+  for (const [size, kind] of [['small', 'small'], ['large', 'large']]) {
+    L.size = size;
+    const st = newLinState(L);
+    const draws = [];
+    L.cards.forEach((c, ci) => { if (c.c < 0) draws.push(ci); });
+    const r = resolvePull(L, st, draws).rewards;
+    assert.equal(r.completeKind, kind);
+    assert.equal(r.gold, kind === 'large' ? 1 : 0);
+    assert.equal(r.pieces, L.groups.length + (kind === 'small' ? 20 : 0));
+  }
+});
