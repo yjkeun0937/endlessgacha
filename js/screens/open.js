@@ -21,11 +21,11 @@ export function addButtons(app, onChange) {
     box.append(
       h('button', { class: `addbtn${canSel ? ' hot' : ''}`, disabled: !canSel, onclick: () => selectWindow(app, () => { render(); onChange(); }) },
         h('div', { class: 't' }, '계통 선택 추가'),
-        h('div', { class: 'c' }, icons.gold(20), h('span', { class: 'num' }, `: ${n(t.gold)}`))),
+        h('div', { class: 'c' }, icons.gold(20), h('span', { class: 'num' }, `: ${n(t.gold)}/1`))),
       h('button', { class: `addbtn${canRnd ? ' hot' : ''}`, disabled: !canRnd, onclick: () => randomWindow(app, () => { render(); onChange(); }) },
         h('div', { class: 't' }, '계통 랜덤 추가'),
-        h('div', { class: 'c' }, icons.silver(20), h('span', { class: 'num' }, `: ${n(t.silver)}`),
-          h('span', { style: { width: '10px' } }), icons.piece(24), h('span', { class: 'num' }, `: ${n(t.pieces)}`))),
+        h('div', { class: 'c' }, icons.silver(20), h('span', { class: 'num' }, `: ${n(t.silver)}/1`),
+          h('span', { style: { width: '10px' } }), icons.piece(24), h('span', { class: 'num' }, `: ${n(t.pieces)}/${PIECES_PER_OPEN}`))),
     );
   };
   render();

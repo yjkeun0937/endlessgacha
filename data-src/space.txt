@@ -12,13 +12,13 @@
 @en The Universe
 @order 2
 @style space
-@desc 태양계의 행성과 위성에서 별과 성운, 은하와 은하단까지. 태양계 → 태양주변 항성계 → 우리 은하 → 우주로 이어진다.
+@desc 태양계의 행성과 위성에서 별과 성운, 은하와 은하단까지, 그리고 그 별들을 이어 그린 별자리. 태양계 → 태양주변 항성계 → 우리 은하 → 우주로 이어진다.
 @flavor 밤하늘의 빛 하나하나는 서로 다른 때에 길을 떠났다. 지금 보는 하늘은 여러 시대가 한 장에 찍힌 사진이다.
-@book 한가운데 ‘우주’에서 우리 은하, 국부은하군, 이름난 은하, 은하단, 퀘이사로 가지가 갈린다. 우리 은하 안에서는 태양 주변의 별과 태양계가 가장 깊은 곳에 있고, 별은 색과 일생의 단계로, 성운과 성단은 생김새로 나눴다. 가지를 따라 바깥으로 갈수록 우리에게 가까운 천체다.
+@book 한가운데 ‘우주’에서 우리 은하, 국부은하군, 이름난 은하, 은하단, 퀘이사로 가지가 갈린다. 우리 은하 안에서는 태양 주변의 별과 태양계가 가장 깊은 곳에 있고, 별은 색과 일생의 단계로, 성운과 성단은 생김새로 나눴다. 가지를 따라 바깥으로 갈수록 우리에게 가까운 천체다. ‘별자리’ 가지에는 서양의 IAU 88 별자리(멘젤의 별자리 가족 8묶음)와 동양의 3원 28수가 따로 있다.
 @size large
 @start 태양계 | 태양과 행성, 위성, 왜소행성, 소행성, 혜성 | 태양계
-@start 별의 일생 | 주계열성부터 거성·초거성, 백색왜성·중성자성·블랙홀, 성운까지 | 주계열성, 거성, 초거성, 백색왜성, 갈색왜성, 중성자성, 블랙홀, 성운
-@start 성단과 은하 | 성단과 외계행성, 국부은하군과 먼 은하들 | 성단, 외계행성, 국부은하군, 이름난 은하, 은하단·초은하단, 퀘이사·활동은하
+@start 별과 성운 | 주계열성부터 거성·초거성, 백색왜성·중성자성·블랙홀, 성운과 성단까지 | 주계열성, 거성, 초거성, 백색왜성, 갈색왜성, 중성자성, 블랙홀, 성운, 성단
+@start 별자리와 은하 | IAU 88 별자리와 동양의 3원 28수, 국부은하군과 먼 은하들 | 별자리, 국부은하군, 이름난 은하, 은하단·초은하단, 퀘이사·활동은하
 
 + 우주 | The Universe | 관측할 수 있는 모든 것 @cosmos
   - 우주 마이크로파 배경 | Cosmic Microwave Background | 빅뱅 약 38만 년 뒤 우주가 투명해질 때 남은 빛 @cosmos
@@ -982,3 +982,139 @@
     - 헤르쿨레스자리 A | Hercules A | 거대한 제트를 뿜는 전파 은하 @quasar
     - TXS 0506+056 | TXS 0506+056 | 고에너지 중성미자의 근원으로 확인된 블레이자 @quasar
     - S5 0014+81 | S5 0014+81 | 아주 밝은 퀘이사 @quasar
+  # v0.12: 별자리. 서양(IAU 88)과 동양(3원 28수)은 같은 하늘을 서로 다른 기준으로 나눈 두 체계라 카드가 겹치지 않는다.
+  + 별자리 | Constellations | 밤하늘의 별을 이어 그린 그림, 서양과 동양의 두 체계 @constellation
+    + IAU 88 별자리 | IAU Constellations | 1922년 국제천문연맹이 정한 88개, 1930년 경계를 그어 하늘 전체를 빈틈없이 나눴다. 묶음은 멘젤의 별자리 가족 @constellation
+      + 큰곰자리 가족 | Ursa Major Family | 북쪽 하늘 높이 큰곰자리 둘레의 별자리 @constellation
+        - 큰곰자리 | Ursa Major | 약어 UMa, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 작은곰자리 | Ursa Minor | 약어 UMi, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 용자리 | Draco | 약어 Dra, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 사냥개자리 | Canes Venatici | 약어 CVn, 1687년 헤벨리우스가 만든 별자리 @constellation
+        - 목동자리 | Bootes | 약어 Boo, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 머리털자리 | Coma Berenices | 약어 Com, 16세기에 따로 별자리로 쓰이기 시작한 별자리 @constellation
+        - 북쪽왕관자리 | Corona Borealis | 약어 CrB, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 기린자리 | Camelopardalis | 약어 Cam, 16세기 말~17세기 초 플란시우스가 만든 별자리 @constellation
+        - 살쾡이자리 | Lynx | 약어 Lyn, 1687년 헤벨리우스가 만든 별자리 @constellation
+        - 작은사자자리 | Leo Minor | 약어 LMi, 1687년 헤벨리우스가 만든 별자리 @constellation
+      + 황도 12궁 | Zodiac Family | 태양이 한 해 동안 지나가는 길(황도)의 별자리 @constellation
+        - 양자리 | Aries | 약어 Ari, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 황소자리 | Taurus | 약어 Tau, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 쌍둥이자리 | Gemini | 약어 Gem, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 게자리 | Cancer | 약어 Cnc, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 사자자리 | Leo | 약어 Leo, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 처녀자리 | Virgo | 약어 Vir, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 천칭자리 | Libra | 약어 Lib, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 전갈자리 | Scorpius | 약어 Sco, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 궁수자리 | Sagittarius | 약어 Sgr, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 염소자리 | Capricornus | 약어 Cap, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 물병자리 | Aquarius | 약어 Aqr, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 물고기자리 | Pisces | 약어 Psc, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+      + 페르세우스자리 가족 | Perseus Family | 안드로메다 신화에 나오는 가을 하늘의 별자리 @constellation
+        - 카시오페이아자리 | Cassiopeia | 약어 Cas, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 케페우스자리 | Cepheus | 약어 Cep, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 안드로메다자리 | Andromeda | 약어 And, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 페르세우스자리 | Perseus | 약어 Per, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 페가수스자리 | Pegasus | 약어 Peg, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 고래자리 | Cetus | 약어 Cet, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 마차부자리 | Auriga | 약어 Aur, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 도마뱀자리 | Lacerta | 약어 Lac, 1687년 헤벨리우스가 만든 별자리 @constellation
+        - 삼각형자리 | Triangulum | 약어 Tri, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+      + 헤르쿨레스자리 가족 | Hercules Family | 여름 하늘과 남쪽 하늘에 걸친 가장 큰 가족 @constellation
+        - 헤르쿨레스자리 | Hercules | 약어 Her, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 화살자리 | Sagitta | 약어 Sge, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 독수리자리 | Aquila | 약어 Aql, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 거문고자리 | Lyra | 약어 Lyr, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 백조자리 | Cygnus | 약어 Cyg, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 작은여우자리 | Vulpecula | 약어 Vul, 1687년 헤벨리우스가 만든 별자리 @constellation
+        - 바다뱀자리 | Hydra | 약어 Hya, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 육분의자리 | Sextans | 약어 Sex, 1687년 헤벨리우스가 만든 별자리 @constellation
+        - 컵자리 | Crater | 약어 Crt, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 까마귀자리 | Corvus | 약어 Crv, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 뱀주인자리 | Ophiuchus | 약어 Oph, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 뱀자리 | Serpens | 약어 Ser, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 방패자리 | Scutum | 약어 Sct, 1687년 헤벨리우스가 만든 별자리 @constellation
+        - 센타우루스자리 | Centaurus | 약어 Cen, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 이리자리 | Lupus | 약어 Lup, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 남쪽왕관자리 | Corona Australis | 약어 CrA, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 제단자리 | Ara | 약어 Ara, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 남쪽삼각형자리 | Triangulum Australe | 약어 TrA, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 남십자자리 | Crux | 약어 Cru, 16세기 말 켄타우루스자리에서 떨어져 나온 가장 작은 별자리 @constellation
+      + 오리온자리 가족 | Orion Family | 겨울 하늘 오리온자리와 사냥개들 @constellation
+        - 오리온자리 | Orion | 약어 Ori, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 큰개자리 | Canis Major | 약어 CMa, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 작은개자리 | Canis Minor | 약어 CMi, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 토끼자리 | Lepus | 약어 Lep, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 외뿔소자리 | Monoceros | 약어 Mon, 16세기 말~17세기 초 플란시우스가 만든 별자리 @constellation
+      + 하늘의 물 가족 | Heavenly Waters | 물·바다·배와 관련된 별자리 @constellation
+        - 돌고래자리 | Delphinus | 약어 Del, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 조랑말자리 | Equuleus | 약어 Equ, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 에리다누스자리 | Eridanus | 약어 Eri, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 남쪽물고기자리 | Piscis Austrinus | 약어 PsA, 프톨레마이오스의 48 별자리 가운데 하나 @constellation
+        - 용골자리 | Carina | 약어 Car, 옛 아르고자리를 1750년대 라카유가 셋으로 나눈 별자리 @constellation
+        - 고물자리 | Puppis | 약어 Pup, 옛 아르고자리를 1750년대 라카유가 셋으로 나눈 별자리 @constellation
+        - 돛자리 | Vela | 약어 Vel, 옛 아르고자리를 1750년대 라카유가 셋으로 나눈 별자리 @constellation
+        - 나침반자리 | Pyxis | 약어 Pyx, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 비둘기자리 | Columba | 약어 Col, 16세기 말~17세기 초 플란시우스가 만든 별자리 @constellation
+      + 바이어 가족 | Bayer Family | 16세기 말 남쪽 바다 항해에서 생긴 별자리 @constellation
+        - 물뱀자리 | Hydrus | 약어 Hyi, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 황새치자리 | Dorado | 약어 Dor, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 날치자리 | Volans | 약어 Vol, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 극락조자리 | Apus | 약어 Aps, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 공작자리 | Pavo | 약어 Pav, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 두루미자리 | Grus | 약어 Gru, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 봉황자리 | Phoenix | 약어 Phe, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 큰부리새자리 | Tucana | 약어 Tuc, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 인디언자리 | Indus | 약어 Ind, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 카멜레온자리 | Chamaeleon | 약어 Cha, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+        - 파리자리 | Musca | 약어 Mus, 16세기 말 케이서와 하우트만의 남쪽 바다 관측으로 생긴 별자리 @constellation
+      + 라카유 가족 | La Caille Family | 18세기 라카유가 남쪽 하늘에 만든 과학 도구 별자리 @constellation
+        - 직각자자리 | Norma | 약어 Nor, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 컴퍼스자리 | Circinus | 약어 Cir, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 망원경자리 | Telescopium | 약어 Tel, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 현미경자리 | Microscopium | 약어 Mic, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 조각가자리 | Sculptor | 약어 Scl, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 화로자리 | Fornax | 약어 For, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 조각칼자리 | Caelum | 약어 Cae, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 시계자리 | Horologium | 약어 Hor, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 팔분의자리 | Octans | 약어 Oct, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 테이블산자리 | Mensa | 약어 Men, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 그물자리 | Reticulum | 약어 Ret, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 화가자리 | Pictor | 약어 Pic, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+        - 공기펌프자리 | Antlia | 약어 Ant, 1750년대 라카유가 남쪽 하늘에 만든 별자리 @constellation
+    + 동양의 별자리 | East Asian Asterisms | 3원 28수. 조선의 천상열차분야지도에도 그려진 동아시아의 하늘 나누기 @mansion
+      + 3원 | Three Enclosures | 북극 둘레의 하늘을 궁궐처럼 나눈 세 담장 @mansion
+        - 자미원 | Purple Forbidden Enclosure | 북극성 둘레, 하늘의 임금이 사는 궁궐 @mansion
+        - 태미원 | Supreme Palace Enclosure | 자미원 남쪽, 하늘의 조정 @mansion
+        - 천시원 | Heavenly Market Enclosure | 자미원 동남쪽, 하늘의 시장 @mansion
+      + 동방 청룡 7수 | Azure Dragon of the East | 달이 하루씩 머무는 28수 가운데 동쪽 하늘, 봄 저녁에 보이는 일곱 수 @mansion
+        - 각수 | Jiao (Horn) | 28수 가운데 동방 청룡의 1번째 수 @mansion
+        - 항수 | Kang (Neck) | 28수 가운데 동방 청룡의 2번째 수 @mansion
+        - 저수 | Di (Root) | 28수 가운데 동방 청룡의 3번째 수 @mansion
+        - 방수 | Fang (Room) | 28수 가운데 동방 청룡의 4번째 수 @mansion
+        - 심수 | Xin (Heart) | 28수 가운데 동방 청룡의 5번째 수 @mansion
+        - 미수 | Wei (Tail) | 28수 가운데 동방 청룡의 6번째 수 @mansion
+        - 기수 | Ji (Winnowing Basket) | 28수 가운데 동방 청룡의 7번째 수 @mansion
+      + 북방 현무 7수 | Black Tortoise of the North | 달이 하루씩 머무는 28수 가운데 북쪽 하늘, 여름 저녁에 보이는 일곱 수 @mansion
+        - 두수 | Dou (Dipper) | 28수 가운데 북방 현무의 1번째 수 @mansion
+        - 우수 | Niu (Ox) | 28수 가운데 북방 현무의 2번째 수 @mansion
+        - 여수 | Nu (Girl) | 28수 가운데 북방 현무의 3번째 수 @mansion
+        - 허수 | Xu (Emptiness) | 28수 가운데 북방 현무의 4번째 수 @mansion
+        - 위수(지붕) | Wei (Rooftop) | 28수 가운데 북방 현무의 5번째 수 @mansion
+        - 실수 | Shi (Encampment) | 28수 가운데 북방 현무의 6번째 수 @mansion
+        - 벽수 | Bi (Wall) | 28수 가운데 북방 현무의 7번째 수 @mansion
+      + 서방 백호 7수 | White Tiger of the West | 달이 하루씩 머무는 28수 가운데 서쪽 하늘, 가을 저녁에 보이는 일곱 수 @mansion
+        - 규수 | Kui (Legs) | 28수 가운데 서방 백호의 1번째 수 @mansion
+        - 누수 | Lou (Bond) | 28수 가운데 서방 백호의 2번째 수 @mansion
+        - 위수(위장) | Wei (Stomach) | 28수 가운데 서방 백호의 3번째 수 @mansion
+        - 묘수 | Mao (Hairy Head) | 28수 가운데 서방 백호의 4번째 수 @mansion
+        - 필수 | Bi (Net) | 28수 가운데 서방 백호의 5번째 수 @mansion
+        - 자수 | Zi (Turtle Beak) | 28수 가운데 서방 백호의 6번째 수 @mansion
+        - 삼수 | Shen (Three Stars) | 28수 가운데 서방 백호의 7번째 수 @mansion
+      + 남방 주작 7수 | Vermilion Bird of the South | 달이 하루씩 머무는 28수 가운데 남쪽 하늘, 겨울 저녁에 보이는 일곱 수 @mansion
+        - 정수 | Jing (Well) | 28수 가운데 남방 주작의 1번째 수 @mansion
+        - 귀수 | Gui (Ghost) | 28수 가운데 남방 주작의 2번째 수 @mansion
+        - 유수 | Liu (Willow) | 28수 가운데 남방 주작의 3번째 수 @mansion
+        - 성수 | Xing (Star) | 28수 가운데 남방 주작의 4번째 수 @mansion
+        - 장수 | Zhang (Extended Net) | 28수 가운데 남방 주작의 5번째 수 @mansion
+        - 익수 | Yi (Wings) | 28수 가운데 남방 주작의 6번째 수 @mansion
+        - 진수 | Zhen (Chariot) | 28수 가운데 남방 주작의 7번째 수 @mansion

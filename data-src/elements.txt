@@ -1,0 +1,152 @@
+# 무한뽑기 계통 원본: 원소 주기율표 (v0.12, 작은 계통)
+#
+# 형식은 livestock.txt 와 같다. 정보 칸이 카드 글의 첫 문장이 된다(style space).
+# 원소 118종. 한글 이름은 대한화학회 원소 이름(2014)을 따랐다.
+# 분류: 금속(알칼리 금속, 알칼리 토금속, 전이 금속[주기별], 란타넘족, 악티늄족, 전이후 금속), 준금속, 비금속(반응성 비금속, 할로젠, 비활성 기체).
+#   경계 원소(폴로늄·아스타틴·113~118번 초중원소 등)는 분류가 갈리므로 흔한 주기율표 색 구분 하나를 골랐다.
+
+@id elements
+@name 원소 주기율표
+@en Periodic Table
+@order 5
+@style space
+@size small
+@desc 세상을 이루는 원소 118종. 금속·준금속·비금속으로 나누고, 그 안을 족과 무리로 묶었다.
+@flavor 수소에서 오가네손까지, 원자핵 속 양성자가 하나씩 늘 때마다 새로운 물질이 된다.
+@book 한가운데 ‘원소 주기율표’에서 금속·준금속·비금속으로 갈라진다. 금속은 알칼리 금속·알칼리 토금속·전이 금속(주기별 네 줄)·란타넘족·악티늄족·전이후 금속으로, 비금속은 반응성 비금속·할로젠·비활성 기체로 나눴다. 카드에는 원자 번호와 원소 기호가 적혀 있다.
+
++ 원소 주기율표 | Periodic Table | 지금까지 확인된 원소 118종 @el_noble
+  + 금속 | Metals | 광택이 있고 열과 전기를 잘 전하는 원소 @el_trans
+    + 알칼리 금속 | Alkali Metals | 1족, 물과 세게 반응하는 무른 금속 @el_alkali
+      - 리튬 | Lithium | 원자 번호 3, 원소 기호 Li @el_alkali
+      - 소듐 | Sodium | 원자 번호 11, 원소 기호 Na @el_alkali
+      - 포타슘 | Potassium | 원자 번호 19, 원소 기호 K @el_alkali
+      - 루비듐 | Rubidium | 원자 번호 37, 원소 기호 Rb @el_alkali
+      - 세슘 | Caesium | 원자 번호 55, 원소 기호 Cs @el_alkali
+      - 프랑슘 | Francium | 원자 번호 87, 원소 기호 Fr @el_alkali
+    + 알칼리 토금속 | Alkaline Earth Metals | 2족 금속 @el_alkaline
+      - 베릴륨 | Beryllium | 원자 번호 4, 원소 기호 Be @el_alkaline
+      - 마그네슘 | Magnesium | 원자 번호 12, 원소 기호 Mg @el_alkaline
+      - 칼슘 | Calcium | 원자 번호 20, 원소 기호 Ca @el_alkaline
+      - 스트론튬 | Strontium | 원자 번호 38, 원소 기호 Sr @el_alkaline
+      - 바륨 | Barium | 원자 번호 56, 원소 기호 Ba @el_alkaline
+      - 라듐 | Radium | 원자 번호 88, 원소 기호 Ra @el_alkaline
+    + 전이 금속 | Transition Metals | 3~12족의 금속, 주기마다 한 줄 @el_trans
+      + 4주기 전이 금속 | Period 4 Transition Metals | 주기율표 4번째 줄의 전이 금속 @el_trans
+        - 스칸듐 | Scandium | 원자 번호 21, 원소 기호 Sc @el_trans
+        - 타이타늄 | Titanium | 원자 번호 22, 원소 기호 Ti @el_trans
+        - 바나듐 | Vanadium | 원자 번호 23, 원소 기호 V @el_trans
+        - 크로뮴 | Chromium | 원자 번호 24, 원소 기호 Cr @el_trans
+        - 망가니즈 | Manganese | 원자 번호 25, 원소 기호 Mn @el_trans
+        - 철 | Iron | 원자 번호 26, 원소 기호 Fe @el_trans
+        - 코발트 | Cobalt | 원자 번호 27, 원소 기호 Co @el_trans
+        - 니켈 | Nickel | 원자 번호 28, 원소 기호 Ni @el_trans
+        - 구리 | Copper | 원자 번호 29, 원소 기호 Cu @el_trans
+        - 아연 | Zinc | 원자 번호 30, 원소 기호 Zn @el_trans
+      + 5주기 전이 금속 | Period 5 Transition Metals | 주기율표 5번째 줄의 전이 금속 @el_trans
+        - 이트륨 | Yttrium | 원자 번호 39, 원소 기호 Y @el_trans
+        - 지르코늄 | Zirconium | 원자 번호 40, 원소 기호 Zr @el_trans
+        - 나이오븀 | Niobium | 원자 번호 41, 원소 기호 Nb @el_trans
+        - 몰리브데넘 | Molybdenum | 원자 번호 42, 원소 기호 Mo @el_trans
+        - 테크네튬 | Technetium | 원자 번호 43, 원소 기호 Tc @el_trans
+        - 루테늄 | Ruthenium | 원자 번호 44, 원소 기호 Ru @el_trans
+        - 로듐 | Rhodium | 원자 번호 45, 원소 기호 Rh @el_trans
+        - 팔라듐 | Palladium | 원자 번호 46, 원소 기호 Pd @el_trans
+        - 은 | Silver | 원자 번호 47, 원소 기호 Ag @el_trans
+        - 카드뮴 | Cadmium | 원자 번호 48, 원소 기호 Cd @el_trans
+      + 6주기 전이 금속 | Period 6 Transition Metals | 주기율표 6번째 줄의 전이 금속 @el_trans
+        - 하프늄 | Hafnium | 원자 번호 72, 원소 기호 Hf @el_trans
+        - 탄탈럼 | Tantalum | 원자 번호 73, 원소 기호 Ta @el_trans
+        - 텅스텐 | Tungsten | 원자 번호 74, 원소 기호 W @el_trans
+        - 레늄 | Rhenium | 원자 번호 75, 원소 기호 Re @el_trans
+        - 오스뮴 | Osmium | 원자 번호 76, 원소 기호 Os @el_trans
+        - 이리듐 | Iridium | 원자 번호 77, 원소 기호 Ir @el_trans
+        - 백금 | Platinum | 원자 번호 78, 원소 기호 Pt @el_trans
+        - 금 | Gold | 원자 번호 79, 원소 기호 Au @el_trans
+        - 수은 | Mercury | 원자 번호 80, 원소 기호 Hg @el_trans
+      + 7주기 전이 금속 | Period 7 Transition Metals | 주기율표 7번째 줄의 전이 금속 @el_trans
+        - 러더포듐 | Rutherfordium | 원자 번호 104, 원소 기호 Rf @el_trans
+        - 더브늄 | Dubnium | 원자 번호 105, 원소 기호 Db @el_trans
+        - 시보귬 | Seaborgium | 원자 번호 106, 원소 기호 Sg @el_trans
+        - 보륨 | Bohrium | 원자 번호 107, 원소 기호 Bh @el_trans
+        - 하슘 | Hassium | 원자 번호 108, 원소 기호 Hs @el_trans
+        - 마이트너륨 | Meitnerium | 원자 번호 109, 원소 기호 Mt @el_trans
+        - 다름슈타튬 | Darmstadtium | 원자 번호 110, 원소 기호 Ds @el_trans
+        - 뢴트게늄 | Roentgenium | 원자 번호 111, 원소 기호 Rg @el_trans
+        - 코페르니슘 | Copernicium | 원자 번호 112, 원소 기호 Cn @el_trans
+    + 란타넘족 | Lanthanides | 란타넘부터 루테튬까지 15종, 희토류 @el_lanth
+      - 란타넘 | Lanthanum | 원자 번호 57, 원소 기호 La @el_lanth
+      - 세륨 | Cerium | 원자 번호 58, 원소 기호 Ce @el_lanth
+      - 프라세오디뮴 | Praseodymium | 원자 번호 59, 원소 기호 Pr @el_lanth
+      - 네오디뮴 | Neodymium | 원자 번호 60, 원소 기호 Nd @el_lanth
+      - 프로메튬 | Promethium | 원자 번호 61, 원소 기호 Pm @el_lanth
+      - 사마륨 | Samarium | 원자 번호 62, 원소 기호 Sm @el_lanth
+      - 유로퓸 | Europium | 원자 번호 63, 원소 기호 Eu @el_lanth
+      - 가돌리늄 | Gadolinium | 원자 번호 64, 원소 기호 Gd @el_lanth
+      - 터븀 | Terbium | 원자 번호 65, 원소 기호 Tb @el_lanth
+      - 디스프로슘 | Dysprosium | 원자 번호 66, 원소 기호 Dy @el_lanth
+      - 홀뮴 | Holmium | 원자 번호 67, 원소 기호 Ho @el_lanth
+      - 어븀 | Erbium | 원자 번호 68, 원소 기호 Er @el_lanth
+      - 툴륨 | Thulium | 원자 번호 69, 원소 기호 Tm @el_lanth
+      - 이터븀 | Ytterbium | 원자 번호 70, 원소 기호 Yb @el_lanth
+      - 루테튬 | Lutetium | 원자 번호 71, 원소 기호 Lu @el_lanth
+    + 악티늄족 | Actinides | 악티늄부터 로렌슘까지 15종, 모두 방사성 @el_actin
+      - 악티늄 | Actinium | 원자 번호 89, 원소 기호 Ac @el_actin
+      - 토륨 | Thorium | 원자 번호 90, 원소 기호 Th @el_actin
+      - 프로트악티늄 | Protactinium | 원자 번호 91, 원소 기호 Pa @el_actin
+      - 우라늄 | Uranium | 원자 번호 92, 원소 기호 U @el_actin
+      - 넵투늄 | Neptunium | 원자 번호 93, 원소 기호 Np @el_actin
+      - 플루토늄 | Plutonium | 원자 번호 94, 원소 기호 Pu @el_actin
+      - 아메리슘 | Americium | 원자 번호 95, 원소 기호 Am @el_actin
+      - 퀴륨 | Curium | 원자 번호 96, 원소 기호 Cm @el_actin
+      - 버클륨 | Berkelium | 원자 번호 97, 원소 기호 Bk @el_actin
+      - 캘리포늄 | Californium | 원자 번호 98, 원소 기호 Cf @el_actin
+      - 아인슈타이늄 | Einsteinium | 원자 번호 99, 원소 기호 Es @el_actin
+      - 페르뮴 | Fermium | 원자 번호 100, 원소 기호 Fm @el_actin
+      - 멘델레븀 | Mendelevium | 원자 번호 101, 원소 기호 Md @el_actin
+      - 노벨륨 | Nobelium | 원자 번호 102, 원소 기호 No @el_actin
+      - 로렌슘 | Lawrencium | 원자 번호 103, 원소 기호 Lr @el_actin
+    + 전이후 금속 | Post-transition Metals | 전이 금속 오른쪽의 무른 금속 @el_post
+      - 알루미늄 | Aluminium | 원자 번호 13, 원소 기호 Al @el_post
+      - 갈륨 | Gallium | 원자 번호 31, 원소 기호 Ga @el_post
+      - 인듐 | Indium | 원자 번호 49, 원소 기호 In @el_post
+      - 주석 | Tin | 원자 번호 50, 원소 기호 Sn @el_post
+      - 탈륨 | Thallium | 원자 번호 81, 원소 기호 Tl @el_post
+      - 납 | Lead | 원자 번호 82, 원소 기호 Pb @el_post
+      - 비스무트 | Bismuth | 원자 번호 83, 원소 기호 Bi @el_post
+      - 폴로늄 | Polonium | 원자 번호 84, 원소 기호 Po @el_post
+      - 니호늄 | Nihonium | 원자 번호 113, 원소 기호 Nh @el_post
+      - 플레로븀 | Flerovium | 원자 번호 114, 원소 기호 Fl @el_post
+      - 모스코븀 | Moscovium | 원자 번호 115, 원소 기호 Mc @el_post
+      - 리버모륨 | Livermorium | 원자 번호 116, 원소 기호 Lv @el_post
+  + 준금속 | Metalloids | 금속과 비금속의 중간 성질 @el_metalloid
+    - 붕소 | Boron | 원자 번호 5, 원소 기호 B @el_metalloid
+    - 규소 | Silicon | 원자 번호 14, 원소 기호 Si @el_metalloid
+    - 저마늄 | Germanium | 원자 번호 32, 원소 기호 Ge @el_metalloid
+    - 비소 | Arsenic | 원자 번호 33, 원소 기호 As @el_metalloid
+    - 안티모니 | Antimony | 원자 번호 51, 원소 기호 Sb @el_metalloid
+    - 텔루륨 | Tellurium | 원자 번호 52, 원소 기호 Te @el_metalloid
+  + 비금속 | Nonmetals | 금속의 성질이 없는 원소 @el_nonmetal
+    + 반응성 비금속 | Reactive Nonmetals | 생물의 몸을 이루는 수소·탄소·질소·산소 등 @el_nonmetal
+      - 수소 | Hydrogen | 원자 번호 1, 원소 기호 H @el_nonmetal
+      - 탄소 | Carbon | 원자 번호 6, 원소 기호 C @el_nonmetal
+      - 질소 | Nitrogen | 원자 번호 7, 원소 기호 N @el_nonmetal
+      - 산소 | Oxygen | 원자 번호 8, 원소 기호 O @el_nonmetal
+      - 인 | Phosphorus | 원자 번호 15, 원소 기호 P @el_nonmetal
+      - 황 | Sulfur | 원자 번호 16, 원소 기호 S @el_nonmetal
+      - 셀레늄 | Selenium | 원자 번호 34, 원소 기호 Se @el_nonmetal
+    + 할로젠 | Halogens | 17족, 금속과 만나 소금을 만드는 원소 @el_halogen
+      - 플루오린 | Fluorine | 원자 번호 9, 원소 기호 F @el_halogen
+      - 염소 | Chlorine | 원자 번호 17, 원소 기호 Cl @el_halogen
+      - 브로민 | Bromine | 원자 번호 35, 원소 기호 Br @el_halogen
+      - 아이오딘 | Iodine | 원자 번호 53, 원소 기호 I @el_halogen
+      - 아스타틴 | Astatine | 원자 번호 85, 원소 기호 At @el_halogen
+      - 테네신 | Tennessine | 원자 번호 117, 원소 기호 Ts @el_halogen
+    + 비활성 기체 | Noble Gases | 18족, 거의 반응하지 않는 기체 @el_noble
+      - 헬륨 | Helium | 원자 번호 2, 원소 기호 He @el_noble
+      - 네온 | Neon | 원자 번호 10, 원소 기호 Ne @el_noble
+      - 아르곤 | Argon | 원자 번호 18, 원소 기호 Ar @el_noble
+      - 크립톤 | Krypton | 원자 번호 36, 원소 기호 Kr @el_noble
+      - 제논 | Xenon | 원자 번호 54, 원소 기호 Xe @el_noble
+      - 라돈 | Radon | 원자 번호 86, 원소 기호 Rn @el_noble
+      - 오가네손 | Oganesson | 원자 번호 118, 원소 기호 Og @el_noble

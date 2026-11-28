@@ -1,0 +1,400 @@
+# 무한뽑기 계통 원본: 하계 올림픽 종목 (v0.12, 작은 계통) — tools/make_olympics.py 가 만든다. 직접 고치지 말 것.
+#
+# 2024 파리 하계 올림픽 메달 종목 329개 = 32개 경기. 경기가 많아 성격으로 8묶음을 먼저 나눴다(이 묶음은 IOC 구분이 아니다).
+# 2028 LA 대회(351개 이상 예정)는 아직 열리지 않아 종목이 바뀔 수 있으므로 넣지 않았다.
+
+@id summer
+@name 하계 올림픽
+@en Summer Olympics
+@order 7
+@style space
+@size small
+@desc 2024 파리 하계 올림픽의 메달 종목 329개. 경기 성격 → 경기 → (세부 종목) → 종목으로 나눴다.
+@flavor 더 빨리, 더 높이, 더 힘차게 — 함께.
+@book 한가운데 ‘하계 올림픽’에서 8묶음(육상·수영과 복합 경기, 자전거와 물 위 경기, 투기, 구기, 라켓 경기, 표적·역도, 체조·승마, 어반·자연 스포츠)으로 갈라지고, 그 아래에 32개 경기가 달린다. 육상·경영·사이클·체조처럼 종목이 많은 경기는 한 번 더 나눴다. 카드 이름은 경기(세부 종목), 성별, 종목 순서다.
+
++ 하계 올림픽 | Summer Olympics | 2024 파리 하계 올림픽의 메달 종목 329개 @s_run
+  + 육상·수영과 복합 경기 | Athletics, Aquatics and Multi-sport | 기록을 다투는 기본 종목과 여러 종목을 잇는 경기 @s_run
+    + 육상 | Athletics | 달리기·뛰기·던지기 @s_run
+      + 육상 남자 트랙 | Athletics Men's Track | 남자 트랙 경기 @s_run
+        - 육상 남자 100m | Athletics Men's 100m | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 200m | Athletics Men's 200m | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 400m | Athletics Men's 400m | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 800m | Athletics Men's 800m | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 1500m | Athletics Men's 1500m | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 5000m | Athletics Men's 5000m | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 10000m | Athletics Men's 10000m | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 110m 허들 | Athletics Men's 110m Hurdles | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 400m 허들 | Athletics Men's 400m Hurdles | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 3000m 장애물 | Athletics Men's 3000m Steeplechase | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 4×100m 계주 | Athletics Men's 4x100m Relay | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+        - 육상 남자 4×400m 계주 | Athletics Men's 4x400m Relay | 2024 파리 하계 올림픽 육상 남자 트랙 메달 종목 @s_run
+      + 육상 남자 도로·필드 | Athletics Men's Road and Field | 남자 도로 경기·필드 경기·10종 경기 @s_run
+        - 육상 남자 마라톤 | Athletics Men's Marathon | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 20km 경보 | Athletics Men's 20km Race Walk | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 높이뛰기 | Athletics Men's High Jump | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 장대높이뛰기 | Athletics Men's Pole Vault | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 멀리뛰기 | Athletics Men's Long Jump | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 세단뛰기 | Athletics Men's Triple Jump | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 포환던지기 | Athletics Men's Shot Put | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 원반던지기 | Athletics Men's Discus Throw | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 해머던지기 | Athletics Men's Hammer Throw | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 창던지기 | Athletics Men's Javelin Throw | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+        - 육상 남자 10종 경기 | Athletics Men's Decathlon | 2024 파리 하계 올림픽 육상 남자 도로·필드 메달 종목 @s_run
+      + 육상 여자 트랙 | Athletics Women's Track | 여자 트랙 경기 @s_run
+        - 육상 여자 100m | Athletics Women's 100m | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 200m | Athletics Women's 200m | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 400m | Athletics Women's 400m | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 800m | Athletics Women's 800m | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 1500m | Athletics Women's 1500m | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 5000m | Athletics Women's 5000m | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 10000m | Athletics Women's 10000m | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 100m 허들 | Athletics Women's 100m Hurdles | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 400m 허들 | Athletics Women's 400m Hurdles | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 3000m 장애물 | Athletics Women's 3000m Steeplechase | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 4×100m 계주 | Athletics Women's 4x100m Relay | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+        - 육상 여자 4×400m 계주 | Athletics Women's 4x400m Relay | 2024 파리 하계 올림픽 육상 여자 트랙 메달 종목 @s_run
+      + 육상 여자 도로·필드 | Athletics Women's Road and Field | 여자 도로 경기·필드 경기·7종 경기 @s_run
+        - 육상 여자 마라톤 | Athletics Women's Marathon | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 20km 경보 | Athletics Women's 20km Race Walk | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 높이뛰기 | Athletics Women's High Jump | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 장대높이뛰기 | Athletics Women's Pole Vault | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 멀리뛰기 | Athletics Women's Long Jump | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 세단뛰기 | Athletics Women's Triple Jump | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 포환던지기 | Athletics Women's Shot Put | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 원반던지기 | Athletics Women's Discus Throw | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 해머던지기 | Athletics Women's Hammer Throw | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 창던지기 | Athletics Women's Javelin Throw | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+        - 육상 여자 7종 경기 | Athletics Women's Heptathlon | 2024 파리 하계 올림픽 육상 여자 도로·필드 메달 종목 @s_run
+      - 육상 혼성 4×400m 계주 | Athletics Mixed 4x400m Relay | 2024 파리 하계 올림픽 육상 메달 종목 @s_run
+      - 육상 혼성 경보 마라톤 계주 | Athletics Mixed Marathon Race Walk Relay | 2024 파리 하계 올림픽 육상 메달 종목 @s_run
+    + 수영 | Aquatics | 경영·다이빙·아티스틱 스위밍·수구·마라톤 수영 @s_water
+      + 경영 | Swimming | 영법과 거리별 기록 경기 @s_water
+        + 경영 자유형 | Freestyle | 자유형과 계영 @s_water
+          - 경영 남자 자유형 50m | Swimming Men's 50m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 남자 자유형 100m | Swimming Men's 100m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 남자 자유형 200m | Swimming Men's 200m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 남자 자유형 400m | Swimming Men's 400m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 남자 자유형 800m | Swimming Men's 800m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 남자 자유형 1500m | Swimming Men's 1500m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 남자 4×100m 계영 | Swimming Men's 4x100m Freestyle Relay | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 남자 4×200m 계영 | Swimming Men's 4x200m Freestyle Relay | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 여자 자유형 50m | Swimming Women's 50m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 여자 자유형 100m | Swimming Women's 100m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 여자 자유형 200m | Swimming Women's 200m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 여자 자유형 400m | Swimming Women's 400m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 여자 자유형 800m | Swimming Women's 800m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 여자 자유형 1500m | Swimming Women's 1500m Freestyle | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 여자 4×100m 계영 | Swimming Women's 4x100m Freestyle Relay | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+          - 경영 여자 4×200m 계영 | Swimming Women's 4x200m Freestyle Relay | 2024 파리 하계 올림픽 경영 자유형 메달 종목 @s_water
+        + 경영 배영 | Backstroke | 배영 @s_water
+          - 경영 남자 배영 100m | Swimming Men's 100m Backstroke | 2024 파리 하계 올림픽 경영 배영 메달 종목 @s_water
+          - 경영 남자 배영 200m | Swimming Men's 200m Backstroke | 2024 파리 하계 올림픽 경영 배영 메달 종목 @s_water
+          - 경영 여자 배영 100m | Swimming Women's 100m Backstroke | 2024 파리 하계 올림픽 경영 배영 메달 종목 @s_water
+          - 경영 여자 배영 200m | Swimming Women's 200m Backstroke | 2024 파리 하계 올림픽 경영 배영 메달 종목 @s_water
+        + 경영 평영 | Breaststroke | 평영 @s_water
+          - 경영 남자 평영 100m | Swimming Men's 100m Breaststroke | 2024 파리 하계 올림픽 경영 평영 메달 종목 @s_water
+          - 경영 남자 평영 200m | Swimming Men's 200m Breaststroke | 2024 파리 하계 올림픽 경영 평영 메달 종목 @s_water
+          - 경영 여자 평영 100m | Swimming Women's 100m Breaststroke | 2024 파리 하계 올림픽 경영 평영 메달 종목 @s_water
+          - 경영 여자 평영 200m | Swimming Women's 200m Breaststroke | 2024 파리 하계 올림픽 경영 평영 메달 종목 @s_water
+        + 경영 접영 | Butterfly | 접영 @s_water
+          - 경영 남자 접영 100m | Swimming Men's 100m Butterfly | 2024 파리 하계 올림픽 경영 접영 메달 종목 @s_water
+          - 경영 남자 접영 200m | Swimming Men's 200m Butterfly | 2024 파리 하계 올림픽 경영 접영 메달 종목 @s_water
+          - 경영 여자 접영 100m | Swimming Women's 100m Butterfly | 2024 파리 하계 올림픽 경영 접영 메달 종목 @s_water
+          - 경영 여자 접영 200m | Swimming Women's 200m Butterfly | 2024 파리 하계 올림픽 경영 접영 메달 종목 @s_water
+        + 경영 개인혼영 | Individual Medley | 네 영법을 혼자 잇는다 @s_water
+          - 경영 남자 개인혼영 200m | Swimming Men's 200m Individual Medley | 2024 파리 하계 올림픽 경영 개인혼영 메달 종목 @s_water
+          - 경영 남자 개인혼영 400m | Swimming Men's 400m Individual Medley | 2024 파리 하계 올림픽 경영 개인혼영 메달 종목 @s_water
+          - 경영 여자 개인혼영 200m | Swimming Women's 200m Individual Medley | 2024 파리 하계 올림픽 경영 개인혼영 메달 종목 @s_water
+          - 경영 여자 개인혼영 400m | Swimming Women's 400m Individual Medley | 2024 파리 하계 올림픽 경영 개인혼영 메달 종목 @s_water
+        + 경영 혼계영 | Medley Relay | 네 영법을 넷이 잇는다 @s_water
+          - 경영 남자 4×100m 혼계영 | Swimming Men's 4x100m Medley Relay | 2024 파리 하계 올림픽 경영 혼계영 메달 종목 @s_water
+          - 경영 여자 4×100m 혼계영 | Swimming Women's 4x100m Medley Relay | 2024 파리 하계 올림픽 경영 혼계영 메달 종목 @s_water
+          - 경영 혼성 4×100m 혼계영 | Swimming Mixed 4x100m Medley Relay | 2024 파리 하계 올림픽 경영 혼계영 메달 종목 @s_water
+      + 다이빙 | Diving | 공중 동작과 입수를 겨룬다 @s_water
+        - 다이빙 남자 3m 스프링보드 | Diving Men's 3m Springboard | 2024 파리 하계 올림픽 다이빙 메달 종목 @s_water
+        - 다이빙 남자 10m 플랫폼 | Diving Men's 10m Platform | 2024 파리 하계 올림픽 다이빙 메달 종목 @s_water
+        - 다이빙 남자 싱크로 3m 스프링보드 | Diving Men's Synchronised 3m Springboard | 2024 파리 하계 올림픽 다이빙 메달 종목 @s_water
+        - 다이빙 남자 싱크로 10m 플랫폼 | Diving Men's Synchronised 10m Platform | 2024 파리 하계 올림픽 다이빙 메달 종목 @s_water
+        - 다이빙 여자 3m 스프링보드 | Diving Women's 3m Springboard | 2024 파리 하계 올림픽 다이빙 메달 종목 @s_water
+        - 다이빙 여자 10m 플랫폼 | Diving Women's 10m Platform | 2024 파리 하계 올림픽 다이빙 메달 종목 @s_water
+        - 다이빙 여자 싱크로 3m 스프링보드 | Diving Women's Synchronised 3m Springboard | 2024 파리 하계 올림픽 다이빙 메달 종목 @s_water
+        - 다이빙 여자 싱크로 10m 플랫폼 | Diving Women's Synchronised 10m Platform | 2024 파리 하계 올림픽 다이빙 메달 종목 @s_water
+      - 아티스틱 스위밍 팀 | Artistic Swimming Team | 2024 파리 하계 올림픽 수영 메달 종목 @s_water
+      - 아티스틱 스위밍 듀엣 | Artistic Swimming Duet | 2024 파리 하계 올림픽 수영 메달 종목 @s_water
+      - 수구 남자 | Water Polo Men's | 2024 파리 하계 올림픽 수영 메달 종목 @s_water
+      - 수구 여자 | Water Polo Women's | 2024 파리 하계 올림픽 수영 메달 종목 @s_water
+      - 마라톤 수영 남자 10km | Marathon Swimming Men's 10km | 2024 파리 하계 올림픽 수영 메달 종목 @s_water
+      - 마라톤 수영 여자 10km | Marathon Swimming Women's 10km | 2024 파리 하계 올림픽 수영 메달 종목 @s_water
+    + 트라이애슬론 | Triathlon | 수영·사이클·달리기 @s_run
+      - 트라이애슬론 남자 | Triathlon Men's | 2024 파리 하계 올림픽 트라이애슬론 메달 종목 @s_run
+      - 트라이애슬론 여자 | Triathlon Women's | 2024 파리 하계 올림픽 트라이애슬론 메달 종목 @s_run
+      - 트라이애슬론 혼성 계주 | Triathlon Mixed Relay | 2024 파리 하계 올림픽 트라이애슬론 메달 종목 @s_run
+    + 근대5종 | Modern Pentathlon | 펜싱·수영·승마·사격·달리기 @s_run
+      - 근대5종 남자 | Modern Pentathlon Men's | 2024 파리 하계 올림픽 근대5종 메달 종목 @s_run
+      - 근대5종 여자 | Modern Pentathlon Women's | 2024 파리 하계 올림픽 근대5종 메달 종목 @s_run
+  + 자전거와 물 위 경기 | Cycling and Water Sports | 자전거, 노와 돛으로 겨루는 경기 @s_wheel
+    + 사이클 | Cycling | 도로·트랙·BMX·산악자전거 @s_wheel
+      + 트랙 사이클 | Track Cycling | 경기장 트랙의 사이클 @s_wheel
+        - 트랙 사이클 남자 스프린트 | Track Cycling Men's Sprint | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 남자 팀 스프린트 | Track Cycling Men's Team Sprint | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 남자 경륜 | Track Cycling Men's Keirin | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 남자 단체 추발 | Track Cycling Men's Team Pursuit | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 남자 옴니엄 | Track Cycling Men's Omnium | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 남자 매디슨 | Track Cycling Men's Madison | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 여자 스프린트 | Track Cycling Women's Sprint | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 여자 팀 스프린트 | Track Cycling Women's Team Sprint | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 여자 경륜 | Track Cycling Women's Keirin | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 여자 단체 추발 | Track Cycling Women's Team Pursuit | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 여자 옴니엄 | Track Cycling Women's Omnium | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+        - 트랙 사이클 여자 매디슨 | Track Cycling Women's Madison | 2024 파리 하계 올림픽 트랙 사이클 메달 종목 @s_wheel
+      - 도로 사이클 남자 개인도로 | Road Cycling Men's Road Race | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+      - 도로 사이클 남자 개인독주 | Road Cycling Men's Time Trial | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+      - 도로 사이클 여자 개인도로 | Road Cycling Women's Road Race | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+      - 도로 사이클 여자 개인독주 | Road Cycling Women's Time Trial | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+      - BMX 남자 레이싱 | BMX Men's Racing | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+      - BMX 남자 프리스타일 | BMX Men's Freestyle | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+      - BMX 여자 레이싱 | BMX Women's Racing | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+      - BMX 여자 프리스타일 | BMX Women's Freestyle | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+      - 산악자전거 남자 크로스컨트리 | Mountain Bike Men's Cross-country | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+      - 산악자전거 여자 크로스컨트리 | Mountain Bike Women's Cross-country | 2024 파리 하계 올림픽 사이클 메달 종목 @s_wheel
+    + 조정 | Rowing | 노를 저어 기록을 겨룬다 @s_water
+      - 조정 남자 싱글스컬 | Rowing Men's Single Sculls | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 남자 더블스컬 | Rowing Men's Double Sculls | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 남자 쿼드러플스컬 | Rowing Men's Quadruple Sculls | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 남자 무타 페어 | Rowing Men's Pair | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 남자 무타 포 | Rowing Men's Four | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 남자 에이트 | Rowing Men's Eight | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 남자 경량급 더블스컬 | Rowing Men's Lightweight Double Sculls | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 여자 싱글스컬 | Rowing Women's Single Sculls | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 여자 더블스컬 | Rowing Women's Double Sculls | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 여자 쿼드러플스컬 | Rowing Women's Quadruple Sculls | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 여자 무타 페어 | Rowing Women's Pair | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 여자 무타 포 | Rowing Women's Four | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 여자 에이트 | Rowing Women's Eight | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+      - 조정 여자 경량급 더블스컬 | Rowing Women's Lightweight Double Sculls | 2024 파리 하계 올림픽 조정 메달 종목 @s_water
+    + 카누 | Canoeing | 카누·카약의 슬라럼과 스프린트 @s_water
+      - 카누 슬라럼 남자 C-1 | Canoe Slalom Men's C-1 | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 슬라럼 남자 K-1 | Canoe Slalom Men's K-1 | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 슬라럼 남자 카약 크로스 | Canoe Slalom Men's Kayak Cross | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 슬라럼 여자 C-1 | Canoe Slalom Women's C-1 | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 슬라럼 여자 K-1 | Canoe Slalom Women's K-1 | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 슬라럼 여자 카약 크로스 | Canoe Slalom Women's Kayak Cross | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 남자 C-1 1000m | Canoe Sprint Men's C-1 1000m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 남자 C-2 500m | Canoe Sprint Men's C-2 500m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 남자 K-1 1000m | Canoe Sprint Men's K-1 1000m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 남자 K-2 500m | Canoe Sprint Men's K-2 500m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 남자 K-4 500m | Canoe Sprint Men's K-4 500m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 여자 C-1 200m | Canoe Sprint Women's C-1 200m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 여자 C-2 500m | Canoe Sprint Women's C-2 500m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 여자 K-1 500m | Canoe Sprint Women's K-1 500m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 여자 K-2 500m | Canoe Sprint Women's K-2 500m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+      - 카누 스프린트 여자 K-4 500m | Canoe Sprint Women's K-4 500m | 2024 파리 하계 올림픽 카누 메달 종목 @s_water
+    + 요트 | Sailing | 바람과 돛으로 겨루는 경기 @s_water
+      - 요트 남자 윈드서핑 iQFOiL | Sailing Men's iQFOiL | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+      - 요트 남자 카이트 포뮬러 카이트 | Sailing Men's Formula Kite | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+      - 요트 여자 윈드서핑 iQFOiL | Sailing Women's iQFOiL | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+      - 요트 여자 카이트 포뮬러 카이트 | Sailing Women's Formula Kite | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+      - 요트 남자 ILCA 7 | Sailing Men's ILCA 7 | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+      - 요트 여자 ILCA 6 | Sailing Women's ILCA 6 | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+      - 요트 남자 49er | Sailing Men's 49er | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+      - 요트 여자 49erFX | Sailing Women's 49erFX | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+      - 요트 혼성 470 | Sailing Mixed 470 | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+      - 요트 혼성 나크라 17 | Sailing Mixed Nacra 17 | 2024 파리 하계 올림픽 요트 메달 종목 @s_water
+  + 투기 | Combat Sports | 상대와 직접 맞서는 경기 @s_fight
+    + 복싱 | Boxing | 체급별 주먹 경기 @s_fight
+      - 복싱 남자 51kg | Boxing Men's 51kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 남자 57kg | Boxing Men's 57kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 남자 63.5kg | Boxing Men's 63.5kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 남자 71kg | Boxing Men's 71kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 남자 80kg | Boxing Men's 80kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 남자 92kg | Boxing Men's 92kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 남자 +92kg | Boxing Men's +92kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 여자 50kg | Boxing Women's 50kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 여자 54kg | Boxing Women's 54kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 여자 57kg | Boxing Women's 57kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 여자 60kg | Boxing Women's 60kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 여자 66kg | Boxing Women's 66kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+      - 복싱 여자 75kg | Boxing Women's 75kg | 2024 파리 하계 올림픽 복싱 메달 종목 @s_fight
+    + 레슬링 | Wrestling | 자유형과 그레코로만형 @s_fight
+      - 레슬링 자유형 남자 57kg | Wrestling Freestyle Men's 57kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 남자 65kg | Wrestling Freestyle Men's 65kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 남자 74kg | Wrestling Freestyle Men's 74kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 남자 86kg | Wrestling Freestyle Men's 86kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 남자 97kg | Wrestling Freestyle Men's 97kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 남자 125kg | Wrestling Freestyle Men's 125kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 여자 50kg | Wrestling Freestyle Women's 50kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 여자 53kg | Wrestling Freestyle Women's 53kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 여자 57kg | Wrestling Freestyle Women's 57kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 여자 62kg | Wrestling Freestyle Women's 62kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 여자 68kg | Wrestling Freestyle Women's 68kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 자유형 여자 76kg | Wrestling Freestyle Women's 76kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 그레코로만형 남자 60kg | Wrestling Greco-Roman Men's 60kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 그레코로만형 남자 67kg | Wrestling Greco-Roman Men's 67kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 그레코로만형 남자 77kg | Wrestling Greco-Roman Men's 77kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 그레코로만형 남자 87kg | Wrestling Greco-Roman Men's 87kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 그레코로만형 남자 97kg | Wrestling Greco-Roman Men's 97kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+      - 레슬링 그레코로만형 남자 130kg | Wrestling Greco-Roman Men's 130kg | 2024 파리 하계 올림픽 레슬링 메달 종목 @s_fight
+    + 유도 | Judo | 메치고 누르는 무도 @s_fight
+      - 유도 남자 -60kg | Judo Men's -60kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 남자 -66kg | Judo Men's -66kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 남자 -73kg | Judo Men's -73kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 남자 -81kg | Judo Men's -81kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 남자 -90kg | Judo Men's -90kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 남자 -100kg | Judo Men's -100kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 남자 +100kg | Judo Men's +100kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 여자 -48kg | Judo Women's -48kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 여자 -52kg | Judo Women's -52kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 여자 -57kg | Judo Women's -57kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 여자 -63kg | Judo Women's -63kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 여자 -70kg | Judo Women's -70kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 여자 -78kg | Judo Women's -78kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 여자 +78kg | Judo Women's +78kg | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+      - 유도 혼성 단체 | Judo Mixed Team | 2024 파리 하계 올림픽 유도 메달 종목 @s_fight
+    + 태권도 | Taekwondo | 발차기 중심의 한국 무도 @s_fight
+      - 태권도 남자 -58kg | Taekwondo Men's -58kg | 2024 파리 하계 올림픽 태권도 메달 종목 @s_fight
+      - 태권도 남자 -68kg | Taekwondo Men's -68kg | 2024 파리 하계 올림픽 태권도 메달 종목 @s_fight
+      - 태권도 남자 -80kg | Taekwondo Men's -80kg | 2024 파리 하계 올림픽 태권도 메달 종목 @s_fight
+      - 태권도 남자 +80kg | Taekwondo Men's +80kg | 2024 파리 하계 올림픽 태권도 메달 종목 @s_fight
+      - 태권도 여자 -49kg | Taekwondo Women's -49kg | 2024 파리 하계 올림픽 태권도 메달 종목 @s_fight
+      - 태권도 여자 -57kg | Taekwondo Women's -57kg | 2024 파리 하계 올림픽 태권도 메달 종목 @s_fight
+      - 태권도 여자 -67kg | Taekwondo Women's -67kg | 2024 파리 하계 올림픽 태권도 메달 종목 @s_fight
+      - 태권도 여자 +67kg | Taekwondo Women's +67kg | 2024 파리 하계 올림픽 태권도 메달 종목 @s_fight
+    + 펜싱 | Fencing | 칼로 찌르고 베는 경기 @s_fight
+      - 펜싱 남자 에페 개인 | Fencing Men's Épée Individual | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 남자 에페 단체 | Fencing Men's Épée Team | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 남자 플뢰레 개인 | Fencing Men's Foil Individual | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 남자 플뢰레 단체 | Fencing Men's Foil Team | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 남자 사브르 개인 | Fencing Men's Sabre Individual | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 남자 사브르 단체 | Fencing Men's Sabre Team | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 여자 에페 개인 | Fencing Women's Épée Individual | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 여자 에페 단체 | Fencing Women's Épée Team | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 여자 플뢰레 개인 | Fencing Women's Foil Individual | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 여자 플뢰레 단체 | Fencing Women's Foil Team | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 여자 사브르 개인 | Fencing Women's Sabre Individual | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+      - 펜싱 여자 사브르 단체 | Fencing Women's Sabre Team | 2024 파리 하계 올림픽 펜싱 메달 종목 @s_fight
+  + 구기 | Ball Sports | 공을 다루는 단체·개인 경기 @s_ball
+    + 축구 | Football |  @s_ball
+      - 축구 남자 | Football Men's | 2024 파리 하계 올림픽 축구 메달 종목 @s_ball
+      - 축구 여자 | Football Women's | 2024 파리 하계 올림픽 축구 메달 종목 @s_ball
+    + 농구 | Basketball | 농구와 3×3 농구 @s_ball
+      - 농구 남자 | Basketball Men's | 2024 파리 하계 올림픽 농구 메달 종목 @s_ball
+      - 농구 여자 | Basketball Women's | 2024 파리 하계 올림픽 농구 메달 종목 @s_ball
+      - 3×3 농구 남자 | 3x3 Basketball Men's | 2024 파리 하계 올림픽 농구 메달 종목 @s_ball
+      - 3×3 농구 여자 | 3x3 Basketball Women's | 2024 파리 하계 올림픽 농구 메달 종목 @s_ball
+    + 배구 | Volleyball | 실내 배구와 비치발리볼 @s_ball
+      - 배구 남자 | Volleyball Men's | 2024 파리 하계 올림픽 배구 메달 종목 @s_ball
+      - 배구 여자 | Volleyball Women's | 2024 파리 하계 올림픽 배구 메달 종목 @s_ball
+      - 비치발리볼 남자 | Beach Volleyball Men's | 2024 파리 하계 올림픽 배구 메달 종목 @s_ball
+      - 비치발리볼 여자 | Beach Volleyball Women's | 2024 파리 하계 올림픽 배구 메달 종목 @s_ball
+    + 핸드볼 | Handball |  @s_ball
+      - 핸드볼 남자 | Handball Men's | 2024 파리 하계 올림픽 핸드볼 메달 종목 @s_ball
+      - 핸드볼 여자 | Handball Women's | 2024 파리 하계 올림픽 핸드볼 메달 종목 @s_ball
+    + 하키 | Hockey | 필드하키 @s_ball
+      - 하키 남자 | Hockey Men's | 2024 파리 하계 올림픽 하키 메달 종목 @s_ball
+      - 하키 여자 | Hockey Women's | 2024 파리 하계 올림픽 하키 메달 종목 @s_ball
+    + 럭비 | Rugby Sevens | 7인제 럭비 @s_ball
+      - 럭비 7인제 남자 | Rugby Sevens Men's | 2024 파리 하계 올림픽 럭비 메달 종목 @s_ball
+      - 럭비 7인제 여자 | Rugby Sevens Women's | 2024 파리 하계 올림픽 럭비 메달 종목 @s_ball
+    + 골프 | Golf |  @s_ball
+      - 골프 남자 개인 | Golf Men's Individual | 2024 파리 하계 올림픽 골프 메달 종목 @s_ball
+      - 골프 여자 개인 | Golf Women's Individual | 2024 파리 하계 올림픽 골프 메달 종목 @s_ball
+  + 라켓 경기 | Racket Sports | 라켓으로 공·셔틀콕을 치는 경기 @s_ball
+    + 테니스 | Tennis |  @s_ball
+      - 테니스 남자 단식 | Tennis Men's Singles | 2024 파리 하계 올림픽 테니스 메달 종목 @s_ball
+      - 테니스 남자 복식 | Tennis Men's Doubles | 2024 파리 하계 올림픽 테니스 메달 종목 @s_ball
+      - 테니스 여자 단식 | Tennis Women's Singles | 2024 파리 하계 올림픽 테니스 메달 종목 @s_ball
+      - 테니스 여자 복식 | Tennis Women's Doubles | 2024 파리 하계 올림픽 테니스 메달 종목 @s_ball
+      - 테니스 혼합 복식 | Tennis Mixed Doubles | 2024 파리 하계 올림픽 테니스 메달 종목 @s_ball
+    + 탁구 | Table Tennis |  @s_ball
+      - 탁구 남자 단식 | Table Tennis Men's Singles | 2024 파리 하계 올림픽 탁구 메달 종목 @s_ball
+      - 탁구 남자 단체 | Table Tennis Men's Team | 2024 파리 하계 올림픽 탁구 메달 종목 @s_ball
+      - 탁구 여자 단식 | Table Tennis Women's Singles | 2024 파리 하계 올림픽 탁구 메달 종목 @s_ball
+      - 탁구 여자 단체 | Table Tennis Women's Team | 2024 파리 하계 올림픽 탁구 메달 종목 @s_ball
+      - 탁구 혼합 복식 | Table Tennis Mixed Doubles | 2024 파리 하계 올림픽 탁구 메달 종목 @s_ball
+    + 배드민턴 | Badminton |  @s_ball
+      - 배드민턴 남자 단식 | Badminton Men's Singles | 2024 파리 하계 올림픽 배드민턴 메달 종목 @s_ball
+      - 배드민턴 남자 복식 | Badminton Men's Doubles | 2024 파리 하계 올림픽 배드민턴 메달 종목 @s_ball
+      - 배드민턴 여자 단식 | Badminton Women's Singles | 2024 파리 하계 올림픽 배드민턴 메달 종목 @s_ball
+      - 배드민턴 여자 복식 | Badminton Women's Doubles | 2024 파리 하계 올림픽 배드민턴 메달 종목 @s_ball
+      - 배드민턴 혼합 복식 | Badminton Mixed Doubles | 2024 파리 하계 올림픽 배드민턴 메달 종목 @s_ball
+  + 표적·역도 | Target Sports and Weightlifting | 과녁을 맞히거나 무게를 드는 경기 @s_target
+    + 양궁 | Archery |  @s_target
+      - 양궁 남자 개인 | Archery Men's Individual | 2024 파리 하계 올림픽 양궁 메달 종목 @s_target
+      - 양궁 남자 단체 | Archery Men's Team | 2024 파리 하계 올림픽 양궁 메달 종목 @s_target
+      - 양궁 여자 개인 | Archery Women's Individual | 2024 파리 하계 올림픽 양궁 메달 종목 @s_target
+      - 양궁 여자 단체 | Archery Women's Team | 2024 파리 하계 올림픽 양궁 메달 종목 @s_target
+      - 양궁 혼성 단체 | Archery Mixed Team | 2024 파리 하계 올림픽 양궁 메달 종목 @s_target
+    + 사격 | Shooting | 소총·권총·산탄총 @s_target
+      - 사격 남자 10m 공기소총 | Shooting Men's 10m Air Rifle | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 남자 50m 소총 3자세 | Shooting Men's 50m Rifle 3 Positions | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 남자 10m 공기권총 | Shooting Men's 10m Air Pistol | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 남자 트랩 | Shooting Men's Trap | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 남자 스키트 | Shooting Men's Skeet | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 여자 10m 공기소총 | Shooting Women's 10m Air Rifle | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 여자 50m 소총 3자세 | Shooting Women's 50m Rifle 3 Positions | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 여자 10m 공기권총 | Shooting Women's 10m Air Pistol | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 여자 트랩 | Shooting Women's Trap | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 여자 스키트 | Shooting Women's Skeet | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 남자 25m 속사권총 | Shooting Men's 25m Rapid Fire Pistol | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 여자 25m 권총 | Shooting Women's 25m Pistol | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 혼성 10m 공기소총 단체 | Shooting Mixed 10m Air Rifle Team | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 혼성 10m 공기권총 단체 | Shooting Mixed 10m Air Pistol Team | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+      - 사격 혼성 스키트 단체 | Shooting Mixed Skeet Team | 2024 파리 하계 올림픽 사격 메달 종목 @s_target
+    + 역도 | Weightlifting |  @s_target
+      - 역도 남자 61kg | Weightlifting Men's 61kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+      - 역도 남자 73kg | Weightlifting Men's 73kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+      - 역도 남자 89kg | Weightlifting Men's 89kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+      - 역도 남자 102kg | Weightlifting Men's 102kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+      - 역도 남자 +102kg | Weightlifting Men's +102kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+      - 역도 여자 49kg | Weightlifting Women's 49kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+      - 역도 여자 59kg | Weightlifting Women's 59kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+      - 역도 여자 71kg | Weightlifting Women's 71kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+      - 역도 여자 81kg | Weightlifting Women's 81kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+      - 역도 여자 +81kg | Weightlifting Women's +81kg | 2024 파리 하계 올림픽 역도 메달 종목 @s_target
+  + 체조·승마 | Gymnastics and Equestrian | 몸과 말의 기술을 겨루는 채점 경기 @s_gym
+    + 체조 | Gymnastics | 기계체조·리듬체조·트램펄린 @s_gym
+      + 기계체조 남자 | Artistic Gymnastics Men | 남자 기계체조 @s_gym
+        - 기계체조 남자 단체 | Artistic Gymnastics Men's Team | 2024 파리 하계 올림픽 기계체조 남자 메달 종목 @s_gym
+        - 기계체조 남자 개인종합 | Artistic Gymnastics Men's All-around | 2024 파리 하계 올림픽 기계체조 남자 메달 종목 @s_gym
+        - 기계체조 남자 마루 | Artistic Gymnastics Men's Floor | 2024 파리 하계 올림픽 기계체조 남자 메달 종목 @s_gym
+        - 기계체조 남자 안마 | Artistic Gymnastics Men's Pommel Horse | 2024 파리 하계 올림픽 기계체조 남자 메달 종목 @s_gym
+        - 기계체조 남자 링 | Artistic Gymnastics Men's Rings | 2024 파리 하계 올림픽 기계체조 남자 메달 종목 @s_gym
+        - 기계체조 남자 도마 | Artistic Gymnastics Men's Vault | 2024 파리 하계 올림픽 기계체조 남자 메달 종목 @s_gym
+        - 기계체조 남자 평행봉 | Artistic Gymnastics Men's Parallel Bars | 2024 파리 하계 올림픽 기계체조 남자 메달 종목 @s_gym
+        - 기계체조 남자 철봉 | Artistic Gymnastics Men's Horizontal Bar | 2024 파리 하계 올림픽 기계체조 남자 메달 종목 @s_gym
+      + 기계체조 여자 | Artistic Gymnastics Women | 여자 기계체조 @s_gym
+        - 기계체조 여자 단체 | Artistic Gymnastics Women's Team | 2024 파리 하계 올림픽 기계체조 여자 메달 종목 @s_gym
+        - 기계체조 여자 개인종합 | Artistic Gymnastics Women's All-around | 2024 파리 하계 올림픽 기계체조 여자 메달 종목 @s_gym
+        - 기계체조 여자 도마 | Artistic Gymnastics Women's Vault | 2024 파리 하계 올림픽 기계체조 여자 메달 종목 @s_gym
+        - 기계체조 여자 이단 평행봉 | Artistic Gymnastics Women's Uneven Bars | 2024 파리 하계 올림픽 기계체조 여자 메달 종목 @s_gym
+        - 기계체조 여자 평균대 | Artistic Gymnastics Women's Balance Beam | 2024 파리 하계 올림픽 기계체조 여자 메달 종목 @s_gym
+        - 기계체조 여자 마루 | Artistic Gymnastics Women's Floor | 2024 파리 하계 올림픽 기계체조 여자 메달 종목 @s_gym
+      - 리듬체조 개인종합 | Rhythmic Gymnastics Individual All-around | 2024 파리 하계 올림픽 체조 메달 종목 @s_gym
+      - 리듬체조 단체종합 | Rhythmic Gymnastics Group All-around | 2024 파리 하계 올림픽 체조 메달 종목 @s_gym
+      - 트램펄린 남자 | Trampoline Men's | 2024 파리 하계 올림픽 체조 메달 종목 @s_gym
+      - 트램펄린 여자 | Trampoline Women's | 2024 파리 하계 올림픽 체조 메달 종목 @s_gym
+    + 승마 | Equestrian | 말과 함께하는 경기 @s_gym
+      - 승마 마장마술 개인 | Equestrian Dressage Individual | 2024 파리 하계 올림픽 승마 메달 종목 @s_gym
+      - 승마 마장마술 단체 | Equestrian Dressage Team | 2024 파리 하계 올림픽 승마 메달 종목 @s_gym
+      - 승마 종합마술 개인 | Equestrian Eventing Individual | 2024 파리 하계 올림픽 승마 메달 종목 @s_gym
+      - 승마 종합마술 단체 | Equestrian Eventing Team | 2024 파리 하계 올림픽 승마 메달 종목 @s_gym
+      - 승마 장애물 개인 | Equestrian Jumping Individual | 2024 파리 하계 올림픽 승마 메달 종목 @s_gym
+      - 승마 장애물 단체 | Equestrian Jumping Team | 2024 파리 하계 올림픽 승마 메달 종목 @s_gym
+  + 어반·자연 스포츠 | Urban and Nature Sports | 도쿄 2020·파리 2024에 새로 들어온 젊은 종목 @s_gym
+    + 스케이트보드 | Skateboarding |  @s_wheel
+      - 스케이트보드 남자 파크 | Skateboarding Men's Park | 2024 파리 하계 올림픽 스케이트보드 메달 종목 @s_wheel
+      - 스케이트보드 남자 스트리트 | Skateboarding Men's Street | 2024 파리 하계 올림픽 스케이트보드 메달 종목 @s_wheel
+      - 스케이트보드 여자 파크 | Skateboarding Women's Park | 2024 파리 하계 올림픽 스케이트보드 메달 종목 @s_wheel
+      - 스케이트보드 여자 스트리트 | Skateboarding Women's Street | 2024 파리 하계 올림픽 스케이트보드 메달 종목 @s_wheel
+    + 스포츠클라이밍 | Sport Climbing |  @s_gym
+      - 스포츠클라이밍 남자 볼더링·리드 | Sport Climbing Men's Boulder and Lead | 2024 파리 하계 올림픽 스포츠클라이밍 메달 종목 @s_gym
+      - 스포츠클라이밍 남자 스피드 | Sport Climbing Men's Speed | 2024 파리 하계 올림픽 스포츠클라이밍 메달 종목 @s_gym
+      - 스포츠클라이밍 여자 볼더링·리드 | Sport Climbing Women's Boulder and Lead | 2024 파리 하계 올림픽 스포츠클라이밍 메달 종목 @s_gym
+      - 스포츠클라이밍 여자 스피드 | Sport Climbing Women's Speed | 2024 파리 하계 올림픽 스포츠클라이밍 메달 종목 @s_gym
+    + 서핑 | Surfing |  @s_water
+      - 서핑 남자 | Surfing Men's | 2024 파리 하계 올림픽 서핑 메달 종목 @s_water
+      - 서핑 여자 | Surfing Women's | 2024 파리 하계 올림픽 서핑 메달 종목 @s_water
+    + 브레이킹 | Breaking |  @s_gym
+      - 브레이킹 비보이 | Breaking B-Boys | 2024 파리 하계 올림픽 브레이킹 메달 종목 @s_gym
+      - 브레이킹 비걸 | Breaking B-Girls | 2024 파리 하계 올림픽 브레이킹 메달 종목 @s_gym

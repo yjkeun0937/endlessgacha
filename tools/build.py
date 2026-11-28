@@ -91,7 +91,11 @@ KIND_KO = {
     "duck": "오리", "goose": "거위", "turkey": "칠면조", "quail": "가금", "pigeon": "비둘기",
     "rabbit": "토끼", "camel": "낙타", "llama": "낙타과", "reindeer": "사슴과", "bee": "곤충",
     "silkworm": "곤충", "rodent": "작은 반려동물", "ferret": "작은 반려동물", "fish": "관상어",
+    # v0.12 반려동물: 품종이 아니라 종이라 카드 글을 달리 쓴다(PET_SPECIES)
+    "tropfish": "관상어", "parrot": "앵무새", "finch": "반려 새", "lizard": "도마뱀", "snake": "뱀",
+    "turtle": "거북", "frog": "개구리", "newt": "도롱뇽 무리", "bug": "무척추동물",
 }
+PET_SPECIES = {"tropfish", "parrot", "finch", "lizard", "snake", "turtle", "frog", "newt", "bug"}
 
 
 # v0.8: 공룡 계통의 ‘공룡이 아닌 고대 파충류’ 카드 글에 쓰는 이름 (그림 종류 → 이름)
@@ -223,7 +227,9 @@ def build_lineage(meta, root):
             ]
         else:
             origin = c["i"]
-            if style == "livestock":
+            if style == "livestock" and c["kind"] in PET_SPECIES:
+                sent = f"{origin}에 사는 {kind_ko}. 반려동물로 기른다." if origin else f"반려동물로 기르는 {kind_ko}."
+            elif style == "livestock":
                 sent = f"{gname}에 속하는 {kind_ko} 품종." if not origin else f"{origin} 원산의 {kind_ko} 품종."
             elif style == "dino" and c["kind"] in NOT_DINO:
                 sent = f"{origin}에 살았던 {NOT_DINO[c['kind']]}. 공룡은 아니다."

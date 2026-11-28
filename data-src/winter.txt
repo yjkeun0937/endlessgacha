@@ -1,0 +1,151 @@
+# 무한뽑기 계통 원본: 동계 올림픽 종목 (v0.12, 작은 계통) — tools/make_olympics.py 가 만든다. 직접 고치지 말 것.
+#
+# 2026 밀라노·코르티나 동계 올림픽 메달 종목 116개 = 8개 경기(IOC 기준) → 16개 세부 종목 → 종목.
+# 크로스컨트리 남녀 같은 거리, 노르딕 복합 팀 스프린트 등 2026 변경 사항은 알려진 자료로 적어 확인이 필요하다.
+
+@id winter
+@name 동계 올림픽
+@en Winter Olympics
+@order 6
+@style space
+@size small
+@desc 2026 밀라노·코르티나 동계 올림픽의 메달 종목 116개. 경기 → 세부 종목 → 종목으로 나눴다.
+@flavor 눈과 얼음 위에서 0.01초와 1점을 다툰다. 메달 하나마다 4년이 걸린다.
+@book 한가운데 ‘동계 올림픽’에서 국제올림픽위원회가 정한 8개 경기(바이애슬론, 봅슬레이·스켈레톤, 컬링, 아이스하키, 루지, 스케이팅, 스키, 산악스키)로 갈라진다. 스케이팅·스키·봅슬레이는 그 아래 세부 종목으로 한 번 더 나뉜다. 카드 이름은 세부 종목, 성별, 종목 순서다.
+
++ 동계 올림픽 | Winter Olympics | 2026 밀라노·코르티나 동계 올림픽의 메달 종목 116개 @w_snow
+  + 바이애슬론 | Biathlon | 크로스컨트리 스키와 사격을 겨루는 경기 @w_snow
+    - 바이애슬론 남자 개인 | Biathlon Men's Individual | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 남자 스프린트 | Biathlon Men's Sprint | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 남자 추적 | Biathlon Men's Pursuit | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 남자 매스스타트 | Biathlon Men's Mass Start | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 남자 계주 | Biathlon Men's Relay | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 여자 개인 | Biathlon Women's Individual | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 여자 스프린트 | Biathlon Women's Sprint | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 여자 추적 | Biathlon Women's Pursuit | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 여자 매스스타트 | Biathlon Women's Mass Start | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 여자 계주 | Biathlon Women's Relay | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+    - 바이애슬론 혼성 계주 | Biathlon Mixed Relay | 2026 밀라노·코르티나 동계 올림픽 바이애슬론 메달 종목 @w_snow
+  + 봅슬레이·스켈레톤 | Bobsleigh and Skeleton | 얼음 트랙을 썰매로 내려오는 경기(국제봅슬레이스켈레톤연맹) @w_sled
+    + 봅슬레이 | Bobsleigh | 여럿이 타는 썰매 @w_sled
+      - 봅슬레이 남자 2인승 | Bobsleigh Two-man | 2026 밀라노·코르티나 동계 올림픽 봅슬레이 메달 종목 @w_sled
+      - 봅슬레이 남자 4인승 | Bobsleigh Four-man | 2026 밀라노·코르티나 동계 올림픽 봅슬레이 메달 종목 @w_sled
+      - 봅슬레이 여자 2인승 | Bobsleigh Two-woman | 2026 밀라노·코르티나 동계 올림픽 봅슬레이 메달 종목 @w_sled
+      - 봅슬레이 여자 모노봅 | Bobsleigh Women's Monobob | 2026 밀라노·코르티나 동계 올림픽 봅슬레이 메달 종목 @w_sled
+    + 스켈레톤 | Skeleton | 엎드려 머리부터 내려오는 썰매 @w_sled
+      - 스켈레톤 남자 | Skeleton Men's | 2026 밀라노·코르티나 동계 올림픽 스켈레톤 메달 종목 @w_sled
+      - 스켈레톤 여자 | Skeleton Women's | 2026 밀라노·코르티나 동계 올림픽 스켈레톤 메달 종목 @w_sled
+      - 스켈레톤 혼성 단체 | Skeleton Mixed Team | 2026 밀라노·코르티나 동계 올림픽 스켈레톤 메달 종목 @w_sled
+  + 컬링 | Curling | 얼음 위로 스톤을 밀어 표적에 넣는 경기 @w_ice
+    - 컬링 남자 | Curling Men's | 2026 밀라노·코르티나 동계 올림픽 컬링 메달 종목 @w_ice
+    - 컬링 여자 | Curling Women's | 2026 밀라노·코르티나 동계 올림픽 컬링 메달 종목 @w_ice
+    - 컬링 믹스더블 | Curling Mixed Doubles | 2026 밀라노·코르티나 동계 올림픽 컬링 메달 종목 @w_ice
+  + 아이스하키 | Ice Hockey | 스틱으로 퍽을 다루는 얼음 위 단체 경기 @w_ice
+    - 아이스하키 남자 | Ice Hockey Men's | 2026 밀라노·코르티나 동계 올림픽 아이스하키 메달 종목 @w_ice
+    - 아이스하키 여자 | Ice Hockey Women's | 2026 밀라노·코르티나 동계 올림픽 아이스하키 메달 종목 @w_ice
+  + 루지 | Luge | 누워서 발부터 내려오는 썰매 @w_sled
+    - 루지 남자 싱글 | Luge Men's Singles | 2026 밀라노·코르티나 동계 올림픽 루지 메달 종목 @w_sled
+    - 루지 여자 싱글 | Luge Women's Singles | 2026 밀라노·코르티나 동계 올림픽 루지 메달 종목 @w_sled
+    - 루지 남자 더블 | Luge Men's Doubles | 2026 밀라노·코르티나 동계 올림픽 루지 메달 종목 @w_sled
+    - 루지 여자 더블 | Luge Women's Doubles | 2026 밀라노·코르티나 동계 올림픽 루지 메달 종목 @w_sled
+    - 루지 팀 계주 | Luge Team Relay | 2026 밀라노·코르티나 동계 올림픽 루지 메달 종목 @w_sled
+  + 스케이팅 | Skating | 스케이트를 신고 얼음 위에서 겨루는 경기 @w_ice
+    + 피겨 스케이팅 | Figure Skating | 음악에 맞춰 기술과 표현을 겨룬다 @w_ice
+      - 피겨 남자 싱글 | Figure Skating Men's Singles | 2026 밀라노·코르티나 동계 올림픽 피겨 스케이팅 메달 종목 @w_ice
+      - 피겨 여자 싱글 | Figure Skating Women's Singles | 2026 밀라노·코르티나 동계 올림픽 피겨 스케이팅 메달 종목 @w_ice
+      - 피겨 페어 | Figure Skating Pairs | 2026 밀라노·코르티나 동계 올림픽 피겨 스케이팅 메달 종목 @w_ice
+      - 피겨 아이스댄스 | Figure Skating Ice Dance | 2026 밀라노·코르티나 동계 올림픽 피겨 스케이팅 메달 종목 @w_ice
+      - 피겨 단체전 | Figure Skating Team Event | 2026 밀라노·코르티나 동계 올림픽 피겨 스케이팅 메달 종목 @w_ice
+    + 쇼트트랙 | Short Track Speed Skating | 111.12m 짧은 트랙에서 여럿이 함께 달린다 @w_ice
+      - 쇼트트랙 남자 500m | Short Track Men's 500m | 2026 밀라노·코르티나 동계 올림픽 쇼트트랙 메달 종목 @w_ice
+      - 쇼트트랙 남자 1000m | Short Track Men's 1000m | 2026 밀라노·코르티나 동계 올림픽 쇼트트랙 메달 종목 @w_ice
+      - 쇼트트랙 남자 1500m | Short Track Men's 1500m | 2026 밀라노·코르티나 동계 올림픽 쇼트트랙 메달 종목 @w_ice
+      - 쇼트트랙 여자 500m | Short Track Women's 500m | 2026 밀라노·코르티나 동계 올림픽 쇼트트랙 메달 종목 @w_ice
+      - 쇼트트랙 여자 1000m | Short Track Women's 1000m | 2026 밀라노·코르티나 동계 올림픽 쇼트트랙 메달 종목 @w_ice
+      - 쇼트트랙 여자 1500m | Short Track Women's 1500m | 2026 밀라노·코르티나 동계 올림픽 쇼트트랙 메달 종목 @w_ice
+      - 쇼트트랙 남자 5000m 계주 | Short Track Men's 5000m Relay | 2026 밀라노·코르티나 동계 올림픽 쇼트트랙 메달 종목 @w_ice
+      - 쇼트트랙 여자 3000m 계주 | Short Track Women's 3000m Relay | 2026 밀라노·코르티나 동계 올림픽 쇼트트랙 메달 종목 @w_ice
+      - 쇼트트랙 혼성 2000m 계주 | Short Track Mixed 2000m Relay | 2026 밀라노·코르티나 동계 올림픽 쇼트트랙 메달 종목 @w_ice
+    + 스피드 스케이팅 | Speed Skating | 400m 트랙에서 기록을 겨룬다 @w_ice
+      - 스피드 남자 500m | Speed Skating Men's 500m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 남자 1000m | Speed Skating Men's 1000m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 남자 1500m | Speed Skating Men's 1500m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 남자 5000m | Speed Skating Men's 5000m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 남자 10000m | Speed Skating Men's 10000m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 남자 매스스타트 | Speed Skating Men's Mass Start | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 남자 팀추월 | Speed Skating Men's Team Pursuit | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 여자 500m | Speed Skating Women's 500m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 여자 1000m | Speed Skating Women's 1000m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 여자 1500m | Speed Skating Women's 1500m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 여자 3000m | Speed Skating Women's 3000m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 여자 5000m | Speed Skating Women's 5000m | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 여자 매스스타트 | Speed Skating Women's Mass Start | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+      - 스피드 여자 팀추월 | Speed Skating Women's Team Pursuit | 2026 밀라노·코르티나 동계 올림픽 스피드 스케이팅 메달 종목 @w_ice
+  + 스키 | Skiing | 눈 위에서 스키·스노보드로 겨루는 경기(국제스키스노보드연맹) @w_snow
+    + 알파인 스키 | Alpine Skiing | 기문을 지나며 산을 내려온다 @w_snow
+      - 알파인 남자 활강 | Alpine Men's Downhill | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+      - 알파인 남자 슈퍼대회전 | Alpine Men's Super-G | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+      - 알파인 남자 대회전 | Alpine Men's Giant Slalom | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+      - 알파인 남자 회전 | Alpine Men's Slalom | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+      - 알파인 남자 팀 복합 | Alpine Men's Team Combined | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+      - 알파인 여자 활강 | Alpine Women's Downhill | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+      - 알파인 여자 슈퍼대회전 | Alpine Women's Super-G | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+      - 알파인 여자 대회전 | Alpine Women's Giant Slalom | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+      - 알파인 여자 회전 | Alpine Women's Slalom | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+      - 알파인 여자 팀 복합 | Alpine Women's Team Combined | 2026 밀라노·코르티나 동계 올림픽 알파인 스키 메달 종목 @w_snow
+    + 크로스컨트리 스키 | Cross-country Skiing | 눈 덮인 들판을 오래 달린다 @w_snow
+      - 크로스컨트리 남자 스프린트 | Cross-country Men's Sprint | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 남자 팀 스프린트 | Cross-country Men's Team Sprint | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 남자 10km | Cross-country Men's 10km | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 남자 20km 스키애슬론 | Cross-country Men's 20km Skiathlon | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 남자 50km 매스스타트 | Cross-country Men's 50km Mass Start | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 남자 4×7.5km 계주 | Cross-country Men's 4x7.5km Relay | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 여자 스프린트 | Cross-country Women's Sprint | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 여자 팀 스프린트 | Cross-country Women's Team Sprint | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 여자 10km | Cross-country Women's 10km | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 여자 20km 스키애슬론 | Cross-country Women's 20km Skiathlon | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 여자 50km 매스스타트 | Cross-country Women's 50km Mass Start | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+      - 크로스컨트리 여자 4×7.5km 계주 | Cross-country Women's 4x7.5km Relay | 2026 밀라노·코르티나 동계 올림픽 크로스컨트리 스키 메달 종목 @w_snow
+    + 프리스타일 스키 | Freestyle Skiing | 공중 기술과 장애물 코스를 겨룬다 @w_snow
+      - 프리스타일 남자 모굴 | Freestyle Men's Moguls | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 남자 듀얼 모굴 | Freestyle Men's Dual Moguls | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 남자 에어리얼 | Freestyle Men's Aerials | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 남자 스키크로스 | Freestyle Men's Ski Cross | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 남자 하프파이프 | Freestyle Men's Halfpipe | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 남자 슬로프스타일 | Freestyle Men's Slopestyle | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 남자 빅에어 | Freestyle Men's Big Air | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 여자 모굴 | Freestyle Women's Moguls | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 여자 듀얼 모굴 | Freestyle Women's Dual Moguls | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 여자 에어리얼 | Freestyle Women's Aerials | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 여자 스키크로스 | Freestyle Women's Ski Cross | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 여자 하프파이프 | Freestyle Women's Halfpipe | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 여자 슬로프스타일 | Freestyle Women's Slopestyle | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 여자 빅에어 | Freestyle Women's Big Air | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+      - 프리스타일 혼성 단체 에어리얼 | Freestyle Mixed Team Aerials | 2026 밀라노·코르티나 동계 올림픽 프리스타일 스키 메달 종목 @w_snow
+    + 노르딕 복합 | Nordic Combined | 스키점프와 크로스컨트리를 함께 겨룬다(남자만) @w_snow
+      - 노르딕 복합 남자 개인 노멀힐 | Nordic Combined Men's Individual Normal Hill | 2026 밀라노·코르티나 동계 올림픽 노르딕 복합 메달 종목 @w_snow
+      - 노르딕 복합 남자 개인 라지힐 | Nordic Combined Men's Individual Large Hill | 2026 밀라노·코르티나 동계 올림픽 노르딕 복합 메달 종목 @w_snow
+      - 노르딕 복합 남자 팀 스프린트 라지힐 | Nordic Combined Men's Team Sprint Large Hill | 2026 밀라노·코르티나 동계 올림픽 노르딕 복합 메달 종목 @w_snow
+    + 스키점프 | Ski Jumping | 도약대에서 날아 거리와 자세를 겨룬다 @w_snow
+      - 스키점프 남자 노멀힐 | Ski Jumping Men's Normal Hill | 2026 밀라노·코르티나 동계 올림픽 스키점프 메달 종목 @w_snow
+      - 스키점프 남자 라지힐 | Ski Jumping Men's Large Hill | 2026 밀라노·코르티나 동계 올림픽 스키점프 메달 종목 @w_snow
+      - 스키점프 여자 노멀힐 | Ski Jumping Women's Normal Hill | 2026 밀라노·코르티나 동계 올림픽 스키점프 메달 종목 @w_snow
+      - 스키점프 여자 라지힐 | Ski Jumping Women's Large Hill | 2026 밀라노·코르티나 동계 올림픽 스키점프 메달 종목 @w_snow
+      - 스키점프 남자 슈퍼팀 | Ski Jumping Men's Super Team | 2026 밀라노·코르티나 동계 올림픽 스키점프 메달 종목 @w_snow
+      - 스키점프 혼성 단체 | Ski Jumping Mixed Team | 2026 밀라노·코르티나 동계 올림픽 스키점프 메달 종목 @w_snow
+    + 스노보드 | Snowboard | 보드 하나로 속도와 기술을 겨룬다 @w_snow
+      - 스노보드 남자 평행 대회전 | Snowboard Men's Parallel Giant Slalom | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 남자 스노보드크로스 | Snowboard Men's Snowboard Cross | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 남자 하프파이프 | Snowboard Men's Halfpipe | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 남자 슬로프스타일 | Snowboard Men's Slopestyle | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 남자 빅에어 | Snowboard Men's Big Air | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 여자 평행 대회전 | Snowboard Women's Parallel Giant Slalom | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 여자 스노보드크로스 | Snowboard Women's Snowboard Cross | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 여자 하프파이프 | Snowboard Women's Halfpipe | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 여자 슬로프스타일 | Snowboard Women's Slopestyle | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 여자 빅에어 | Snowboard Women's Big Air | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+      - 스노보드 혼성 단체 스노보드크로스 | Snowboard Mixed Team Snowboard Cross | 2026 밀라노·코르티나 동계 올림픽 스노보드 메달 종목 @w_snow
+  + 산악스키 | Ski Mountaineering | 스키를 신고 산을 오르내리는 경기, 2026년 첫 정식 종목 @w_snow
+    - 산악스키 남자 스프린트 | Ski Mountaineering Men's Sprint | 2026 밀라노·코르티나 동계 올림픽 산악스키 메달 종목 @w_snow
+    - 산악스키 여자 스프린트 | Ski Mountaineering Women's Sprint | 2026 밀라노·코르티나 동계 올림픽 산악스키 메달 종목 @w_snow
+    - 산악스키 혼성 계주 | Ski Mountaineering Mixed Relay | 2026 밀라노·코르티나 동계 올림픽 산악스키 메달 종목 @w_snow

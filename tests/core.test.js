@@ -162,7 +162,7 @@ test('v0.3: 계통수 노드는 같은 크기이고 서로 겹치지 않는다 (
   const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
   const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
   assert.ok(big.normalCount > 3800 && big.groups.every((g) => g.cards.length <= 20));
-  const more = ['space', 'world', 'dinosaurs'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
+  const more = ['space', 'world', 'dinosaurs', 'elements', 'winter', 'summer'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
   for (const L of [prepareLineage(base), big, ...more]) {
     const { pos } = worldLayout(L);
     const corners = (p) => {
@@ -187,7 +187,7 @@ test('v0.5: 연결선의 호는 짧은 쪽으로 돌고, 같은 단계의 다른
   const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
   const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
   const TAU = Math.PI * 2, mod = (a) => ((a % TAU) + TAU) % TAU;
-  const more = ['space', 'world', 'dinosaurs'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
+  const more = ['space', 'world', 'dinosaurs', 'elements', 'winter', 'summer'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
   for (const L of [prepareLineage(base), big, ...more]) {
     const lay = worldLayout(L);
     const { arcs } = edgePath(L, lay);
@@ -215,7 +215,7 @@ test('v0.6: 부모 그룹은 자식 그룹 배치의 가운데에 있고, 자식
   const { makeBigTest } = await import('../js/core/synthetic.js');
   const base = JSON.parse(readFileSync(new URL('../data/livestock.json', import.meta.url)));
   const big = prepareLineage(makeBigTest(JSON.parse(JSON.stringify(base))));
-  const more = ['space', 'world', 'dinosaurs'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
+  const more = ['space', 'world', 'dinosaurs', 'elements', 'winter', 'summer'].map((id) => prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)))));
   for (const L of [prepareLineage(base), big, ...more]) {
     const ang = angles(L);
     for (const g of L.groups) {
@@ -364,4 +364,20 @@ test('v0.12: 작은 계통 컴플리트는 조각 20개, 큰 계통 전체 컴�
     assert.equal(r.gold, kind === 'large' ? 1 : 0);
     assert.equal(r.pieces, L.groups.length + (kind === 'small' ? 20 : 0));
   }
+});
+
+test('v0.13: 작은 계통(원소·동계·하계)과 큰 계통 크기, 그룹 20장 이하, 카드 키 유일', () => {
+  const idx = JSON.parse(readFileSync(new URL('../data/lineages.json', import.meta.url))).lineages;
+  for (const m of idx) {
+    const L = prepareLineage(JSON.parse(readFileSync(new URL(`../data/${m.id}.json`, import.meta.url))));
+    const n = L.cards.length;
+    if (L.size === 'small') { assert.ok(n >= 100 && n <= 500, `${m.id} ${n}`); assert.equal(L.starts.length, 0); }
+    else assert.ok(n >= 1000 && n <= 5000, `${m.id} ${n}`);
+    for (const g of L.groups) assert.ok(g.cards.length <= 20, `${m.id}/${g.n} ${g.cards.length}`);
+    assert.equal(new Set(L.cards.map((c) => c.k)).size, n, `${m.id} 키`);
+  }
+  const small = idx.filter((m) => m.size === 'small').map((m) => m.id).sort();
+  assert.deepEqual(small, ['elements', 'summer', 'winter']);
+  const W = idx.find((m) => m.id === 'winter'), S = idx.find((m) => m.id === 'summer'), E = idx.find((m) => m.id === 'elements');
+  assert.equal(W.normal, 116); assert.equal(S.normal, 329); assert.equal(E.normal, 118);
 });

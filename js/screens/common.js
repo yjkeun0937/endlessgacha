@@ -30,7 +30,7 @@ function sortIds(app, ids, sort) {
 // which: 'pull' | 'book' (두 화면의 정렬은 따로 기억된다)
 export function lineageList(app, which, { onSelect, footer }) {
   const panel = h('div', { class: 'leftpanel' });
-  const list = h('div', { class: `linlist ${which}` });
+  const list = h('div', { class: 'linlist book' });
   const sort = app.save.sort[which];
   const selBy = h('select', { 'aria-label': '정렬 기준' }, SORTS.map(([v, t]) => h('option', { value: v, selected: sort.by === v }, t)));
   const selDir = h('select', { 'aria-label': '정렬 방향' }, h('option', { value: 'asc', selected: sort.dir === 'asc' }, '오름차순'), h('option', { value: 'desc', selected: sort.dir === 'desc' }, '내림차순'));
@@ -47,23 +47,15 @@ export function lineageList(app, which, { onSelect, footer }) {
       const s = lineageStats(L, st);
       const cls = `linbtn${s.allComplete ? ' gold' : ''}${app.save.selected === id ? ' sel' : ''}`;
       const pick = () => { app.save.selected = id; app.persist(); refresh(); onSelect(id); };
-      let b;
-      if (which === 'book') {
-        // 도감: 다이아는 오른쪽 위, 오른쪽 아래에는 그룹·카드 수.
-        // 모은 다이아로 모든 카드를 5성으로 만들 수 있으면 다이아가 반짝이고 ‘모든 카드 5성 돌파 가능’이 깜빡인다
-        const can = allTo5(L, st).possible;
-        b = h('button', { class: `${cls} book${can ? ' can5' : ''}`, onclick: pick },
-          can ? h('div', { class: 'can5tag' }, '모든 카드 5성 돌파 가능') : null,
-          h('div', { class: 'top' }, h('div', { class: 'nm' }, L.name),
-            h('span', { class: `dia num${can ? ' blink' : ''}` }, icons.gem(16), n(st.dia))),
-          h('div', { class: 'row' }, avgStars(s.avg, 16),
-            h('span', { class: 'cnt num' }, `${app.phase(id) === 'start' ? '시작 · ' : ''}그룹 ${n(L.groups.length)} / 카드 ${n(L.cards.length)}`)));
-      } else {
-        b = h('button', { class: cls, onclick: pick },
-          h('div', { class: 'nm' }, L.name),
-          h('div', { class: 'row' }, avgStars(s.avg, 16),
-            h('span', { class: 'dia num' }, icons.gem(16), n(st.dia))));
-      }
+      // 뽑기·도감 같은 모습(v0.13): 다이아는 오른쪽 위, 오른쪽 아래에는 그룹·카드 수.
+      // 모은 다이아로 모든 카드를 5성으로 만들 수 있으면 다이아가 반짝이고 ‘모든 카드 5성 돌파 가능’이 깜빡인다
+      const can = allTo5(L, st).possible;
+      const b = h('button', { class: `${cls} book${can ? ' can5' : ''}`, onclick: pick },
+        can ? h('div', { class: 'can5tag' }, '모든 카드 5성 돌파 가능') : null,
+        h('div', { class: 'top' }, h('div', { class: 'nm' }, L.name),
+          h('span', { class: `dia num${can ? ' blink' : ''}` }, icons.gem(16), n(st.dia))),
+        h('div', { class: 'row' }, avgStars(s.avg, 16),
+          h('span', { class: 'cnt num' }, `${app.phase(id) === 'start' ? '시작 · ' : ''}그룹 ${n(L.groups.length)} / 카드 ${n(L.cards.length)}`)));
       list.append(b);
     }
   }

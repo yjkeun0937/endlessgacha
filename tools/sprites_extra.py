@@ -795,3 +795,7 @@ EXTRA.update({
     "mosasaur": draw_mosasaur, "mosasauroid": draw_mosasauroid, "nothosaur": draw_nothosaur,
     "placodont": draw_placodont, "croc": draw_croc,
 })
+
+# v0.12: 별자리·반려동물·원소·올림픽 종목
+from sprites_v12 import V12  # noqa: E402
+EXTRA.update(V12)

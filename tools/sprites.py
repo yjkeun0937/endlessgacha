@@ -631,6 +631,7 @@ DRAW = {
     "rodent": draw_rodent, "ferret": draw_ferret, "chicken": draw_chicken, "duck": draw_duck,
     "goose": draw_goose, "turkey": draw_turkey, "quail": draw_quail, "pigeon": draw_pigeon,
     "fish": draw_fish, "bee": draw_bee, "silkworm": draw_silkworm,
+    "tropfish": draw_fish,  # v0.12 열대어·해수어도 같은 물고기 그림
 }
 from sprites_extra import EXTRA  # noqa: E402  v0.6: 우주·세계 지리·공룡
 DRAW.update(EXTRA)

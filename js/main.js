@@ -1,7 +1,7 @@
 // 무한뽑기 시작점
 import { VERSION, COIN_MAX } from './core/rules.js';
 import { coinNow, formatPrecise, formatWhole, formatMax, msToNextTick } from './core/coins.js';
-import { prepareLineage, startLineage, lineagePhase } from './core/game.js';
+import { prepareLineage, startLineage, lineagePhase, connTarget } from './core/game.js';
 import { makeBigTest, BIG_TEST_ID } from './core/synthetic.js';
 import { loadSave, writeSave, linStateFrom, linStateTo, SAVE_KEY } from './core/save.js';
 import { setupStage } from './ui/stage.js';
@@ -80,7 +80,15 @@ app.activate = (id) => {
   const ph = app.phase(id);
   const L = ph === 'start' ? startLineage(full, app.save.starts[id].si) : full;
   app.lineages.set(id, L);
-  app.states.set(id, linStateFrom(L, app.save.lin[id]));
+  const st = linStateFrom(L, app.save.lin[id]);
+  // 계통 구조가 바뀌어 새로 생긴 연결 카드(그룹)는 이미 모은 카드에 맞춰 성급을 채운다 (깊은 그룹부터)
+  const order = L.groups.map((g, gi) => gi).filter((gi) => gi > 0).sort((a, b) => L.groups[b].depth - L.groups[a].depth);
+  for (const gi of order) {
+    const cc = L.groups[gi].conn;
+    const t = connTarget(L, st, gi);
+    if (t > st.stars[cc]) { st.stars[cc] = t; st.shards[cc] = 0; }
+  }
+  app.states.set(id, st);
 };
 app.chooseStart = (id, si) => {
   app.save.starts[id] = { si, full: false };

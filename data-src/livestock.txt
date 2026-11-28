@@ -19,15 +19,15 @@
 @id livestock
 @name 가축 동물
 @en Domestic Animals
-@desc 사람이 길들여 함께 살아온 동물들. 개는 FCI 그룹과 섹션, 그 밖의 가축은 품종 무리로 나눴다.
+@desc 사람이 길들여 함께 살아온 동물과 집에서 기르는 반려동물. 개는 FCI 그룹과 섹션, 그 밖의 가축은 품종 무리, 반려동물은 동물 무리로 나눴다.
 @order 1
 @style livestock
 @flavor 늑대가 개가 되고, 들소가 소가 되기까지 만 년. 그동안 사람은 동물을 고르고, 동물은 사람을 골랐다.
-@book 한가운데 ‘가축 동물’에서 개·고양이·말·소처럼 동물마다 가지가 뻗고, 바깥으로 갈수록 작은 품종 무리가 된다. 개는 FCI 1~10그룹 순서를 따랐고, 그 밖의 가축은 쓰임새나 산지로 묶었다. 한 무리의 카드를 모두 모으면 한 칸 안쪽에 있는 그 무리의 연결 카드가 채워진다.
+@book 한가운데 ‘가축 동물’에서 개·고양이·말·소처럼 동물마다 가지가 뻗고, 바깥으로 갈수록 작은 품종 무리가 된다. 개는 FCI 1~10그룹 순서를 따랐고, 그 밖의 가축은 쓰임새나 산지로, 반려동물은 포유류·물고기·새·파충류·양서류·무척추동물로 묶었다. 한 무리의 카드를 모두 모으면 한 칸 안쪽에 있는 그 무리의 연결 카드가 채워진다.
 @size large
 @start 개 | FCI 10그룹으로 나눈 개 품종 | 개
-@start 농장 가축 | 말·소·돼지·양·염소와 그 밖의 가축 | 말, 소, 돼지, 양, 염소, 그 밖의 가축
-@start 작은 가축 | 고양이와 토끼, 닭·오리·거위 같은 가금 | 고양이, 토끼, 닭, 오리·거위, 그 밖의 가금
+@start 농장 가축 | 말·소·돼지·양·염소, 닭·오리·거위와 그 밖의 가축 | 말, 소, 돼지, 양, 염소, 닭, 오리·거위, 그 밖의 가금, 그 밖의 가축
+@start 고양이·반려동물 | 고양이와 토끼, 햄스터·앵무새·관상어·파충류 같은 반려동물 | 고양이, 토끼, 반려동물
 
 + 가축 동물 | Domestic Animals | 사람이 길들인 동물 전체 @dog
   + 개 | Dog | 늑대에서 가축화된 가장 오래된 가축 @dog
@@ -857,7 +857,7 @@
       - 체커드 자이언트 | Checkered Giant | 독일·프랑스
       - 브리티시 자이언트 | British Giant | 영국
       - 베베렌 | Beveren | 벨기에
-  + 그 밖의 가축 | Other Domestic Animals | 낙타·순록·곤충·작은 반려동물·물고기 @camel
+  + 그 밖의 가축 | Other Domestic Animals | 낙타·순록·꿀벌·누에 @camel
     - 단봉낙타 | Dromedary | 아라비아반도
     - 쌍봉낙타 | Bactrian Camel | 중앙아시아
     - 라마 | Llama | 안데스산맥 @llama
@@ -866,34 +866,189 @@
     - 서양 꿀벌 | Western Honey Bee | 유럽·아프리카 @bee
     - 동양 꿀벌 | Asian Honey Bee | 아시아 @bee
     - 누에 | Domestic Silkmoth | 중국 @silkworm
-    + 작은 반려동물 | Small Pets | 집에서 기르는 작은 포유류 @rodent
-      - 골든 햄스터 | Golden Hamster | 시리아
-      - 정글리안 햄스터 | Djungarian Hamster | 중앙아시아
-      - 캠벨 햄스터 | Campbell's Dwarf Hamster | 몽골
-      - 로보로브스키 햄스터 | Roborovski Hamster | 중앙아시아
-      - 차이니즈 햄스터 | Chinese Hamster | 중국
-      - 아메리칸 기니피그 | American Guinea Pig | 남아메리카
-      - 아비시니안 기니피그 | Abyssinian Guinea Pig | 남아메리카
-      - 페루비안 기니피그 | Peruvian Guinea Pig | 남아메리카
-      - 스키니 기니피그 | Skinny Pig | 캐나다
-      - 친칠라 | Chinchilla | 안데스산맥
-      - 데구 | Degu | 칠레
-      - 팬시 래트 | Fancy Rat | 영국
-      - 팬시 마우스 | Fancy Mouse | 유럽
-      - 저빌 | Mongolian Gerbil | 몽골
-      - 페럿 | Ferret | 유럽 @ferret
-    + 금붕어·비단잉어 | Goldfish and Koi | 붕어와 잉어에서 개량한 관상어 @fish
-      - 와킨 | Wakin | 일본
-      - 코멧 | Comet | 미국
-      - 샤부킨 | Shubunkin | 일본
-      - 오란다 | Oranda | 중국
-      - 난주 | Ranchu | 일본
-      - 류킨 | Ryukin | 일본
-      - 출목금 | Telescope Eye | 중국
-      - 수포안 | Bubble Eye | 중국
-      - 정천안 | Celestial Eye | 중국
-      - 진주린 | Pearlscale | 중국
-      - 고하쿠 | Kohaku Koi | 일본
-      - 다이쇼 산쇼쿠 | Taisho Sanshoku Koi | 일본
-      - 쇼와 산쇼쿠 | Showa Sanshoku Koi | 일본
-      - 우쓰리모노 | Utsurimono Koi | 일본
+  # v0.12: 반려동물. 예전 ‘그 밖의 가축’ 안의 작은 반려동물·금붕어·비단잉어를 옮기고, 집에서 기르는 새·파충류·양서류·물고기·무척추동물을 더했다.
+  # 가축화된 품종이 아니라 야생 종을 기르는 경우가 많아 카드 단위는 대개 종(일부는 품종)이다.
+  + 반려동물 | Pets | 개·고양이 밖에 집에서 기르는 작은 동물 @rodent
+    + 작은 포유류 | Small Mammals | 집에서 기르는 작은 포유류 @rodent
+      + 햄스터·쥐 무리 | Hamsters and Mice | 쥐 무리의 작은 반려동물 @rodent
+        - 골든 햄스터 | Golden Hamster | 시리아
+        - 정글리안 햄스터 | Djungarian Hamster | 중앙아시아
+        - 캠벨 햄스터 | Campbell's Dwarf Hamster | 몽골
+        - 로보로브스키 햄스터 | Roborovski Hamster | 중앙아시아
+        - 차이니즈 햄스터 | Chinese Hamster | 중국
+        - 팬시 래트 | Fancy Rat | 영국
+        - 팬시 마우스 | Fancy Mouse | 유럽
+        - 저빌 | Mongolian Gerbil | 몽골
+        - 데구 | Degu | 칠레
+        - 시베리아 다람쥐 | Siberian Chipmunk | 동북아시아
+        - 프레리도그 | Black-tailed Prairie Dog | 북아메리카
+      + 그 밖의 작은 포유류 | Other Small Mammals | 기니피그·친칠라·페럿·고슴도치 등 @rodent
+        - 아메리칸 기니피그 | American Guinea Pig | 남아메리카
+        - 아비시니안 기니피그 | Abyssinian Guinea Pig | 남아메리카
+        - 페루비안 기니피그 | Peruvian Guinea Pig | 남아메리카
+        - 스키니 기니피그 | Skinny Pig | 캐나다
+        - 텍셀 기니피그 | Texel Guinea Pig | 영국
+        - 실키 기니피그 | Silkie Guinea Pig | 영국
+        - 친칠라 | Chinchilla | 안데스산맥
+        - 페럿 | Ferret | 유럽 @ferret
+        - 아프리카 피그미 고슴도치 | African Pygmy Hedgehog | 아프리카
+        - 슈가글라이더 | Sugar Glider | 오스트레일리아·뉴기니
+    + 관상어 | Aquarium Fish | 수조에서 기르는 물고기 @fish
+      + 금붕어 | Goldfish | 붕어에서 개량한 관상어 @fish
+        - 와킨 | Wakin | 일본
+        - 코멧 | Comet | 미국
+        - 샤부킨 | Shubunkin | 일본
+        - 오란다 | Oranda | 중국
+        - 난주 | Ranchu | 일본
+        - 류킨 | Ryukin | 일본
+        - 출목금 | Telescope Eye | 중국
+        - 수포안 | Bubble Eye | 중국
+        - 정천안 | Celestial Eye | 중국
+        - 진주린 | Pearlscale | 중국
+        - 블랙무어 | Black Moor | 중국
+        - 라이언헤드 금붕어 | Lionhead Goldfish | 중국
+        - 단정 | Tancho Goldfish | 중국
+        - 지키닌 | Jikin | 일본
+      + 비단잉어 | Koi | 잉어에서 개량한 관상어 @fish
+        - 고하쿠 | Kohaku Koi | 일본
+        - 다이쇼 산쇼쿠 | Taisho Sanshoku Koi | 일본
+        - 쇼와 산쇼쿠 | Showa Sanshoku Koi | 일본
+        - 우쓰리모노 | Utsurimono Koi | 일본
+        - 아사기 | Asagi Koi | 일본
+        - 슈스이 | Shusui Koi | 일본
+        - 벳코 | Bekko Koi | 일본
+        - 고로모 | Goromo Koi | 일본
+        - 오곤 | Ogon Koi | 일본
+        - 긴린 | Ginrin Koi | 일본
+        - 단초 | Tancho Koi | 일본
+      + 난태생 송사리 무리 | Livebearers | 새끼를 낳는 작은 열대어 @tropfish
+        - 구피 | Guppy | 남아메리카 북부
+        - 엔들러 구피 | Endler's Livebearer | 베네수엘라
+        - 플래티 | Southern Platyfish | 중앙아메리카
+        - 소드테일 | Green Swordtail | 중앙아메리카
+        - 몰리 | Sailfin Molly | 북아메리카·중앙아메리카
+      + 카라신·잉어과 열대어 | Characins and Cyprinids | 무리 지어 헤엄치는 작은 열대어 @tropfish
+        - 네온테트라 | Neon Tetra | 아마존강
+        - 카디널테트라 | Cardinal Tetra | 아마존강
+        - 블랙테트라 | Black Skirt Tetra | 남아메리카
+        - 제브라다니오 | Zebra Danio | 남아시아
+        - 체리바브 | Cherry Barb | 스리랑카
+        - 수마트라 | Tiger Barb | 동남아시아
+        - 하레퀸 라스보라 | Harlequin Rasbora | 동남아시아
+        - 화이트 클라우드 | White Cloud Mountain Minnow | 중국
+      + 시클리드 | Cichlids | 생김새와 행동이 다양한 열대어 @tropfish
+        - 엔젤피시 | Freshwater Angelfish | 아마존강
+        - 디스커스 | Discus | 아마존강
+        - 오스카 | Oscar | 아마존강
+        - 플라워혼 | Flowerhorn Cichlid | 말레이시아(개량종)
+        - 람시클리드 | Ram Cichlid | 남아메리카
+        - 아피스토그라마 | Cockatoo Dwarf Cichlid | 남아메리카
+        - 말라위 시클리드 | Malawi Mbuna | 말라위호
+      + 그 밖의 열대어 | Other Tropical Fish | 베타·구라미·메기 무리 등 @tropfish
+        - 베타 | Betta | 타이
+        - 진주 구라미 | Pearl Gourami | 동남아시아
+        - 키싱 구라미 | Kissing Gourami | 동남아시아
+        - 코리도라스 | Bronze Corydoras | 남아메리카
+        - 플레코 | Bristlenose Pleco | 남아메리카
+        - 크라운 로치 | Clown Loach | 인도네시아
+        - 아시아 아로와나 | Asian Arowana | 동남아시아
+        - 난쟁이복어 | Pea Puffer | 인도
+      + 해수 관상어 | Marine Aquarium Fish | 바닷물 수조에서 기르는 물고기 @tropfish
+        - 흰동가리 | Ocellaris Clownfish | 인도·태평양
+        - 블루탱 | Blue Tang | 인도·태평양
+        - 옐로탱 | Yellow Tang | 하와이
+        - 만다린피시 | Mandarinfish | 서태평양
+        - 엠퍼러 엔젤피시 | Emperor Angelfish | 인도·태평양
+        - 쏠배감펭 | Red Lionfish | 인도·태평양
+        - 해마 | Lined Seahorse | 대서양
+        - 블루 데빌 담셀 | Blue Devil Damselfish | 서태평양
+        - 로열 그라마 | Royal Gramma | 카리브해
+        - 노랑거북복 | Yellow Boxfish | 인도·태평양
+    + 반려 조류 | Pet Birds | 새장에서 기르는 새 @parrot
+      + 앵무새 | Parrots | 사람 말을 흉내 내기도 하는 영리한 새 @parrot
+        - 사랑앵무 | Budgerigar | 오스트레일리아
+        - 왕관앵무 | Cockatiel | 오스트레일리아
+        - 모란앵무 | Rosy-faced Lovebird | 아프리카 남서부
+        - 썬코뉴어 | Sun Conure | 남아메리카
+        - 그린칙코뉴어 | Green-cheeked Conure | 남아메리카
+        - 퀘이커 | Monk Parakeet | 남아메리카
+        - 인디안 링넥 | Rose-ringed Parakeet | 인도·아프리카
+        - 퍼시픽 앵무 | Pacific Parrotlet | 남아메리카
+        - 카이큐 | Black-headed Caique | 남아메리카
+        - 회색앵무 | Grey Parrot | 중앙아프리카
+        - 청금강앵무 | Blue-and-yellow Macaw | 남아메리카
+        - 유황앵무 | Sulphur-crested Cockatoo | 오스트레일리아
+        - 아마존앵무 | Blue-fronted Amazon | 남아메리카
+        - 뉴기니아앵무 | Eclectus Parrot | 뉴기니
+        - 오색청해앵무 | Rainbow Lorikeet | 오스트레일리아
+      + 핀치·그 밖의 새 | Finches and Other Birds | 노래하거나 무리 지어 사는 작은 새 @finch
+        - 카나리아 | Canary | 카나리아 제도
+        - 문조 | Java Sparrow | 인도네시아
+        - 금화조 | Zebra Finch | 오스트레일리아
+        - 십자매 | Society Finch | 동아시아(개량종)
+        - 고울드핀치 | Gouldian Finch | 오스트레일리아
+        - 구관조 | Common Hill Myna | 남아시아·동남아시아
+    + 반려 파충류 | Pet Reptiles | 사육장에서 기르는 파충류 @lizard
+      + 도마뱀 | Lizards | 반려 도마뱀 @lizard
+        - 레오파드게코 | Leopard Gecko | 남아시아
+        - 크레스티드게코 | Crested Gecko | 뉴칼레도니아
+        - 가고일게코 | Gargoyle Gecko | 뉴칼레도니아
+        - 토케이게코 | Tokay Gecko | 동남아시아
+        - 펫테일게코 | African Fat-tailed Gecko | 서아프리카
+        - 비어디드래곤 | Central Bearded Dragon | 오스트레일리아
+        - 그린이구아나 | Green Iguana | 중남아메리카
+        - 블루텅스킨크 | Blue-tongued Skink | 오스트레일리아
+        - 사바나모니터 | Savannah Monitor | 아프리카
+        - 아르헨티나 테구 | Argentine Black and White Tegu | 남아메리카
+        - 베일드카멜레온 | Veiled Chameleon | 아라비아반도
+        - 팬서카멜레온 | Panther Chameleon | 마다가스카르
+        - 유로마스틱스 | Ornate Spiny-tailed Lizard | 북아프리카
+        - 차이니즈 워터드래곤 | Chinese Water Dragon | 동남아시아
+        - 그린아놀 | Green Anole | 북아메리카
+        - 그린 바실리스크 | Plumed Basilisk | 중앙아메리카
+      + 뱀 | Snakes | 반려 뱀 @snake
+        - 볼파이톤 | Ball Python | 서아프리카
+        - 콘스네이크 | Corn Snake | 북아메리카
+        - 캘리포니아 킹스네이크 | California Kingsnake | 북아메리카
+        - 밀크스네이크 | Milk Snake | 아메리카
+        - 웨스턴 호그노즈 | Western Hognose Snake | 북아메리카
+        - 레드테일 보아 | Boa Constrictor | 중남아메리카
+        - 그린트리파이톤 | Green Tree Python | 뉴기니·오스트레일리아
+        - 로지보아 | Rosy Boa | 북아메리카
+        - 가터스네이크 | Common Garter Snake | 북아메리카
+      + 거북 | Turtles and Tortoises | 반려 거북 @turtle
+        - 붉은귀거북 | Red-eared Slider | 북아메리카
+        - 사향거북 | Common Musk Turtle | 북아메리카
+        - 돼지코거북 | Pig-nosed Turtle | 뉴기니·오스트레일리아
+        - 다이아몬드백 테라핀 | Diamondback Terrapin | 북아메리카
+        - 설카타 육지거북 | Sulcata Tortoise | 아프리카 사헬
+        - 헤르만 육지거북 | Hermann's Tortoise | 남유럽
+        - 러시아 육지거북 | Russian Tortoise | 중앙아시아
+        - 레오파드 육지거북 | Leopard Tortoise | 아프리카
+        - 붉은다리거북 | Red-footed Tortoise | 남아메리카
+        - 늑대거북 | Common Snapping Turtle | 북아메리카
+    + 반려 양서류 | Pet Amphibians | 물과 뭍을 오가는 개구리·도롱뇽 무리 @frog
+      - 우파루파 | Axolotl | 멕시코 @newt
+      - 뿔개구리 | Argentine Horned Frog | 남아메리카
+      - 화이트 청개구리 | White's Tree Frog | 오스트레일리아
+      - 빨간눈청개구리 | Red-eyed Tree Frog | 중앙아메리카
+      - 청독화살개구리 | Blue Poison Dart Frog | 수리남
+      - 노랑띠독화살개구리 | Yellow-banded Poison Dart Frog | 베네수엘라
+      - 무당개구리 | Oriental Fire-bellied Toad | 동아시아
+      - 토마토개구리 | Tomato Frog | 마다가스카르
+      - 아프리카발톱개구리 | African Clawed Frog | 아프리카
+      - 아마존 밀크프로그 | Amazon Milk Frog | 아마존강
+      - 붉은배영원 | Japanese Fire-bellied Newt | 일본 @newt
+      - 타이거 샐러맨더 | Tiger Salamander | 북아메리카 @newt
+      - 불도롱뇽 | Fire Salamander | 유럽 @newt
+    + 반려 무척추동물 | Pet Invertebrates | 곤충·거미·새우·달팽이 @bug
+      - 장수풍뎅이 | Japanese Rhinoceros Beetle | 동아시아
+      - 넓적사슴벌레 | Giant Stag Beetle | 동아시아
+      - 헤라클레스장수풍뎅이 | Hercules Beetle | 중남아메리카
+      - 칠레 로즈 타란툴라 | Chilean Rose Tarantula | 칠레
+      - 멕시칸 레드니 타란툴라 | Mexican Red-knee Tarantula | 멕시코
+      - 황제전갈 | Emperor Scorpion | 서아프리카
+      - 육지소라게 | Caribbean Hermit Crab | 카리브해
+      - 체리새우 | Cherry Shrimp | 타이완(개량종)
+      - 야마토새우 | Amano Shrimp | 일본
+      - 사과우렁이 | Apple Snail | 남아메리카
