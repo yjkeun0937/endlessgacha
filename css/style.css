@@ -366,3 +366,4 @@ button { font-family: inherit; color: inherit; }
 .infobox .ttl { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .infobox .achv { font-size: 17px; font-weight: 800; padding: 3px 10px; border-radius: 8px; border: 2px solid var(--c-line); background: var(--c-tint); color: var(--c-line); }
 .devrow input.vol { width: 340px; height: 30px; accent-color: var(--accent); cursor: pointer; }
+.devrow select.theme-sel { min-width: 280px; }

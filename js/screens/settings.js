@@ -6,8 +6,8 @@ import { rollDraws, resolvePull, newLinState, lineageStats } from '../core/game.
 import { SAVE_KEY } from '../core/save.js';
 import { setSoundEnabled, sfxFull } from '../ui/fx.js';
 import { setVolumes } from '../audio/mixer.js';
-import { setBgmEnabled, setBgmOverride, bgmOverride, bgmNow } from '../audio/bgm.js';
-import { BARS } from '../core/music.js';
+import { setBgmEnabled, setBgmOverride, bgmOverride, bgmNow, setBgmTheme } from '../audio/bgm.js';
+import { BARS, THEMES, DEFAULT_THEME } from '../core/music.js';
 
 export function settingsScreen(app, root) {
   const page = h('div', { class: 'page' });
@@ -49,15 +49,20 @@ export function settingsScreen(app, root) {
     };
     const bgmRow = volRow('배경음악', 'bgm', 'bgmVol', (x) => setBgmEnabled(x));
     const sfxRow = volRow('효과음', 'sfx', 'sfxVol', (x) => setSoundEnabled(x), () => sfxFull());
+    // v0.11: 배경 음악 테마 — 고르면 모든 화면의 곡이 바뀐다
+    const themeSel = h('select', { class: 'theme-sel' }, THEMES.map((t) => h('option', { value: t.id, selected: (au.theme || DEFAULT_THEME) === t.id }, t.title)));
+    themeSel.addEventListener('change', () => { au.theme = themeSel.value; app.persist(); setBgmTheme(au.theme); showPos(); });
+    const themeRow = row('배경 음악 테마', themeSel);
     // 개발 도구: 곡 골라 듣기
     const trackSel = h('select', {}, [['', '화면에 따름'], ['title', '1 시작 화면'], ['pull', '2 뽑기 화면'], ['draw', '3 뽑기 연출'], ['book', '4 도감']]
       .map(([v, t]) => h('option', { value: v, selected: (bgmOverride() || '') === v }, t)));
     trackSel.addEventListener('change', () => { setBgmOverride(trackSel.value || null); });
     const trackPos = h('span', { class: 'num', style: { color: '#6A6A66' } });
     const NAMES = { title: '1 시작', pull: '2 뽑기', draw: '3 연출', book: '4 도감' };
+    const themeTitle = (id) => (THEMES.find((t) => t.id === id) || {}).title || id;
     const showPos = () => {
       const p = bgmNow();
-      trackPos.textContent = !sv.audio.bgm ? '배경음악 꺼짐' : p ? `지금: ${NAMES[p.track]} · ${p.bar + 1}/${BARS}마디 · ${p.pass + 1}번째 반복` : '화면을 한 번 누르면 시작합니다';
+      trackPos.textContent = !sv.audio.bgm ? '배경음악 꺼짐' : p ? `지금: ${themeTitle(p.theme)} ${NAMES[p.track]} · ${p.bar + 1}/${BARS}마디 · ${p.pass + 1}번째 반복` : '화면을 한 번 누르면 시작합니다';
     };
     showPos();
     const procView = h('select', {}, [['tree', '계통수 안 (v0.3)'], ['panel', '카드 패널 (v0.2)']].map(([v, t]) => h('option', { value: v, selected: (sv.dev.procView || 'tree') === v }, t)));
@@ -88,6 +93,7 @@ export function settingsScreen(app, root) {
       h('h2', {}, '설정'),
       h('h3', {}, '소리'),
       bgmRow,
+      themeRow,
       sfxRow,
       h('div', { class: 'devbox' },
         h('h2', { style: { marginTop: '14px' } }, '개발용 설정과 도구'),

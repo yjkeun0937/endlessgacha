@@ -1,5 +1,7 @@
-// 배경음악 악보 (v0.10)
-// 네 곡이 같은 16마디 멜로디를 쓴다. 곡마다 빠르기와 함께 연주하는 파트만 다르다.
+// 배경음악 악보 (v0.10, 테마는 v0.11)
+// v0.11부터 테마 6개: 이 파일의 원래 곡(classic, 'First Pull')과 js/core/themes.js의 다섯 곡.
+// 테마마다 화면별 4곡이 있고, 설정에서 테마를 고르면 모든 화면의 곡이 바뀐다.
+// 아래는 원래 곡(classic): 네 곡이 같은 16마디 멜로디를 쓴다. 곡마다 빠르기와 함께 연주하는 파트만 다르다.
 //   title: 시작·설정·CREDIT(이후 업적) — 멜로디 + 화음
 //   pull : 뽑기 화면 — title + 베이스, 빠르게
 //   draw : 뽑기 연출(결과·결과 요약·뽑기 후 처리) — pull + 드럼 (빠르기는 pull과 같아 끊김 없이 이어진다)
@@ -10,13 +12,9 @@ export const STEPS_PER_BAR = 16; // 16분음표 단위
 export const BARS = 16;
 export const KEY = 2; // C로 적고 D장조로 연주 (반음 수)
 
-// 음 이름 → MIDI 번호 (C4 = 60)
-const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-export function midi(name) {
-  const m = /^([A-G])([#b]?)(-?\d)$/.exec(name);
-  if (!m) throw new Error(`음 이름 오류: ${name}`);
-  return 12 * (Number(m[3]) + 1) + PC[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
-}
+import { PC, midi } from './notes.js';
+import { SCORES, scoreBarEvents, trackSpec } from './themes.js';
+export { midi };
 
 // 멜로디: 마디마다 [음, 길이(8분음표 수)]. 'r'은 쉼표. 한 마디 합은 8.
 export const MELODY = [
@@ -212,3 +210,35 @@ function drumBar(bar, pass) {
   }
   return ev;
 }
+
+// ------------------------------------------------------------ 테마 (v0.11)
+export const DEFAULT_THEME = 'classic';
+export const THEMES = [
+  { id: 'classic', title: 'First Pull' },
+  ...SCORES.map((S) => ({ id: S.id, title: S.name })),
+];
+export const THEME_IDS = THEMES.map((t) => t.id);
+const scoreOf = (id) => SCORES.find((S) => S.id === id);
+
+// 테마의 곡 설정: { bpm, steps(마디당 16분음표), swing(0~1), parts(소리 나는 파트) }
+export function themeTrack(theme, track) {
+  const S = scoreOf(theme);
+  if (!S) {
+    const T = TRACKS[track];
+    const parts = [...T.layers];
+    if (T.layers.includes('lead')) parts.push('lead2');
+    return { bpm: T.bpm, steps: STEPS_PER_BAR, swing: 0, parts };
+  }
+  const T = trackSpec(S, track);
+  const parts = ['lead', 'harm'];
+  if (T.dbl) parts.push('dbl');
+  if (T.bass) parts.push('bass');
+  if (T.drums) parts.push('drums');
+  return { bpm: T.bpm, steps: S.steps, swing: S.swing || 0, parts };
+}
+
+export function themeBarEvents(theme, track, bar, pass = 0) {
+  const S = scoreOf(theme);
+  return S ? scoreBarEvents(S, track, bar, pass) : barEvents(track, bar, pass);
+}
+export const themeOk = (id) => THEME_IDS.includes(id);

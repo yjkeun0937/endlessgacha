@@ -79,7 +79,7 @@ async function boot() {
   const au = app.save.audio;
   setSoundEnabled(au.sfx);
   setVolumes({ bgm: au.bgmVol, sfx: au.sfxVol });
-  initBgm(au.bgm);
+  initBgm(au.bgm, au.theme);
   primeAudio();
   const idx = await (await fetch('data/lineages.json', { cache: 'no-cache' })).json();
   const all = await Promise.all(idx.lineages.map(async (m) => (await fetch(`data/${m.id}.json`)).json()));

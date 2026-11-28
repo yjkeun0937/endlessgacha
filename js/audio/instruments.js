@@ -250,11 +250,11 @@ function drums(ctx, dest, ev, t) {
   let stopAt = t + 0.3;
   const out = ctx.createGain();
   const filt = (type, f, q = 0.7) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; };
-  const hit = (src, filter, peak, tau, len) => {
+  const hit = (src, filter, peak, tau, len, atk = 0.002) => {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(peak, t + 0.002);
-    g.gain.setTargetAtTime(0, t + 0.002, tau);
+    g.gain.linearRampToValueAtTime(peak, t + atk);
+    g.gain.setTargetAtTime(0, t + atk, tau);
     if (filter) { src.connect(filter); filter.connect(g); } else src.connect(g);
     g.connect(out);
     src.stop(t + len); nodes.push(src);
@@ -282,6 +282,28 @@ function drums(ctx, dest, ev, t) {
     case 'hat': hit(noiseSrc(ctx, t), filt('highpass', 7500), 0.085 * v, 0.016, 0.12); break;
     case 'open': hit(noiseSrc(ctx, t), filt('highpass', 7000), 0.07 * v, 0.1, 0.6); break;
     case 'crash': hit(noiseSrc(ctx, t), filt('highpass', 4500, 0.5), 0.09 * v, 0.5, 2.6); break;
+    // v0.11 테마용
+    case 'ride': {
+      hit(noiseSrc(ctx, t), filt('bandpass', 5200, 1.2), 0.07 * v, 0.22, 1.4);
+      const o = oscOf(ctx, 'sine', 3400); o.start(t);
+      hit(o, null, 0.018 * v, 0.3, 1.4);
+      break;
+    }
+    case 'brush': hit(noiseSrc(ctx, t), filt('bandpass', 2600, 0.7), 0.16 * v, 0.09, 0.5, 0.012); break;
+    case 'shaker': hit(noiseSrc(ctx, t), filt('bandpass', 7000, 1), 0.06 * v, 0.035, 0.2, 0.006); break;
+    case 'tamb': {
+      hit(noiseSrc(ctx, t), filt('highpass', 7500), 0.08 * v, 0.06, 0.4);
+      hit(noiseSrc(ctx, t), filt('bandpass', 9500, 3), 0.05 * v, 0.1, 0.5);
+      break;
+    }
+    case 'tom': {
+      const o = oscOf(ctx, 'sine', 125);
+      o.frequency.setValueAtTime(125, t);
+      o.frequency.exponentialRampToValueAtTime(85, t + 0.15);
+      o.start(t);
+      hit(o, null, 0.42 * v, 0.12, 0.6);
+      break;
+    }
     default: break;
   }
   const sh = voiceShell(ctx, dest, stopAt, nodes);

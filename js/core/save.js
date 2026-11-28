@@ -24,7 +24,7 @@ export function newSave(nowMs) {
     procSpeed: 1, // 뽑기 후 처리 배속 (1·2·3), 모든 계통 공통
     procAuto: false, // 뽑기 후 처리 자동 진행(▶) 여부, 모든 계통 공통
     procSplit: 1, // v0.8: 뽑기 후 처리 화면 분할(1·2·4), 모든 계통 공통
-    audio: { bgm: true, bgmVol: 0.7, sfx: true, sfxVol: 1 }, // v0.10: 소리 설정 (음량 0~1)
+    audio: { bgm: true, bgmVol: 0.7, sfx: true, sfxVol: 1, theme: 'classic' }, // v0.10: 소리 설정 (음량 0~1), v0.11: 배경 음악 테마
   };
 }
 

@@ -1,10 +1,11 @@
 // 배경음악 (v0.10): 화면에 맞는 곡을 고르고 재생기를 돌린다.
 // 곡은 다음 박에서 바뀐다(js/audio/sequencer.js). 처음에는 첫 입력 뒤 1초 남짓에 걸쳐 커진다.
-import { SCREEN_TRACK, TRACKS } from '../core/music.js';
+import { SCREEN_TRACK, TRACKS, DEFAULT_THEME, themeOk } from '../core/music.js';
 import { Sequencer } from './sequencer.js';
 import { audioCtx, bgmOut, onUnlock } from './mixer.js';
 
 let enabled = true;
+let theme = DEFAULT_THEME; // v0.11: 배경 음악 테마
 let want = 'title';     // 화면이 고른 곡
 let override = null;    // 개발 도구에서 고른 곡 (null이면 화면을 따름)
 let seq = null;
@@ -16,7 +17,7 @@ function start() {
   if (!enabled || seq) return;
   const ctx = audioCtx();
   if (!ctx) return;
-  seq = new Sequencer(ctx, bgmOut(), { seed: (Math.random() * 1e9) | 0 });
+  seq = new Sequencer(ctx, bgmOut(), { seed: (Math.random() * 1e9) | 0, theme });
   seq.start(track(), ctx.currentTime + 0.08);
   timer = setInterval(() => { if (seq) seq.pump(ctx.currentTime, ctx.currentTime + 0.2); }, 25);
   seq.pump(ctx.currentTime, ctx.currentTime + 0.2);
@@ -32,10 +33,19 @@ function stop() {
   timer = null;
 }
 
-export function initBgm(on) {
+export function initBgm(on, themeId = DEFAULT_THEME) {
   enabled = on;
+  theme = themeOk(themeId) ? themeId : DEFAULT_THEME;
   onUnlock(() => start());
 }
+
+// 테마 바꾸기: 지금 곡을 0.5초에 걸쳐 줄이고, 새 테마의 같은 화면 곡을 처음부터 튼다
+export function setBgmTheme(themeId) {
+  if (!themeOk(themeId) || themeId === theme) return;
+  theme = themeId;
+  if (seq) { stop(); start(); }
+}
+export const bgmTheme = () => theme;
 
 export function setBgmEnabled(on) {
   enabled = on;
