@@ -391,7 +391,8 @@ function mountLineage(app, right, id, onDiaChange) {
   return () => { cam.stop(); info.destroy(); };
 }
 
-// 계통 이름 옆 달성 표시: ‘#컴플리트’(카드를 모두 모음) + 성급 표시 하나(평균 3성 이상 / 평균 4성 이상 / 모두 5성)
+// 계통 이름 옆 달성 표시: ‘#컴플리트’(카드를 모두 모음) + 성급 표시 하나(모든 카드 3성 이상 / 4성 이상 / 5성).
+// 모든 카드 = 연결 카드를 포함한 계통의 모든 카드. 못 얻은 카드는 0성으로 센다
 function achievements(L, st) {
   const s = lineageStats(L, st);
   const tag = (text, line, tint) => {
@@ -402,7 +403,9 @@ function achievements(L, st) {
   };
   const out = [];
   if (s.allComplete) out.push(tag('#컴플리트', '#B8901A', '#FBF3D6'));
-  const k = s.all5 ? 5 : s.avg >= 4 ? 4 : s.avg >= 3 ? 3 : 0;
+  let min = 5;
+  for (const x of st.stars) if (x < min) min = x;
+  const k = min >= 5 ? 5 : min >= 4 ? 4 : min >= 3 ? 3 : 0;
   const text = { 5: '#모든 카드 5성 달성!', 4: '#모든 카드 4성 이상', 3: '#모든 카드 3성 이상' }[k];
   if (text) out.push(tag(text, STAR_COLORS[k].line, STAR_COLORS[k].tint));
   return out;
