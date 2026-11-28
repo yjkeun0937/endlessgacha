@@ -11,6 +11,7 @@ import { buildWorld, makeCamera, NODE } from '../ui/world.js';
 import { groupContent } from '../ui/groupview.js';
 import { offsetInStage } from '../ui/tree.js';
 import { topbar, lineageList } from './common.js';
+import { lineageStatsEl } from '../ui/lininfo.js';
 import { lockedWindow } from './open.js';
 
 const LOD_SHOW = 0.28;   // 노드 폭이 화면 폭의 이 비율 이상이면 카드로
@@ -52,7 +53,9 @@ function mountLineage(app, right, id, onDiaChange) {
     ? '한 손가락: 이동 · 두 손가락: 확대·회전 · 그룹을 누르면 그 그룹으로'
     : '왼쪽 끌기: 이동 · 휠/양쪽 버튼 끌기: 확대 · 오른쪽 버튼 끌기: 회전 · 그룹을 누르면 그 그룹으로');
   const ctl = h('div', { class: 'bookctl' });
-  right.append(view, head, hint, ctl, inspectBox);
+  // 왼쪽 위 ‘계통 정보’: 누르면 위에서 상자가 내려오고, 버튼은 상자 바로 아래로 따라 내려간다
+  const info = infoDrop(L, st);
+  right.append(view, head, hint, ctl, inspectBox, info.el);
 
   // ---- 카메라와 보이는 노드만 카드로 바꾸기
   const cache = new Map();      // gi → groupContent (최근 사용 순)
@@ -302,6 +305,7 @@ function mountLineage(app, right, id, onDiaChange) {
       if (!r) return;
       app.persistLin(id);
       onDiaChange();
+      info.refresh();
       // 바뀐 그룹(카드의 그룹, 성급이 오른 연결 카드의 그룹)의 내용을 다시 만든다
       refreshGroups([L.cards[ci].g, ...r.upgrades.map((u) => L.cards[u.ci].g)]);
       renderHead();
@@ -346,5 +350,62 @@ function mountLineage(app, right, id, onDiaChange) {
 
   // 처음: 전체가 보이게 (레이아웃이 잡힌 뒤)
   requestAnimationFrame(() => cam.set(fitAll()));
-  return () => { cam.stop(); };
+  return () => { cam.stop(); info.destroy(); };
+}
+
+// ---- 계통 정보 상자: 뽑기 화면 오른쪽 패널의 내용 + 도감 전용 안내 글. 글의 양에 따라 높이가 바뀐다
+function infoDrop(L, st) {
+  const body = h('div', { class: 'ib-body' });
+  const box = h('div', { class: 'infobox', 'aria-hidden': 'true' }, body);
+  const btn = h('button', { class: 'btn small infobtn', 'aria-expanded': 'false' });
+  const wrap = h('div', { class: 'infodrop' }, box, btn);
+  let open = false;
+  function render() {
+    body.innerHTML = '';
+    body.append(
+      h('h2', {}, L.name),
+      h('div', { class: 'desc' }, L.desc),
+      L.flavor ? h('div', { class: 'flavor' }, L.flavor) : null,
+      L.book ? h('div', { class: 'bookguide' }, h('b', {}, '도감 안내'), L.book) : null,
+      lineageStatsEl(L, st, { compact: true }));
+  }
+  // 닫혀 있으면 상자 높이만큼 위로 올려 버튼만 보이게 한다
+  function place(animate) {
+    wrap.style.transition = animate ? 'transform 320ms cubic-bezier(.2,.8,.2,1)' : 'none';
+    wrap.style.transform = open ? 'translateY(0)' : `translateY(${-box.offsetHeight}px)`;
+    box.style.visibility = open || animate ? 'visible' : 'hidden';
+    btn.textContent = open ? '계통 정보▲' : '계통 정보▼';
+    btn.setAttribute('aria-expanded', String(open));
+    box.setAttribute('aria-hidden', String(!open));
+  }
+  let anim = false;
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!open) {
+      // 내용을 새로 그린 뒤(지금 수치) 그 높이만큼 위에서 시작해 내려온다
+      render();
+      wrap.style.transition = 'none';
+      wrap.style.transform = `translateY(${-box.offsetHeight}px)`;
+      box.style.visibility = 'visible';
+      void wrap.offsetHeight;
+    }
+    open = !open;
+    anim = true;
+    place(true);
+  });
+  wrap.addEventListener('transitionend', (e) => {
+    if (e.target !== wrap) return;
+    anim = false;
+    if (!open) box.style.visibility = 'hidden';
+  });
+  // 닫혀 있을 때 상자 크기가 바뀌면(글꼴 로딩, 창 크기) 닫힌 위치를 다시 맞춘다
+  const ro = new ResizeObserver(() => { if (!open && !anim) place(false); });
+  ro.observe(box);
+  render();
+  place(false);
+  return {
+    el: wrap,
+    refresh: () => { if (open) render(); },
+    destroy: () => ro.disconnect(),
+  };
 }

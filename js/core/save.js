@@ -23,6 +23,7 @@ export function newSave(nowMs) {
     stats: { pulls: 0 },
     procSpeed: 1, // 뽑기 후 처리 배속 (1·2·3), 모든 계통 공통
     procAuto: false, // 뽑기 후 처리 자동 진행(▶) 여부, 모든 계통 공통
+    procSplit: 1, // v0.8: 뽑기 후 처리 화면 분할(1·2·4), 모든 계통 공통
   };
 }
 

@@ -1,6 +1,7 @@
 // 뽑기 화면: 왼쪽 계통 목록, 오른쪽 선택한 계통의 정보와 뽑기 버튼. 배경에 계통수가 희미하게 떠다닌다.
-import { h, icons, avgStars, dialog, n } from '../ui/dom.js';
-import { lineageStats, isMaxed, rollDraws, resolvePull } from '../core/game.js';
+import { h, icons, dialog, n } from '../ui/dom.js';
+import { isMaxed, rollDraws, resolvePull } from '../core/game.js';
+import { lineageStatsEl } from '../ui/lininfo.js';
 import { spendCoins, wholeCoins } from '../core/coins.js';
 import { PULL_SIZES, DISCOVERY_RATE, COIN_UNIT } from '../core/rules.js';
 import { buildWorld, makeCamera } from '../ui/world.js';
@@ -19,7 +20,6 @@ export function pullScreen(app, root) {
     right.innerHTML = '';
     const id = app.save.selected;
     const L = app.L(id), st = app.st(id);
-    const s = lineageStats(L, st);
     // 배경: 이 계통의 계통수(이름 없이)가 희미하게 떠다닌다
     const bg = h('div', { class: 'bgtree nolabels' });
     const world = buildWorld(L, st, { labels: false });
@@ -36,15 +36,7 @@ export function pullScreen(app, root) {
       h('h1', {}, L.name),
       h('div', { class: 'desc' }, L.desc),
       h('div', { class: 'flavor' }, L.flavor),
-      h('div', { class: 'stats' },
-        h('div', { class: 'k' }, '카드'),
-        h('div', { class: 'v num' }, `${n(s.owned)} / ${n(s.total)}장`, h('span', { class: 'sub' }, `일반 ${n(s.normalOwned)} / ${n(s.normal)} · 연결 ${n(s.connOwned)} / ${n(s.conn)}`)),
-        h('div', { class: 'k' }, '평균 성급'),
-        h('div', { class: 'v' }, avgStars(s.avg, 30)),
-        h('div', { class: 'k' }, '그룹'),
-        h('div', { class: 'v num' }, `전체 ${n(s.groups)} · 컴플리트 ${n(s.groupsComplete)} · 빈 그룹 ${n(s.groupsEmpty)}`),
-        h('div', { class: 'k' }, '포인트재화'),
-        h('div', { class: 'v num', style: { display: 'flex', alignItems: 'center', gap: '10px' } }, icons.gem(28), n(st.dia)))),
+      lineageStatsEl(L, st)),
     h('div', { class: 'pullbtns' }, pullBtns));
     if (maxed) right.append(h('div', { class: 'pullnote' }, '모든 카드가 5성이라 더 뽑을 수 없습니다'));
     updateButtons();

@@ -40,6 +40,15 @@ KIND_KO = {
 }
 
 
+# v0.8: 공룡 계통의 ‘공룡이 아닌 고대 파충류’ 카드 글에 쓰는 이름 (그림 종류 → 이름)
+NOT_DINO = {
+    "pterosaur": "익룡", "pterodactyl": "익룡", "plesiosaur": "수장룡", "pliosaur": "수장룡",
+    "ichthyosaur": "어룡", "ichthyoform": "어룡에 가까운 파충류", "mosasaur": "모사사우루스류",
+    "mosasauroid": "모사사우루스류의 작은 바다 도마뱀", "nothosaur": "바다 파충류", "placodont": "판치류 바다 파충류",
+    "croc": "고대 파충류",
+}
+
+
 # ---------------------------------------------------------------- 원본 읽기
 LINE_RE = re.compile(r"^(?P<ind> *)(?P<mark>[+-]) (?P<body>.+)$")
 
@@ -157,6 +166,8 @@ def build_lineage(meta, root):
             origin = c["i"]
             if style == "livestock":
                 sent = f"{gname}에 속하는 {kind_ko} 품종." if not origin else f"{origin} 원산의 {kind_ko} 품종."
+            elif style == "dino" and c["kind"] in NOT_DINO:
+                sent = f"{origin}에 살았던 {NOT_DINO[c['kind']]}. 공룡은 아니다."
             elif style == "dino":
                 sent = f"{origin}에 살았던 {gname}의 공룡." if origin else f"{gname}의 공룡."
             else:  # space, world: 정보 칸이 곧 설명 문장
@@ -170,7 +181,7 @@ def build_lineage(meta, root):
 
     return {
         "id": meta["id"], "name": meta["name"], "en": meta.get("en", ""),
-        "desc": meta.get("desc", ""), "flavor": meta.get("flavor", ""),
+        "desc": meta.get("desc", ""), "flavor": meta.get("flavor", ""), "book": meta.get("book", ""),
         "order": int(meta.get("order", 99)),
         "groups": groups, "cards": cards,
     }
@@ -293,7 +304,7 @@ def main():
                                               encoding="utf-8")
         n_norm = sum(1 for c in lin["cards"] if c["c"] < 0)
         index.append({"id": lid, "name": lin["name"], "en": lin["en"], "desc": lin["desc"],
-                      "flavor": lin["flavor"], "cards": len(lin["cards"]), "normal": n_norm,
+                      "flavor": lin["flavor"], "book": lin.get("book", ""), "cards": len(lin["cards"]), "normal": n_norm,
                       "groups": len(lin["groups"])})
     (OUT_DATA / "lineages.json").write_text(json.dumps({"lineages": index}, ensure_ascii=False, indent=1),
                                             encoding="utf-8")
@@ -301,7 +312,7 @@ def main():
     if not args.no_fonts:
         texts = []
         for lin in built.values():
-            texts += [lin["name"], lin["en"], lin["desc"], lin["flavor"]]
+            texts += [lin["name"], lin["en"], lin["desc"], lin["flavor"], lin.get("book", "")]
             for g in lin["groups"]:
                 texts += [g["n"], g["e"], g["i"]]
             for c in lin["cards"]:

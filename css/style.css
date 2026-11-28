@@ -200,7 +200,7 @@ button { font-family: inherit; color: inherit; }
 .fly .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s ease-in-out; }
 .fly.flipped .inner { transform: rotateY(180deg); }
 .fly .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
-.fly .back { border-radius: 10%/7%; border: 2px solid rgba(0,0,0,.15); background-color: #4A5A8C; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 6px, transparent 6px 12px); }
+.fly .back { border-radius: 10%/7%; border: 2px solid rgba(0,0,0,.2); background-color: #A9A9A6; background-image: repeating-linear-gradient(45deg, #6F6F6C 0 5px, transparent 5px 12px), repeating-linear-gradient(-45deg, rgba(80,80,78,.35) 0 2px, transparent 2px 12px); }
 .fly .front { transform: rotateY(180deg); }
 .fly .front .card { transform-origin: 0 0; position: absolute; left: 0; top: 0; }
 .fly.silver .front { border-radius: 12%; }
@@ -305,3 +305,36 @@ button { font-family: inherit; color: inherit; }
 /* v0.4: 뽑기 후 처리에서 카드를 보여 주는 노드는 그룹 성급 바탕색 없이 */
 .process .tnode.has-content { background: #F4F3EE !important; }
 .process .tnode.hl.has-content { box-shadow: none; }
+
+/* ---------- v0.8 도감 ‘계통 정보’ 상자 ---------- */
+.infodrop { position: absolute; left: 0; right: 0; top: 0; z-index: 6; pointer-events: none; display: flex; flex-direction: column; align-items: flex-start; }
+.infodrop > * { pointer-events: auto; }
+.infobox { align-self: stretch; max-height: 640px; overflow-y: auto; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.infobox .ib-body { padding: 22px 30px 24px; }
+.infobox h2 { margin: 0; font-size: 34px; font-weight: 800; }
+.infobox .desc { font-size: 18px; margin-top: 8px; line-height: 1.45; max-width: 980px; }
+.infobox .flavor { font-size: 16px; color: var(--sub); margin-top: 6px; line-height: 1.5; font-style: italic; max-width: 980px; }
+.infobox .bookguide { margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: #F3F5FA; font-size: 16px; line-height: 1.55; max-width: 980px; }
+.infobox .bookguide b { display: block; font-size: 15px; color: #3D6BE0; margin-bottom: 2px; }
+.stats.compact { margin-top: 18px; row-gap: 12px; grid-template-columns: 130px 1fr; }
+.stats.compact .v { font-size: 21px; }
+.stats.compact .v .sub { font-size: 15px; }
+.infobtn { margin: 14px 0 0 18px; height: 40px; font-weight: 700; background: rgba(250,250,247,.95); }
+.bookhead { left: 186px; }
+
+/* ---------- v0.8 뽑기 후 처리 화면 분할 ---------- */
+.lanes { position: absolute; inset: 0; }
+.lane.multi { outline: 2px solid #D4D2CA; border-radius: 6px; }
+.lane { position: absolute; overflow: hidden; background: #F4F3EE; }
+.ctrl2 { top: 76px; }
+.ctrl .btn.splitbtn { min-width: 64px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; }
+.ctrl .btn.splitbtn span { font-size: 17px; font-weight: 700; }
+.ctrl .btn.splitbtn:disabled { opacity: .35; }
+.ctrl .btn.splitbtn.pending { animation: splitpend 1s ease-in-out infinite; border-color: var(--accent); }
+@keyframes splitpend { 50% { background: var(--accent-soft); } }
+.bigmsg.small { font-size: 40px; padding: 12px 30px; border-radius: 18px; }
+.splitnotice { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; pointer-events: none; display: none;
+  background: rgba(30,30,28,.86); color: #fff; padding: 18px 30px; border-radius: 16px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.splitnotice.show { display: block; }
+.splitnotice .main { font-size: 26px; font-weight: 800; }
+.splitnotice .sub { font-size: 17px; margin-top: 6px; opacity: .9; }

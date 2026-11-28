@@ -606,3 +606,192 @@ EXTRA = {
 }
 for _k in ("star", "star_blue", "star_white", "star_yellow", "star_orange", "star_red"):
     EXTRA[_k] = draw_star(_k)
+
+
+# ---------------------------------------------------------------- v0.8 공룡이 아닌 고대 파충류
+def sky(d):
+    d.rectangle((0, 0, S, S), fill=(222, 234, 246))
+    E(d, 98, 30, 14, 5, (244, 248, 252))
+    E(d, 30, 100, 18, 5, (240, 246, 252))
+
+
+def sea(d, r):
+    for k in range(8):
+        d.rectangle((0, k * 16, S, k * 16 + 16), fill=mix((150, 200, 220), (40, 80, 120), k / 7))
+    for _ in range(5):
+        x, y = r.uniform(10, 118), r.uniform(10, 118)
+        E(d, x, y, 2, 2, (200, 230, 240))
+
+
+def sea_col(r):
+    return r.choice([(90, 110, 130), (120, 130, 110), (130, 110, 90), (80, 120, 120), (110, 100, 130), (140, 130, 100)])
+
+
+def wing(d, r, tail):
+    col = r.choice([(150, 110, 90), (120, 120, 150), (170, 140, 100), (110, 130, 110), (160, 100, 90)])
+    mem = shade(col, 1.2)
+    # 날개막
+    P(d, [(64, 62), (8, 34), (20, 58), (40, 70)], mem)
+    P(d, [(64, 62), (120, 34), (108, 58), (88, 70)], shade(mem, 0.9))
+    L(d, [(64, 62), (8, 34)], shade(col, 0.7), 3)
+    L(d, [(64, 62), (120, 34)], shade(col, 0.7), 3)
+    E(d, 64, 66, 9, 14, col)
+    if tail:
+        L(d, [(64, 78), (66, 102), (62, 116)], col, 3)
+        P(d, [(58, 114), (62, 106), (68, 116)], (200, 90, 70))
+    return col
+
+
+def draw_pterosaur(d, r, name):
+    sky(d)
+    col = wing(d, r, True)
+    E(d, 64, 46, 8, 7, col)
+    P(d, [(58, 46), (40, 50), (58, 50)], shade(col, 0.8))
+    eye(d, 62, 44)
+
+
+def draw_pterodactyl(d, r, name):
+    sky(d)
+    col = wing(d, r, False)
+    E(d, 64, 46, 8, 7, col)
+    P(d, [(58, 44), (28, 50), (58, 50)], (220, 200, 150))
+    crest = r.choice(["back", "tall", None, "back"])
+    if crest == "back":
+        P(d, [(66, 42), (96, 30), (70, 48)], (210, 110, 80))
+    elif crest == "tall":
+        P(d, [(60, 40), (66, 14), (72, 42)], (220, 120, 90))
+    eye(d, 63, 44)
+
+
+def flipper(d, x, y, dx, dy, col):
+    P(d, [(x, y - 3), (x + dx, y + dy), (x + dx * 0.6, y + dy + 6), (x, y + 4)], col)
+
+
+def draw_plesiosaur(d, r, name):
+    sea(d, r)
+    col = sea_col(r)
+    dark = shade(col, 0.75)
+    E(d, 74, 76, 26, 13, col)
+    L(d, [(98, 78), (122, 84)], col, 7)
+    L(d, [(54, 72), (36, 52), (24, 30)], col, 7)
+    E(d, 22, 26, 8, 5, col)
+    eye(d, 20, 24)
+    for x, dx in ((62, -16), (88, 16)):
+        flipper(d, x, 84, dx, 14, dark)
+
+
+def draw_pliosaur(d, r, name):
+    sea(d, r)
+    col = sea_col(r)
+    dark = shade(col, 0.75)
+    E(d, 72, 70, 30, 15, col)
+    L(d, [(100, 72), (124, 78)], col, 6)
+    E(d, 34, 64, 18, 10, col)
+    P(d, [(20, 64), (6, 66), (20, 70)], col)
+    L(d, [(10, 67), (30, 68)], (240, 236, 220), 2)
+    eye(d, 30, 59)
+    for x, dx in ((58, -18), (90, 18)):
+        flipper(d, x, 80, dx, 16, dark)
+
+
+def draw_ichthyosaur(d, r, name):
+    sea(d, r)
+    col = sea_col(r)
+    dark = shade(col, 0.75)
+    E(d, 64, 64, 34, 14, col)
+    P(d, [(30, 60), (6, 64), (30, 68)], col)
+    P(d, [(94, 60), (124, 40), (114, 64), (124, 88), (94, 68)], col)
+    P(d, [(60, 52), (70, 34), (78, 52)], dark)
+    flipper(d, 48, 72, -10, 14, dark)
+    E(d, 40, 60, 5, 5, (240, 240, 230))
+    eye(d, 40, 60)
+
+
+def draw_ichthyoform(d, r, name):
+    sea(d, r)
+    col = sea_col(r)
+    dark = shade(col, 0.75)
+    E(d, 64, 66, 30, 11, col)
+    L(d, [(92, 66), (124, 70)], col, 6)
+    P(d, [(36, 62), (18, 66), (36, 70)], col)
+    for k in range(5):
+        P(d, [(48 + k * 9, 56), (52 + k * 9, 50), (56 + k * 9, 56)], dark)
+    for x in (52, 80):
+        flipper(d, x, 74, -8, 12, dark)
+    eye(d, 40, 63)
+
+
+def draw_mosasaur(d, r, name):
+    sea(d, r)
+    col = sea_col(r)
+    dark = shade(col, 0.75)
+    L(d, [(30, 60), (70, 64), (100, 70), (124, 64)], col, 18)
+    P(d, [(108, 64), (126, 46), (122, 72)], dark)
+    E(d, 26, 58, 16, 9, col)
+    P(d, [(14, 58), (4, 60), (14, 64)], col)
+    L(d, [(6, 62), (28, 64)], (240, 236, 220), 2)
+    eye(d, 24, 54)
+    for x, dx in ((46, -12), (82, -12)):
+        flipper(d, x, 70, dx, 14, dark)
+
+
+def draw_mosasauroid(d, r, name):
+    sea(d, r)
+    col = sea_col(r)
+    dark = shade(col, 0.75)
+    L(d, [(36, 64), (70, 66), (100, 70), (124, 62)], col, 10)
+    E(d, 30, 62, 10, 6, col)
+    eye(d, 28, 60)
+    for x in (48, 84):
+        L(d, [(x, 68), (x - 6, 80), (x - 12, 82)], dark, 4)
+
+
+def draw_nothosaur(d, r, name):
+    sea(d, r)
+    col = sea_col(r)
+    dark = shade(col, 0.75)
+    E(d, 70, 70, 22, 10, col)
+    L(d, [(90, 72), (124, 80)], col, 6)
+    L(d, [(52, 68), (30, 54)], col, 6)
+    E(d, 22, 50, 10, 5, col)
+    eye(d, 22, 48)
+    for x in (58, 84):
+        L(d, [(x, 76), (x - 8, 90)], dark, 5)
+
+
+def draw_placodont(d, r, name):
+    sea(d, r)
+    col = sea_col(r)
+    dark = shade(col, 0.75)
+    E(d, 66, 70, 30, 18, shade(col, 1.15))
+    for k in range(5):
+        E(d, 46 + k * 10, 64, 4, 3, shade(col, 0.85))
+    L(d, [(94, 74), (122, 82)], col, 6)
+    E(d, 30, 70, 11, 8, col)
+    eye(d, 28, 67)
+    for x in (52, 82):
+        L(d, [(x, 84), (x - 6, 98)], dark, 6)
+
+
+def draw_croc(d, r, name):
+    ground(d)
+    col = r.choice([(100, 120, 80), (120, 110, 80), (90, 100, 90), (130, 120, 90)])
+    dark = shade(col, 0.72)
+    L(d, [(84, 84), (110, 86), (126, 80)], col, 10)
+    E(d, 64, 84, 26, 10, col)
+    for k in range(6):
+        E(d, 46 + k * 7, 76, 3, 2, shade(col, 0.8))
+    E(d, 36, 82, 10, 7, col)
+    P(d, [(30, 78), (4, 84), (30, 88)], col)
+    L(d, [(6, 85), (30, 86)], (240, 236, 220), 2)
+    eye(d, 36, 77)
+    for x in (48, 58, 74, 84):
+        L(d, [(x, 90), (x - 3, 104)], dark, 5)
+
+
+EXTRA.update({
+    "pterosaur": draw_pterosaur, "pterodactyl": draw_pterodactyl, "plesiosaur": draw_plesiosaur,
+    "pliosaur": draw_pliosaur, "ichthyosaur": draw_ichthyosaur, "ichthyoform": draw_ichthyoform,
+    "mosasaur": draw_mosasaur, "mosasauroid": draw_mosasauroid, "nothosaur": draw_nothosaur,
+    "placodont": draw_placodont, "croc": draw_croc,
+})

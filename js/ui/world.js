@@ -230,6 +230,14 @@ export function buildWorld(L, st, { labels = true } = {}) {
         nd.el.style.borderColor = lk.border;
       });
     },
+    // 몇 그룹만 다시 칠하기 (v0.8 분할 화면: 바뀐 그룹만)
+    updateGroups(state, gis) {
+      for (const gi of gis) {
+        const lk = nodeLook(L, state, gi);
+        nodes[gi].el.style.background = lk.fill;
+        nodes[gi].el.style.borderColor = lk.border;
+      }
+    },
     // 노드 안 내용(카드). null이면 빼고 이름을 다시 보인다. 내용은 고유 크기로 만들고 노드에 맞게 줄인다
     setContent(gi, content) {
       const nd = nodes[gi];

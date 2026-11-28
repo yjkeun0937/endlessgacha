@@ -2,7 +2,9 @@
 #
 # 형식은 livestock.txt 와 같다. 정보 칸은 '시대와 지역'이고, 카드 글은 "(정보)에 살았던 (그룹)의 공룡."이 된다.
 # 구조: 공룡 → 용반류·조반류 → 수각류·용각형류·장순류·각각류·조각류 → 과·아과 무리 → 속 (기획서 '초기 데이터 후보 · 공룡')
-# 카드 단위는 종이 아니라 속(티라노사우루스, 트리케라톱스)이다. 익룡·어룡·수장룡은 공룡이 아니라서 넣지 않았다.
+# 카드 단위는 종이 아니라 속(티라노사우루스, 트리케라톱스)이다.
+# v0.8: 맨 끝의 ‘공룡이 아닌 고대 파충류’(익룡·수장룡·어룡·모사사우루스류 등)는 tools/make_notdino.py 가
+#   tools/notdino/genera.txt 로 만든다. 카드 글은 "(정보)에 살았던 익룡. 공룡은 아니다."처럼 된다.
 # 분류가 아직 다투어지는 속은 널리 쓰는 쪽에 하나만 넣었다.
 # v0.6에서 알려진 자료로 직접 고른 목록(약 480속)이라 기획서 목표(약 1,000속)보다 적고, 이름·분류를 다시 확인해야 한다.
 
@@ -11,8 +13,9 @@
 @en Dinosaurs
 @order 4
 @style dino
-@desc 트라이아스기에 나타나 중생대를 누빈 공룡들. 용반류와 조반류로 나누고, 과와 아과의 무리 아래에 속 이름으로 모았다.
+@desc 트라이아스기에 나타나 중생대를 누빈 공룡들. 용반류와 조반류로 나누고, 과와 아과의 무리 아래에 속 이름으로 모았다. 같은 시대의 익룡·수장룡·어룡 같은 ‘공룡이 아닌 고대 파충류’도 함께 담았다.
 @flavor 뼈 한 조각에서 이름 하나가 생긴다. 지금 이 순간에도 땅속 어딘가에서 새 이름이 기다린다.
+@book 한가운데 ‘공룡’에서 초기 공룡, 용반류(수각류·용각형류), 조반류로 갈라지고, 과와 아과 무리 끝에 속 이름이 달린다. 한쪽 끝에는 익룡·수장룡·어룡·모사사우루스처럼 공룡과 같은 시대를 살았지만 공룡이 아닌 파충류를 시대와 가나다순으로 모았다. 카드 글의 ‘시대와 산지’는 그 속이 처음 나타난 때와 화석이 나온 곳이다.
 
 + 공룡 | Dinosauria | 트라이아스기 후기에 나타난 파충류 무리, 새가 그 후손이다 @theropod
   + 초기 공룡 | Early Dinosaurs | 트라이아스기의 원시적인 공룡 @theropod
@@ -541,3 +544,582 @@
         - 사할리야니아 | Sahaliyania | 백악기 후기 중국 @hadrosaur
         - 아레니사우루스 | Arenysaurus | 백악기 후기 스페인 @hadrosaur
         - 마그나파울리아 | Magnapaulia | 백악기 후기 멕시코 @hadrosaur
+
+  # >>> 공룡이 아닌 고대 파충류 (tools/make_notdino.py 가 만든다. 직접 고치지 말 것)
+  + 공룡이 아닌 고대 파충류 | Non-dinosaur Reptiles | 공룡과 같은 시대에 살았지만 공룡이 아닌 파충류 @pterodactyl
+    + 익룡 | Pterosaurs | 날개막으로 하늘을 난 파충류, 공룡과 가까운 친척이지만 공룡은 아니다 @pterodactyl
+      + 트라이아스기 익룡 | Triassic Pterosaurs | 트라이아스기 후기에 나타난 가장 이른 익룡 @pterosaur
+        - 라이티코닥틸루스 | Raeticodactylus | 트라이아스기 후기 스위스 @pterosaur
+        - 세아차닥틸루스 | Seazzadactylus | 트라이아스기 후기 이탈리아 @pterosaur
+        - 아르크티코닥틸루스 | Arcticodactylus | 트라이아스기 후기 그린란드 @pterosaur
+        - 아우스트리아닥틸루스 | Austriadactylus | 트라이아스기 후기 오스트리아 @pterosaur
+        - 아우스트리아드라코 | Austriadraco | 트라이아스기 후기 오스트리아 @pterosaur
+        - 에오테프라닥틸루스 | Eotephradactylus | 트라이아스기 후기 미국 @pterosaur
+        - 에우디모르포돈 | Eudimorphodon | 트라이아스기 후기 이탈리아 @pterosaur
+        - 옐라폼테 | Yelaphomte | 트라이아스기 후기 아르헨티나 @pterosaur
+        - 카르니아닥틸루스 | Carniadactylus | 트라이아스기 후기 이탈리아 @pterosaur
+        - 카비라무스 | Caviramus | 트라이아스기 후기 스위스 @pterosaur
+        - 카일레스티벤투스 | Caelestiventus | 트라이아스기 후기 미국 @pterosaur
+        - 파차그나투스 | Pachagnathus | 트라이아스기 후기 아르헨티나 @pterosaur
+        - 페테이노사우루스 | Peteinosaurus | 트라이아스기 후기 이탈리아 @pterosaur
+        - 프레온닥틸루스 | Preondactylus | 트라이아스기 후기 이탈리아 @pterosaur
+      + 쥐라기 전기·중기 익룡 | Early-Middle Jurassic Pterosaurs | 쥐라기 전기와 중기에 처음 나타난 익룡 @pterosaur
+        + 쥐라기 전기·중기 익룡 (다~우) | Early-Middle Jurassic Pterosaurs 1 | 쥐라기 전기와 중기에 처음 나타난 익룡 가운데 이름이 ‘다’부터 ‘우’까지인 속(가나다순) @pterosaur
+          - 다르위노프테루스 | Darwinopterus | 쥐라기 중기 중국 @pterosaur
+          - 다오후거우프테루스 | Daohugoupterus | 쥐라기 중기~후기 중국 @pterosaur
+          - 데아르크 | Dearc | 쥐라기 중기 영국 @pterosaur
+          - 도리그나투스 | Dorygnathus | 쥐라기 전기 프랑스·독일 @pterosaur
+          - 돌리코람푸스 | Dolicorhamphus | 쥐라기 중기 영국 @pterosaur
+          - 디모르포돈 | Dimorphodon | 쥐라기 전기 영국 @pterosaur
+          - 람피니온 | Rhamphinion | 쥐라기 전기 미국 @pterosaur
+          - 뤄프테루스 | Luopterus | 쥐라기 중기~후기 중국 @pterosaur
+          - 멜캄테르 | Melkamter | 쥐라기 전기 아르헨티나 @pterosaur
+          - 시노마크롭스 | Sinomacrops | 쥐라기 중기~후기 중국 @pterosaur
+          - 아르카이오이스티오닥틸루스 | Archaeoistiodactylus | 쥐라기 중기 중국 @pterosaur
+          - 알카루엔 | Allkaruen | 쥐라기 전기 아르헨티나 @pterosaur
+          - 앙구스티나리프테루스 | Angustinaripterus | 쥐라기 중기 중국 @pterosaur
+          - 오리엔토그나투스 | Orientognathus | 쥐라기 중기 중국 @pterosaur
+          - 우쿵고프테루스 | Wukongopterus | 쥐라기 중기~후기 중국 @pterosaur
+        + 쥐라기 전기·중기 익룡 (제~프) | Early-Middle Jurassic Pterosaurs 2 | 쥐라기 전기와 중기에 처음 나타난 익룡 가운데 이름이 ‘제’부터 ‘프’까지인 속(가나다순) @pterosaur
+          - 제홀로프테루스 | Jeholopterus | 쥐라기 중기~후기 중국·북한 @pterosaur
+          - 젠창고프테루스 | Jianchangopterus | 쥐라기 중기 중국 @pterosaur
+          - 젠창그나투스 | Jianchangnathus | 쥐라기 중기 중국 @pterosaur
+          - 창청고프테루스 | Changchengopterus | 쥐라기 중기 중국 @pterosaur
+          - 칭룽고프테루스 | Qinglongopterus | 쥐라기 중기~후기 중국 @pterosaur
+          - 카스코카우다 | Cascocauda | 쥐라기 중기~후기 중국 @pterosaur
+          - 캄필로그나토이데스 | Campylognathoides | 쥐라기 전기 독일·인도 @pterosaur
+          - 케오프테라 | Ceoptera | 쥐라기 중기 영국 @pterosaur
+          - 쿤펑고프테루스 | Kunpengopterus | 쥐라기 중기~후기 중국 @pterosaur
+          - 크립토드라콘 | Kryptodrakon | 쥐라기 중기~후기 중국 @pterosaur
+          - 클로비오돈 | Klobiodon | 쥐라기 중기 영국 @pterosaur
+          - 파랍시케팔루스 | Parapsicephalus | 쥐라기 전기 영국 @pterosaur
+          - 펑황고프테루스 | Fenghuangopterus | 쥐라기 중기 중국 @pterosaur
+          - 프테로린쿠스 | Pterorhynchus | 쥐라기 중기 중국 @pterosaur
+      + 쥐라기 후기 익룡 | Late Jurassic Pterosaurs | 쥐라기 후기에 처음 나타난 익룡 @pterosaur
+        + 쥐라기 후기 익룡 (게~스) | Late Jurassic Pterosaurs 1 | 쥐라기 후기에 처음 나타난 익룡 가운데 이름이 ‘게’부터 ‘스’까지인 속(가나다순) @pterosaur
+          - 게르마노닥틸루스 | Germanodactylus | 쥐라기 후기 독일 @pterosaur
+          - 그나토사우루스 | Gnathosaurus | 쥐라기 후기 독일·영국 @pterosaur
+          - 네소닥틸루스 | Nesodactylus | 쥐라기 후기 쿠바 @pterosaur
+          - 노르만노그나투스 | Normannognathus | 쥐라기 후기 프랑스 @pterosaur
+          - 더우자노프테루스 | Douzhanopterus | 쥐라기 후기 중국 @pterosaur
+          - 디오페케팔루스 | Diopecephalus | 쥐라기 후기 독일 @pterosaur
+          - 라우에로프테루스 | Laueropterus | 쥐라기 후기 독일 @pterosaur
+          - 람포린쿠스 | Rhamphorhynchus | 쥐라기 후기 독일·포르투갈·스페인 등 @pterosaur
+          - 랴오닥틸루스 | Liaodactylus | 쥐라기 후기 중국 @pterosaur
+          - 루소그나투스 | Lusognathus | 쥐라기 후기 포르투갈 @pterosaur
+          - 마크로닥틸루스 | Makrodactylus | 쥐라기 후기 독일 @pterosaur
+          - 메사닥틸루스 | Mesadactylus | 쥐라기 후기 미국 @pterosaur
+          - 바트라코그나투스 | Batrachognathus | 쥐라기 후기 카자흐스탄 @pterosaur
+          - 발라이노그나투스 | Balaenognathus | 쥐라기 후기 독일 @pterosaur
+          - 벨루브룬누스 | Bellubrunnus | 쥐라기 후기 독일 @pterosaur
+          - 세리키프테루스 | Sericipterus | 쥐라기 후기 중국 @pterosaur
+          - 소르데스 | Sordes | 쥐라기 후기 카자흐스탄 @pterosaur
+          - 스카포그나투스 | Scaphognathus | 쥐라기 후기 독일 @pterosaur
+          - 스키포소우라 | Skiphosoura | 쥐라기 후기 독일 @pterosaur
+        + 쥐라기 후기 익룡 (스~헤) | Late Jurassic Pterosaurs 2 | 쥐라기 후기에 처음 나타난 익룡 가운데 이름이 ‘스’부터 ‘헤’까지인 속(가나다순) @pterosaur
+          - 스파타그나투스 | Spathagnathus | 쥐라기 후기 독일 @pterosaur
+          - 아누로그나투스 | Anurognathus | 쥐라기 후기 독일 @pterosaur
+          - 아르데아닥틸루스 | Ardeadactylus | 쥐라기 후기 독일 @pterosaur
+          - 알트뮐로프테루스 | Altmuehlopterus | 쥐라기 후기 독일 @pterosaur
+          - 웨누프테릭스 | Wenupteryx | 쥐라기 후기 아르헨티나 @pterosaur
+          - 유타닥틸루스 | Utahdactylus | 쥐라기 후기 미국 @pterosaur
+          - 카시부프테릭스 | Cacibupteryx | 쥐라기 후기 쿠바 @pterosaur
+          - 케포닥틸루스 | Kepodactylus | 쥐라기 후기 미국 @pterosaur
+          - 쿠스피케팔루스 | Cuspicephalus | 쥐라기 후기 영국 @pterosaur
+          - 크테노카스마 | Ctenochasma | 쥐라기 후기 프랑스·독일 @pterosaur
+          - 키크노람푸스 | Cycnorhamphus | 쥐라기 후기 프랑스·독일 @pterosaur
+          - 타쿠아닥틸루스 | Tacuadactylus | 쥐라기 후기 우루과이 @pterosaur
+          - 텐다구리프테루스 | Tendaguripterus | 쥐라기 후기 탄자니아 @pterosaur
+          - 페트로닥틸레 | Petrodactyle | 쥐라기 후기 독일 @pterosaur
+          - 프로프테로닥틸루스 | Propterodactylus | 쥐라기 후기 독일 @pterosaur
+          - 프테로닥틸루스 | Pterodactylus | 쥐라기 후기 독일 @pterosaur
+          - 플라탈레오린쿠스 | Plataleorhynchus | 쥐라기 후기~백악기 전기 영국 @pterosaur
+          - 하르팍토그나투스 | Harpactognathus | 쥐라기 후기 미국 @pterosaur
+          - 헤릅스토사우루스 | Herbstosaurus | 쥐라기 후기 아르헨티나 @pterosaur
+      + 백악기 전기 익룡 | Early Cretaceous Pterosaurs | 백악기 전기에 처음 나타난 익룡 @pterodactyl
+        + 백악기 전기 익룡 (가~루) | Early Cretaceous Pterosaurs 1 | 백악기 전기에 처음 나타난 익룡 가운데 이름이 ‘가’부터 ‘루’까지인 속(가나다순) @pterodactyl
+          - 가루다프테루스 | Garudapterus | 백악기 전기 타이 @pterodactyl
+          - 거거프테루스 | Gegepterus | 백악기 전기 중국 @pterodactyl
+          - 구이드라코 | Guidraco | 백악기 전기 중국 @pterodactyl
+          - 글라도케팔로이데우스 | Gladocephaloideus | 백악기 전기 중국 @pterodactyl
+          - 노리프테루스 | Noripterus | 백악기 전기 중국·몽골 @pterodactyl
+          - 누르하치우스 | Nurhachius | 백악기 전기 중국 @pterodactyl
+          - 닝청고프테루스 | Ningchengopterus | 백악기 전기 중국 @pterodactyl
+          - 덴드로린코이데스 | Dendrorhynchoides | 백악기 전기 중국 @pterodactyl
+          - 도메이코닥틸루스 | Domeykodactylus | 백악기 전기 칠레 @pterodactyl
+          - 드라이그웨니아 | Draigwenia | 백악기 전기 영국 @pterodactyl
+          - 라디오닥틸루스 | Radiodactylus | 백악기 전기 미국 @pterodactyl
+          - 라쿠소바구스 | Lacusovagus | 백악기 전기 브라질 @pterodactyl
+          - 랴오닝고프테루스 | Liaoningopterus | 백악기 전기 중국 @pterodactyl
+          - 랴오시프테루스 | Liaoxipterus | 백악기 전기 중국 @pterodactyl
+          - 렉사르투리아 | Rexarthuria | 백악기 전기 영국 @pterodactyl
+          - 렙토스토미아 | Leptostomia | 백악기 전기~후기 모로코 @pterodactyl
+          - 론코그나토사우루스 | Lonchognathosaurus | 백악기 전기 중국·러시아 @pterodactyl
+          - 론코드라코 | Lonchodraco | 백악기 전기~후기 영국 @pterodactyl
+          - 루도닥틸루스 | Ludodactylus | 백악기 전기 브라질 @pterodactyl
+        + 백악기 전기 익룡 (루~아) | Early Cretaceous Pterosaurs 2 | 백악기 전기에 처음 나타난 익룡 가운데 이름이 ‘루’부터 ‘아’까지인 속(가나다순) @pterodactyl
+          - 루치방 | Luchibang | 백악기 전기 중국 @pterodactyl
+          - 룽청프테루스 | Longchengpterus | 백악기 전기 중국 @pterodactyl
+          - 린룽고프테루스 | Linlongopterus | 백악기 전기 중국 @pterodactyl
+          - 링위아노프테루스 | Lingyuanopterus | 백악기 전기 중국 @pterodactyl
+          - 마아라닥틸루스 | Maaradactylus | 백악기 전기 브라질 @pterodactyl
+          - 메이리페이룽 | Meilifeilong | 백악기 전기 중국 @pterodactyl
+          - 모가노프테루스 | Moganopterus | 백악기 전기 중국 @pterodactyl
+          - 바르보사니아 | Barbosania | 백악기 전기 브라질 @pterodactyl
+          - 방겔라 | Banguela | 백악기 전기 브라질 @pterodactyl
+          - 베네타즈히아 | Bennettazhia | 백악기 전기 미국 @pterodactyl
+          - 베스페로프테릴루스 | Vesperopterylus | 백악기 전기 중국 @pterodactyl
+          - 베이퍄오프테루스 | Beipiaopterus | 백악기 전기 중국 @pterodactyl
+          - 벡티드라코 | Vectidraco | 백악기 전기 영국 @pterodactyl
+          - 보레오프테루스 | Boreopterus | 백악기 전기 중국 @pterodactyl
+          - 브라질레오닥틸루스 | Brasileodactylus | 백악기 전기 브라질 @pterodactyl
+          - 선저우프테루스 | Shenzhoupterus | 백악기 전기 중국 @pterodactyl
+          - 세라드라코 | Serradraco | 백악기 전기 영국 @pterodactyl
+          - 시노프테루스 | Sinopterus | 백악기 전기 중국 @pterodactyl
+          - 아르투르닥틸루스 | Arthurdactylus | 백악기 전기 브라질 @pterodactyl
+        + 백악기 전기 익룡 (아~이) | Early Cretaceous Pterosaurs 3 | 백악기 전기에 처음 나타난 익룡 가운데 이름이 ‘아’부터 ‘이’까지인 속(가나다순) @pterodactyl
+          - 아에로드라코 | Aerodraco | 백악기 전기~후기 영국 @pterodactyl
+          - 아임베레닥틸루스 | Aymberedactylus | 백악기 전기 브라질 @pterodactyl
+          - 아카린쿠스 | Akharhynchus | 백악기 전기~후기 모로코 @pterodactyl
+          - 안항구에라 | Anhanguera | 백악기 전기~후기 브라질·모로코 @pterodactyl
+          - 에오시프테루스 | Eosipterus | 백악기 전기 중국 @pterodactyl
+          - 에오아즈다르코 | Eoazhdarcho | 백악기 전기 중국 @pterodactyl
+          - 에오프테라노돈 | Eopteranodon | 백악기 전기 중국 @pterodactyl
+          - 에우로페자라 | Europejara | 백악기 전기 스페인 @pterodactyl
+          - 엘라노닥틸루스 | Elanodactylus | 백악기 전기 중국 @pterodactyl
+          - 오르니토스토마 | Ornithostoma | 백악기 전기 영국 @pterodactyl
+          - 오르니토케이루스 | Ornithocheirus | 백악기 전기~후기 모로코·영국 @pterodactyl
+          - 오르도시프테루스 | Ordosipterus | 백악기 전기 중국 @pterodactyl
+          - 오지드라코 | Aussiedraco | 백악기 전기 오스트레일리아 @pterodactyl
+          - 오토고프테루스 | Otogopterus | 백악기 전기 중국 @pterodactyl
+          - 와이티아 | Wightia | 백악기 전기 영국 @pterodactyl
+          - 욱테나닥틸루스 | Uktenadactylus | 백악기 전기 미국 @pterodactyl
+          - 운윈디아 | Unwindia | 백악기 전기 브라질 @pterodactyl
+          - 이베로닥틸루스 | Iberodactylus | 백악기 전기 스페인 @pterodactyl
+          - 이셰노프테루스 | Yixianopterus | 백악기 전기 중국 @pterodactyl
+        + 백악기 전기 익룡 (이~탈) | Early Cretaceous Pterosaurs 4 | 백악기 전기에 처음 나타난 익룡 가운데 이름이 ‘이’부터 ‘탈’까지인 속(가나다순) @pterodactyl
+          - 이스티오닥틸루스 | Istiodactylus | 백악기 전기 중국·영국 @pterodactyl
+          - 이크란드라코 | Ikrandraco | 백악기 전기 중국·영국 @pterodactyl
+          - 전위아노프테루스 | Zhenyuanopterus | 백악기 전기 중국 @pterodactyl
+          - 중가리프테루스 | Dsungaripterus | 백악기 전기 중국·한국 @pterodactyl
+          - 지다프테루스 | Jidapterus | 백악기 전기 중국 @pterodactyl
+          - 차오양고프테루스 | Chaoyangopterus | 백악기 전기 중국 @pterodactyl
+          - 카리리드라코 | Kariridraco | 백악기 전기 브라질 @pterodactyl
+          - 카우페닥틸루스 | Caupedactylus | 백악기 전기 브라질 @pterodactyl
+          - 카이우아자라 | Caiuajara | 백악기 전기 브라질 @pterodactyl
+          - 카타이오프테루스 | Cathayopterus | 백악기 전기 중국 @pterodactyl
+          - 캄포시프테루스 | Camposipterus | 백악기 전기 영국 @pterodactyl
+          - 케레스드라콘 | Keresdrakon | 백악기 전기 브라질 @pterodactyl
+          - 코키케팔루스 | Caulkicephalus | 백악기 전기 영국 @pterodactyl
+          - 콜로보린쿠스 | Coloborhynchus | 백악기 전기 영국 @pterodactyl
+          - 크라토노프테루스 | Cratonopterus | 백악기 전기 중국 @pterodactyl
+          - 타르가리엔드라코 | Targaryendraco | 백악기 전기 독일 @pterodactyl
+          - 타페자라 | Tapejara | 백악기 전기 브라질 @pterodactyl
+          - 타푼가카 | Thapunngaka | 백악기 전기 오스트레일리아 @pterodactyl
+          - 탈라소드로메우스 | Thalassodromeus | 백악기 전기 브라질 @pterodactyl
+        + 백악기 전기 익룡 (토~힌) | Early Cretaceous Pterosaurs 5 | 백악기 전기에 처음 나타난 익룡 가운데 이름이 ‘토’부터 ‘힌’까지인 속(가나다순) @pterodactyl
+          - 토루크자라 | Torukjara | 백악기 전기 브라질 @pterodactyl
+          - 투판닥틸루스 | Tupandactylus | 백악기 전기 브라질 @pterodactyl
+          - 투푸슈아라 | Tupuxuara | 백악기 전기 브라질 @pterodactyl
+          - 트로페오그나투스 | Tropeognathus | 백악기 전기 브라질 @pterodactyl
+          - 틸로도린쿠스 | Tylodorhynchus | 백악기 전기 영국 @pterodactyl
+          - 판구프테루스 | Pangupterus | 백악기 전기 중국 @pterodactyl
+          - 페이룽구스 | Feilongus | 백악기 전기 중국 @pterodactyl
+          - 포르펙소프테루스 | Forfexopterus | 백악기 전기 중국 @pterodactyl
+          - 푼타니프테루스 | Puntanipterus | 백악기 전기 아르헨티나 @pterodactyl
+          - 프레하노프테루스 | Prejanopterus | 백악기 전기 스페인 @pterodactyl
+          - 프테로다우스트로 | Pterodaustro | 백악기 전기 아르헨티나 @pterodactyl
+          - 프테로필트루스 | Pterofiltrus | 백악기 전기 중국 @pterodactyl
+          - 하미프테루스 | Hamipterus | 백악기 전기 중국 @pterodactyl
+          - 하오프테루스 | Haopterus | 백악기 전기 중국 @pterodactyl
+          - 할리스키아 | Haliskia | 백악기 전기 오스트레일리아 @pterodactyl
+          - 화샤드라코 | Huaxiadraco | 백악기 전기 중국 @pterodactyl
+          - 환허프테루스 | Huanhepterus | 백악기 전기 중국 @pterodactyl
+          - 훙사노프테루스 | Hongshanopterus | 백악기 전기 중국 @pterodactyl
+          - 힌티게르니아 | Hintighernia | 백악기 전기 영국 @pterodactyl
+      + 백악기 후기 익룡 | Late Cretaceous Pterosaurs | 백악기 후기에 처음 나타난 익룡 @pterodactyl
+        + 백악기 후기 익룡 (갈~사) | Late Cretaceous Pterosaurs 1 | 백악기 후기에 처음 나타난 익룡 가운데 이름이 ‘갈’부터 ‘사’까지인 속(가나다순) @pterodactyl
+          - 갈가드라코 | Galgadraco | 백악기 후기 브라질 @pterodactyl
+          - 고비아즈다르코 | Gobiazhdarcho | 백악기 후기 몽골 @pterodactyl
+          - 나바호닥틸루스 | Navajodactylus | 백악기 후기 미국 @pterodactyl
+          - 니포노프테루스 | Nipponopterus | 백악기 후기 일본 @pterodactyl
+          - 닉토사우루스 | Nyctosaurus | 백악기 후기 미국 @pterodactyl
+          - 론코덱테스 | Lonchodectes | 백악기 후기 영국 @pterodactyl
+          - 몬타나즈다르코 | Montanazhdarcho | 백악기 후기 미국 @pterodactyl
+          - 무스키소프테릭스 | Muzquizopteryx | 백악기 후기 멕시코 @pterodactyl
+          - 미모닥틸루스 | Mimodactylus | 백악기 후기 레바논 @pterodactyl
+          - 미스트랄라즈다르코 | Mistralazhdarcho | 백악기 후기 프랑스 @pterodactyl
+          - 미크로투반 | Microtuban | 백악기 후기 레바논 @pterodactyl
+          - 바르바리닥틸루스 | Barbaridactylus | 백악기 후기 모로코 @pterodactyl
+          - 바코니드라코 | Bakonydraco | 백악기 후기 헝가리 @pterodactyl
+          - 벨노프테루스 | Wellnhopterus | 백악기 후기 미국 @pterodactyl
+          - 보골류보비아 | Bogolubovia | 백악기 후기 러시아 @pterodactyl
+          - 볼가드라코 | Volgadraco | 백악기 후기 러시아 @pterodactyl
+          - 사라토비아 | Saratovia | 백악기 후기 러시아 @pterodactyl
+        + 백악기 후기 익룡 (시~이) | Late Cretaceous Pterosaurs 2 | 백악기 후기에 처음 나타난 익룡 가운데 이름이 ‘시’부터 ‘이’까지인 속(가나다순) @pterodactyl
+          - 시무르기아 | Simurghia | 백악기 후기 브라질·모로코 @pterodactyl
+          - 아랄라즈다르코 | Aralazhdarcho | 백악기 후기 카자흐스탄 @pterodactyl
+          - 아람부르기아니아 | Arambourgiania | 백악기 후기 요르단·모로코·미국 @pterodactyl
+          - 아르헨티나드라코 | Argentinadraco | 백악기 후기 아르헨티나 @pterodactyl
+          - 아에로티탄 | Aerotitan | 백악기 후기 아르헨티나 @pterodactyl
+          - 아에토닥틸루스 | Aetodactylus | 백악기 후기 미국 @pterodactyl
+          - 아즈다르코 | Azhdarcho | 백악기 후기 카자흐스탄·타지키스탄·우즈베키스탄 @pterodactyl
+          - 아파토람푸스 | Apatorhamphus | 백악기 후기 모로코 @pterodactyl
+          - 아프로타페자라 | Afrotapejara | 백악기 후기 모로코 @pterodactyl
+          - 알라모닥틸루스 | Alamodactylus | 백악기 후기 미국 @pterodactyl
+          - 알랑카 | Alanqa | 백악기 후기 모로코 @pterodactyl
+          - 알바드라코 | Albadraco | 백악기 후기 루마니아 @pterodactyl
+          - 알키오네 | Alcione | 백악기 후기 모로코 @pterodactyl
+          - 암블리덱테스 | Amblydectes | 백악기 후기 영국 @pterodactyl
+          - 에우라즈다르코 | Eurazhdarcho | 백악기 후기 루마니아 @pterodactyl
+          - 에파파텔로 | Epapatelo | 백악기 후기 앙골라 @pterodactyl
+          - 이나브타닌 | Inabtanin | 백악기 후기 요르단 @pterodactyl
+        + 백악기 후기 익룡 (인~하) | Late Cretaceous Pterosaurs 3 | 백악기 후기에 처음 나타난 익룡 가운데 이름이 ‘인’부터 ‘하’까지인 속(가나다순) @pterodactyl
+          - 인페르노드라콘 | Infernodrakon | 백악기 후기 미국 @pterodactyl
+          - 저장고프테루스 | Zhejiangopterus | 백악기 후기 중국 @pterodactyl
+          - 촉토프테릭스 | Tsogtopteryx | 백악기 후기 몽골 @pterodactyl
+          - 케찰코아틀루스 | Quetzalcoatlus | 백악기 후기 미국 @pterodactyl
+          - 크레토르니스 | Cretornis | 백악기 후기 체코 @pterodactyl
+          - 크리오드라콘 | Cryodrakon | 백악기 후기 캐나다 @pterodactyl
+          - 크세리켑스 | Xericeps | 백악기 후기 모로코 @pterodactyl
+          - 키몰리오르니스 | Cimoliornis | 백악기 후기 영국 @pterodactyl
+          - 키몰리오프테루스 | Cimoliopterus | 백악기 후기 영국·미국 @pterodactyl
+          - 타나토스드라콘 | Thanatosdrakon | 백악기 후기 아르헨티나 @pterodactyl
+          - 테티드라코 | Tethydraco | 백악기 후기 모로코 @pterodactyl
+          - 페로드라코 | Ferrodraco | 백악기 후기 오스트레일리아 @pterodactyl
+          - 포스파토드라코 | Phosphatodraco | 백악기 후기 모로코 @pterodactyl
+          - 프테라노돈 | Pteranodon | 백악기 후기 미국 @pterodactyl
+          - 픽시 | Piksi | 백악기 후기 미국 @pterodactyl
+          - 하체고프테릭스 | Hatzegopteryx | 백악기 후기 루마니아 @pterodactyl
+    + 수장룡 | Plesiosaurs | 네 개의 지느러미발로 바다를 헤엄친 파충류, 목이 긴 무리와 머리가 큰 무리가 있다 @plesiosaur
+      + 트라이아스기 후기·쥐라기 전기 수장룡 | Rhaetian-Early Jurassic Plesiosaurs | 트라이아스기 후기와 쥐라기 전기에 처음 나타난 수장룡 @plesiosaur
+        + 트라이아스기 후기·쥐라기 전기 수장룡 (라~아) | Rhaetian-Early Jurassic Plesiosaurs 1 | 트라이아스기 후기와 쥐라기 전기에 처음 나타난 수장룡 가운데 이름이 ‘라’부터 ‘아’까지인 속(가나다순) @plesiosaur
+          - 라이티코사우루스 | Rhaeticosaurus | 트라이아스기 후기 독일 @pliosaur
+          - 로말레오사우루스 | Rhomaleosaurus | 쥐라기 전기 영국 @pliosaur
+          - 루소넥테스 | Lusonectes | 쥐라기 전기 포르투갈 @plesiosaur
+          - 린트부르미아 | Lindwurmia | 쥐라기 전기 독일 @plesiosaur
+          - 마이어라사우루스 | Meyerasaurus | 쥐라기 전기 독일 @pliosaur
+          - 마크로플라타 | Macroplata | 쥐라기 전기 영국 @pliosaur
+          - 미크로클레이두스 | Microcleidus | 쥐라기 전기 프랑스·독일·룩셈부르크 등 @plesiosaur
+          - 베스트팔리아사우루스 | Westphaliasaurus | 쥐라기 전기 독일 @plesiosaur
+          - 비사노플리오사우루스 | Bishanopliosaurus | 쥐라기 전기~중기 중국 @pliosaur
+          - 스테나로사우루스 | Sthenarosaurus | 쥐라기 전기 영국 @plesiosaur
+          - 스트라테사우루스 | Stratesaurus | 쥐라기 전기 영국 @pliosaur
+          - 실리오사우루스 | Seeleyosaurus | 쥐라기 전기 독일 @plesiosaur
+          - 아르미니사우루스 | Arminisaurus | 쥐라기 전기 독일 @pliosaur
+          - 아르카이오넥트루스 | Archaeonectrus | 쥐라기 전기 영국 @pliosaur
+          - 아발론넥테스 | Avalonnectes | 쥐라기 전기 영국 @pliosaur
+          - 아티코드라콘 | Atychodracon | 트라이아스기 후기~쥐라기 전기 영국 @pliosaur
+        + 트라이아스기 후기·쥐라기 전기 수장룡 (애~히) | Rhaetian-Early Jurassic Plesiosaurs 2 | 트라이아스기 후기와 쥐라기 전기에 처음 나타난 수장룡 가운데 이름이 ‘애’부터 ‘히’까지인 속(가나다순) @plesiosaur
+          - 애닝가사우라 | Anningasaura | 쥐라기 전기 영국 @plesiosaur
+          - 애튼버러사우루스 | Attenborosaurus | 쥐라기 전기 영국 @pliosaur
+          - 에레트모사우루스 | Eretmosaurus | 쥐라기 전기~중기 러시아·영국 @plesiosaur
+          - 에오플레시오사우루스 | Eoplesiosaurus | 쥐라기 전기 영국 @plesiosaur
+          - 에우리사우루스 | Eurysaurus | 쥐라기 전기 프랑스 @plesiosaur
+          - 에우리클레이두스 | Eurycleidus | 쥐라기 전기 영국 @pliosaur
+          - 크리오넥테스 | Cryonectes | 쥐라기 전기 프랑스 @pliosaur
+          - 타우마토드라콘 | Thaumatodracon | 쥐라기 전기 영국 @pliosaur
+          - 탈라시오드라콘 | Thalassiodracon | 트라이아스기 후기~쥐라기 전기 영국 @pliosaur
+          - 프랑코니아사우루스 | Franconiasaurus | 쥐라기 전기 독일 @plesiosaur
+          - 플레시오넥테스 | Plesionectes | 쥐라기 전기 독일 @plesiosaur
+          - 플레시오사우루스 | Plesiosaurus | 쥐라기 전기 영국 @plesiosaur
+          - 플레시오파로스 | Plesiopharos | 쥐라기 전기 포르투갈 @plesiosaur
+          - 플레시오프테리스 | Plesiopterys | 쥐라기 전기 독일 @plesiosaur
+          - 하우피오사우루스 | Hauffiosaurus | 쥐라기 전기 독일·영국 @pliosaur
+          - 히드로리온 | Hydrorion | 쥐라기 전기 독일 @plesiosaur
+      + 쥐라기 중기 수장룡 | Middle Jurassic Plesiosaurs | 쥐라기 중기에 처음 나타난 수장룡 @plesiosaur
+        - 곤드와나넥테스 | Gondwananectes | 쥐라기 중기 칠레 @plesiosaur
+        - 로레노사우루스 | Lorrainosaurus | 쥐라기 중기 프랑스 @pliosaur
+        - 리오플레우로돈 | Liopleurodon | 쥐라기 중기~후기 프랑스·독일·멕시코 등 @pliosaur
+        - 마레사우루스 | Maresaurus | 쥐라기 중기 아르헨티나 @pliosaur
+        - 마르모르넥테스 | Marmornectes | 쥐라기 중기 영국 @pliosaur
+        - 무라이노사우루스 | Muraenosaurus | 쥐라기 중기 영국 @plesiosaur
+        - 보레알로넥테스 | Borealonectes | 쥐라기 중기 캐나다 @pliosaur
+        - 시몰레스테스 | Simolestes | 쥐라기 중기~후기 영국 @pliosaur
+        - 에아르다사우루스 | Eardasaurus | 쥐라기 중기 영국 @pliosaur
+        - 위저우플리오사우루스 | Yuzhoupliosaurus | 쥐라기 중기 중국 @pliosaur
+        - 콜림보사우루스 | Colymbosaurus | 쥐라기 중기~후기 노르웨이·영국 @plesiosaur
+        - 크립토클리두스 | Cryptoclidus | 쥐라기 중기~후기 영국 @plesiosaur
+        - 트리클레이두스 | Tricleidus | 쥐라기 중기 영국 @plesiosaur
+        - 파키코스타사우루스 | Pachycostasaurus | 쥐라기 중기 영국 @pliosaur
+        - 펠로네우스테스 | Peloneustes | 쥐라기 중기 영국 @pliosaur
+        - 피크로클레이두스 | Picrocleidus | 쥐라기 중기 영국 @plesiosaur
+      + 쥐라기 후기 수장룡 | Late Jurassic Plesiosaurs | 쥐라기 후기에 처음 나타난 수장룡 @plesiosaur
+        - 가야르도사우루스 | Gallardosaurus | 쥐라기 후기 쿠바 @pliosaur
+        - 메갈네우사우루스 | Megalneusaurus | 쥐라기 후기 미국 @pliosaur
+        - 바티스폰딜루스 | Bathyspondylus | 쥐라기 후기 영국 @plesiosaur
+        - 비냘레사우루스 | Vinialesaurus | 쥐라기 후기 쿠바 @plesiosaur
+        - 스피트라사우루스 | Spitrasaurus | 쥐라기 후기 노르웨이 @plesiosaur
+        - 앙구아낙스 | Anguanax | 쥐라기 후기 이탈리아 @pliosaur
+        - 오프탈모툴레 | Ophthalmothule | 쥐라기 후기~백악기 전기 노르웨이 @plesiosaur
+        - 유페달리아 | Djupedalia | 쥐라기 후기 노르웨이 @plesiosaur
+        - 키메로사우루스 | Kimmerosaurus | 쥐라기 후기 영국 @plesiosaur
+        - 테이트넥테스 | Tatenectes | 쥐라기 후기 미국 @plesiosaur
+        - 판토사우루스 | Pantosaurus | 쥐라기 후기 미국 @plesiosaur
+        - 플리오사우루스 | Pliosaurus | 쥐라기 후기~백악기 전기 노르웨이·러시아·우크라이나 등 @pliosaur
+      + 백악기 전기 수장룡 | Early Cretaceous Plesiosaurs | 백악기 전기에 처음 나타난 수장룡 @plesiosaur
+        + 백악기 전기 수장룡 (니~스) | Early Cretaceous Plesiosaurs 1 | 백악기 전기에 처음 나타난 수장룡 가운데 이름이 ‘니’부터 ‘스’까지인 속(가나다순) @plesiosaur
+          - 니콜스사우라 | Nichollssaura | 백악기 전기 캐나다 @plesiosaur
+          - 라게나넥테스 | Lagenanectes | 백악기 전기 독일 @plesiosaur
+          - 레이바넥테스 | Leivanectes | 백악기 전기 콜롬비아 @plesiosaur
+          - 렙토클레이두스 | Leptocleidus | 백악기 전기 오스트레일리아·남아프리카 공화국·영국 @plesiosaur
+          - 루스칸 | Luskhan | 백악기 전기 러시아 @pliosaur
+          - 마카이라 | Makhaira | 백악기 전기 러시아 @pliosaur
+          - 몽키라사우루스 | Monquirasaurus | 백악기 전기 콜롬비아 @pliosaur
+          - 벡토클레이두스 | Vectocleidus | 백악기 전기 영국 @plesiosaur
+          - 보야카사우루스 | Boyacasaurus | 백악기 전기 콜롬비아 @pliosaur
+          - 브랑카사우루스 | Brancasaurus | 백악기 전기 독일 @plesiosaur
+          - 사치카사우루스 | Sachicasaurus | 백악기 전기 콜롬비아 @pliosaur
+          - 스테노린코사우루스 | Stenorhynchosaurus | 백악기 전기 콜롬비아 @pliosaur
+        + 백악기 전기 수장룡 (아~하) | Early Cretaceous Plesiosaurs 2 | 백악기 전기에 처음 나타난 수장룡 가운데 이름이 ‘아’부터 ‘하’까지인 속(가나다순) @plesiosaur
+          - 아비소사우루스 | Abyssosaurus | 백악기 전기 러시아 @plesiosaur
+          - 아코스타사우루스 | Acostasaurus | 백악기 전기 콜롬비아 @pliosaur
+          - 에드가로사우루스 | Edgarosaurus | 백악기 전기 미국 @pliosaur
+          - 에로망가사우루스 | Eromangasaurus | 백악기 전기 오스트레일리아 @plesiosaur
+          - 오팔리오넥테스 | Opallionectes | 백악기 전기 오스트레일리아 @plesiosaur
+          - 와푸스카넥테스 | Wapuskanectes | 백악기 전기 캐나다 @plesiosaur
+          - 우무나사우루스 | Umoonasaurus | 백악기 전기 오스트레일리아 @plesiosaur
+          - 유하 | Jucha | 백악기 전기 러시아 @plesiosaur
+          - 캘러웨이아사우루스 | Callawayasaurus | 백악기 전기 콜롬비아 @plesiosaur
+          - 크로노사우루스 | Kronosaurus | 백악기 전기 오스트레일리아 @pliosaur
+          - 하스타넥테스 | Hastanectes | 백악기 전기 영국 @plesiosaur
+      + 백악기 후기 수장룡 | Late Cretaceous Plesiosaurs | 백악기 후기에 처음 나타난 수장룡 @plesiosaur
+        + 백악기 후기 수장룡 (게~세) | Late Cretaceous Plesiosaurs 1 | 백악기 후기에 처음 나타난 수장룡 가운데 이름이 ‘게’부터 ‘세’까지인 속(가나다순) @plesiosaur
+          - 게오르기아사우루스 | Georgiasaurus | 백악기 후기 러시아 @pliosaur
+          - 고니오사우루스 | Goniosaurus | 백악기 후기 네덜란드 @plesiosaur
+          - 나코나넥테스 | Nakonanectes | 백악기 후기 미국 @plesiosaur
+          - 돌리코린콥스 | Dolichorhynchops | 백악기 후기 캐나다·미국 @pliosaur
+          - 디스코사우루스 | Discosaurus | 백악기 후기 미국 @plesiosaur
+          - 레우로스폰딜루스 | Leurospondylus | 백악기 후기 캐나다 @plesiosaur
+          - 리보넥테스 | Libonectes | 백악기 후기 모로코·미국 @plesiosaur
+          - 마네메르구스 | Manemergus | 백악기 후기 모로코 @pliosaur
+          - 마람비오넥테스 | Marambionectes | 백악기 후기 남극 @plesiosaur
+          - 마르티넥테스 | Martinectes | 백악기 후기 미국 @pliosaur
+          - 마우리시오사우루스 | Mauriciosaurus | 백악기 후기 멕시코 @pliosaur
+          - 메가케팔로사우루스 | Megacephalosaurus | 백악기 후기 미국 @pliosaur
+          - 모레노사우루스 | Morenosaurus | 백악기 후기 미국 @plesiosaur
+          - 모르터네리아 | Morturneria | 백악기 후기 남극 @plesiosaur
+          - 베가사우루스 | Vegasaurus | 백악기 후기 남극 @plesiosaur
+          - 브라카우케니우스 | Brachauchenius | 백악기 후기 모로코·미국 @pliosaur
+          - 세르펜티수콥스 | Serpentisuchops | 백악기 후기 미국 @pliosaur
+        + 백악기 후기 수장룡 (술~카) | Late Cretaceous Plesiosaurs 2 | 백악기 후기에 처음 나타난 수장룡 가운데 이름이 ‘술’부터 ‘카’까지인 속(가나다순) @plesiosaur
+          - 술쿠수쿠스 | Sulcusuchus | 백악기 후기 아르헨티나 @pliosaur
+          - 스칼라마그누스 | Scalamagnus | 백악기 후기 미국 @pliosaur
+          - 스틱소사우루스 | Styxosaurus | 백악기 후기 미국 @plesiosaur
+          - 아르헨티노넥테스 | Argentinonectes | 백악기 후기 아르헨티나 @plesiosaur
+          - 아리스토넥테스 | Aristonectes | 백악기 후기 남극·아르헨티나·칠레 @plesiosaur
+          - 아프로사우루스 | Aphrosaurus | 백악기 후기 미국 @plesiosaur
+          - 알렉산드로넥테스 | Alexandronectes | 백악기 후기 뉴질랜드 @plesiosaur
+          - 알베르토넥테스 | Albertonectes | 백악기 후기 캐나다 @plesiosaur
+          - 압티코돈 | Aptychodon | 백악기 후기 체코 @plesiosaur
+          - 에오폴리코틸루스 | Eopolycotylus | 백악기 후기 미국 @pliosaur
+          - 엘라스모사우루스 | Elasmosaurus | 백악기 후기 미국 @plesiosaur
+          - 운옐피아 | Wunyelfia | 백악기 후기 칠레 @plesiosaur
+          - 웅크타힐라 | Unktaheela | 백악기 후기 미국 @pliosaur
+          - 자라파사우라 | Zarafasaura | 백악기 후기 모로코 @plesiosaur
+          - 추부티넥테스 | Chubutinectes | 백악기 후기 아르헨티나 @plesiosaur
+          - 카르디오코락스 | Cardiocorax | 백악기 후기 앙골라 @plesiosaur
+          - 카와넥테스 | Kawanectes | 백악기 후기 아르헨티나 @plesiosaur
+        + 백악기 후기 수장룡 (카~히) | Late Cretaceous Plesiosaurs 3 | 백악기 후기에 처음 나타난 수장룡 가운데 이름이 ‘카’부터 ‘히’까지인 속(가나다순) @plesiosaur
+          - 카이페케아 | Kaiwhekea | 백악기 후기 뉴질랜드 @plesiosaur
+          - 키몰리아사우루스 | Cimoliasaurus | 백악기 후기 미국 @plesiosaur
+          - 탈라소메돈 | Thalassomedon | 백악기 후기 미국 @plesiosaur
+          - 테르미노나타토르 | Terminonatator | 백악기 후기 캐나다 @plesiosaur
+          - 투아랑기사우루스 | Tuarangisaurus | 백악기 후기 뉴질랜드 @plesiosaur
+          - 트래스카사우라 | Traskasaura | 백악기 후기 캐나다 @plesiosaur
+          - 트리나크로메룸 | Trinacromerum | 백악기 후기 캐나다·미국 @pliosaur
+          - 틸릴루아 | Thililua | 백악기 후기 모로코 @pliosaur
+          - 파하사파사우루스 | Pahasapasaurus | 백악기 후기 미국 @pliosaur
+          - 팔물라사우루스 | Palmulasaurus | 백악기 후기 미국 @pliosaur
+          - 폴리코틸루스 | Polycotylus | 백악기 후기 러시아·미국 @pliosaur
+          - 프레스노사우루스 | Fresnosaurus | 백악기 후기 미국 @plesiosaur
+          - 플레시오엘라스모사우루스 | Plesioelasmosaurus | 백악기 후기 미국 @plesiosaur
+          - 플레시오플레우로돈 | Plesiopleurodon | 백악기 후기 미국 @pliosaur
+          - 플루비오넥테스 | Fluvionectes | 백악기 후기 캐나다 @plesiosaur
+          - 후타바사우루스 | Futabasaurus | 백악기 후기 일본 @plesiosaur
+          - 히드로테로사우루스 | Hydrotherosaurus | 백악기 후기 미국 @plesiosaur
+    + 어룡 | Ichthyosaurs | 돌고래처럼 생긴 몸으로 바다에 산 파충류 @ichthyosaur
+      + 트라이아스기 전기 어룡 | Early Triassic Ichthyosaurs | 트라이아스기 전기에 처음 나타난 어룡 @ichthyosaur
+        - 굴로사우루스 | Gulosaurus | 트라이아스기 전기 북아메리카 @ichthyosaur
+        - 그리피아 | Grippia | 트라이아스기 전기 아시아·그린란드·북아메리카 @ichthyosaur
+        - 신미노사우루스 | Xinminosaurus | 트라이아스기 전기 아시아 @ichthyosaur
+        - 옴팔로사우루스 | Omphalosaurus | 트라이아스기 전기 유럽 @ichthyosaur
+        - 우타쓰사우루스 | Utatsusaurus | 트라이아스기 전기 아시아 @ichthyosaur
+        - 이스표르도사우루스 | Isfjordosaurus | 트라이아스기 전기 유럽 @ichthyosaur
+        - 차오후사우루스 | Chaohusaurus | 트라이아스기 전기 아시아 @ichthyosaur
+        - 콰시아노스테오사우루스 | Quasianosteosaurus | 트라이아스기 전기 유럽 @ichthyosaur
+        - 킴보스폰딜루스 | Cymbospondylus | 트라이아스기 전기~중기 북아메리카·유럽 @ichthyosaur
+        - 타이사우루스 | Thaisaurus | 트라이아스기 전기 아시아 @ichthyosaur
+        - 파르비나타토르 | Parvinatator | 트라이아스기 전기 북아메리카 @ichthyosaur
+        - 페소프테릭스 | Pessopteryx | 트라이아스기 전기 유럽 @ichthyosaur
+      + 트라이아스기 중기 어룡 | Middle Triassic Ichthyosaurs | 트라이아스기 중기에 처음 나타난 어룡 @ichthyosaur
+        - 미카도케팔루스 | Mikadocephalus | 트라이아스기 중기 유럽 @ichthyosaur
+        - 믹소사우루스 | Mixosaurus | 트라이아스기 중기 유럽·아시아 @ichthyosaur
+        - 바라쿠다사우로이데스 | Barracudasauroides | 트라이아스기 중기 아시아 @ichthyosaur
+        - 베사노사우루스 | Besanosaurus | 트라이아스기 중기 유럽 @ichthyosaur
+        - 비마니우스 | Wimanius | 트라이아스기 중기 유럽 @ichthyosaur
+        - 샤스타사우루스 | Shastasaurus | 트라이아스기 중기~후기 아시아·유럽·북아메리카 @ichthyosaur
+        - 코네스폰딜루스 | Chonespondylus | 트라이아스기 중기 북아메리카 @ichthyosaur
+        - 콘텍토팔라투스 | Contectopalatus | 트라이아스기 중기 유럽 @ichthyosaur
+        - 탈라토아르콘 | Thalattoarchon | 트라이아스기 중기 북아메리카 @ichthyosaur
+        - 톨로두스 | Tholodus | 트라이아스기 중기 아시아·유럽 @ichthyosaur
+        - 판토모사우루스 | Phantomosaurus | 트라이아스기 중기 유럽 @ichthyosaur
+        - 팔라로돈 | Phalarodon | 트라이아스기 중기 아시아 @ichthyosaur
+        - 페소사우루스 | Pessosaurus | 트라이아스기 중기 유럽 @ichthyosaur
+      + 트라이아스기 후기 어룡 | Late Triassic Ichthyosaurs | 트라이아스기 후기에 처음 나타난 어룡 @ichthyosaur
+        - 구이저우이크티오사우루스 | Guizhouichthyosaurus | 트라이아스기 후기 아시아 @ichthyosaur
+        - 렙토넥테스 | Leptonectes | 트라이아스기 후기~쥐라기 전기 유럽 @ichthyosaur
+        - 렙토프테리기우스 | Leptopterygius | 트라이아스기 후기~쥐라기 전기 유럽 @ichthyosaur
+        - 맥가워니아 | Macgowania | 트라이아스기 후기 북아메리카 @ichthyosaur
+        - 쇼니사우루스 | Shonisaurus | 트라이아스기 후기 북아메리카 @ichthyosaur
+        - 아우로로보레알리아 | Auroroborealia | 트라이아스기 후기 아시아 @ichthyosaur
+        - 악티오사우루스 | Actiosaurus | 트라이아스기 후기 유럽 @ichthyosaur
+        - 이크티오티탄 | Ichthyotitan | 트라이아스기 후기 유럽 @ichthyosaur
+        - 첸이크티오사우루스 | Qianichthyosaurus | 트라이아스기 후기 아시아 @ichthyosaur
+        - 칼리포르노사우루스 | Californosaurus | 트라이아스기 후기 북아메리카 @ichthyosaur
+        - 캘러웨이아 | Callawayia | 트라이아스기 후기 북아메리카 @ichthyosaur
+        - 토레토크네무스 | Toretocnemus | 트라이아스기 후기 북아메리카 @ichthyosaur
+        - 허드슨엘피디아 | Hudsonelpidia | 트라이아스기 후기 북아메리카 @ichthyosaur
+        - 히말라야사우루스 | Himalayasaurus | 트라이아스기 후기 아시아 @ichthyosaur
+      + 쥐라기 전기 어룡 | Early Jurassic Ichthyosaurs | 쥐라기 전기에 처음 나타난 어룡 @ichthyosaur
+        - 데아르크마라 | Dearcmhara | 쥐라기 전기~중기 유럽 @ichthyosaur
+        - 마그니프테리기우스 | Magnipterygius | 쥐라기 전기 유럽 @ichthyosaur
+        - 수에보레비아탄 | Suevoleviathan | 쥐라기 전기 유럽 @ichthyosaur
+        - 스테노프테리기우스 | Stenopterygius | 쥐라기 전기 유럽 @ichthyosaur
+        - 에우리노사우루스 | Eurhinosaurus | 쥐라기 전기 유럽 @ichthyosaur
+        - 엑스칼리보사우루스 | Excalibosaurus | 쥐라기 전기 유럽 @ichthyosaur
+        - 왈리사우루스 | Wahlisaurus | 쥐라기 전기 유럽 @ichthyosaur
+        - 이크티오사우루스 | Ichthyosaurus | 쥐라기 전기 유럽 @ichthyosaur
+        - 템노돈토사우루스 | Temnodontosaurus | 쥐라기 전기 유럽 @ichthyosaur
+        - 하우피오프테릭스 | Hauffiopteryx | 쥐라기 전기 유럽 @ichthyosaur
+      + 쥐라기 중기·후기 어룡 | Middle-Late Jurassic Ichthyosaurs | 쥐라기 중기와 후기에 처음 나타난 어룡 @ichthyosaur
+        + 쥐라기 중기·후기 어룡 (난~오) | Middle-Late Jurassic Ichthyosaurs 1 | 쥐라기 중기와 후기에 처음 나타난 어룡 가운데 이름이 ‘난’부터 ‘오’까지인 속(가나다순) @ichthyosaur
+          - 난노프테리기우스 | Nannopterygius | 쥐라기 후기 유럽 @ichthyosaur
+          - 몰레사우루스 | Mollesaurus | 쥐라기 중기 남아메리카 @ichthyosaur
+          - 브라키프테리기우스 | Brachypterygius | 쥐라기 후기 유럽 @ichthyosaur
+          - 숨파야 | Sumpalla | 쥐라기 후기 남아메리카 @ichthyosaur
+          - 아르고비사우루스 | Argovisaurus | 쥐라기 중기 유럽 @ichthyosaur
+          - 아르트로프테리기우스 | Arthropterygius | 쥐라기 후기 북아메리카 @ichthyosaur
+          - 아이기로사우루스 | Aegirosaurus | 쥐라기 후기 유럽 @ichthyosaur
+          - 아쿠에츠팔린 | Acuetzpalin | 쥐라기 후기 북아메리카 @ichthyosaur
+          - 야누사우루스 | Janusaurus | 쥐라기 후기 유럽 @ichthyosaur
+          - 야시코비아 | Yasykovia | 쥐라기 후기 러시아 @ichthyosaur
+          - 오프탈모사우루스 | Ophthalmosaurus | 쥐라기 중기~후기 유럽·북아메리카·남아메리카 @ichthyosaur
+        + 쥐라기 중기·후기 어룡 (운~하) | Middle-Late Jurassic Ichthyosaurs 2 | 쥐라기 중기와 후기에 처음 나타난 어룡 가운데 이름이 ‘운’부터 ‘하’까지인 속(가나다순) @ichthyosaur
+          - 운도로사우루스 | Undorosaurus | 쥐라기 후기 러시아 @ichthyosaur
+          - 차카이코사우루스 | Chacaicosaurus | 쥐라기 중기 남아메리카 @ichthyosaur
+          - 카이풀리사우루스 | Caypullisaurus | 쥐라기 후기~백악기 전기 남아메리카 @ichthyosaur
+          - 카자흐스타노사우루스 | Kazakhstanosaurus | 쥐라기 후기 아시아 @ichthyosaur
+          - 카투토사우루스 | Catutosaurus | 쥐라기 후기 남아메리카 @ichthyosaur
+          - 크리오프테리기우스 | Cryopterygius | 쥐라기 후기 유럽 @ichthyosaur
+          - 탈라소드라코 | Thalassodraco | 쥐라기 중기 유럽 @ichthyosaur
+          - 파라사우루스 | Parrassaurus | 쥐라기 후기 북아메리카 @ichthyosaur
+          - 팔벤니아 | Palvennia | 쥐라기 후기 유럽 @ichthyosaur
+          - 하발리사우루스 | Jabalisaurus | 쥐라기 후기 북아메리카 @ichthyosaur
+      + 백악기 어룡 | Cretaceous Ichthyosaurs | 백악기에 처음 나타난 마지막 어룡 @ichthyosaur
+        - 레니니아 | Leninia | 백악기 전기 유럽 @ichthyosaur
+        - 마이아스폰딜루스 | Maiaspondylus | 백악기 후기 북아메리카 @ichthyosaur
+        - 말라와니아 | Malawania | 백악기 전기 아시아 @ichthyosaur
+        - 무이스카사우루스 | Muiscasaurus | 백악기 전기 남아메리카 @ichthyosaur
+        - 스벨토넥테스 | Sveltonectes | 백악기 전기 유럽 @ichthyosaur
+        - 시스테로니아 | Sisteronia | 백악기 전기 유럽 @ichthyosaur
+        - 심비르스키아사우루스 | Simbirskiasaurus | 백악기 전기 러시아 @ichthyosaur
+        - 아캄프토넥테스 | Acamptonectes | 백악기 전기~후기 유럽 @ichthyosaur
+        - 아타바스카사우루스 | Athabascasaurus | 백악기 전기 북아메리카 @ichthyosaur
+        - 케일하우이아 | Keilhauia | 백악기 전기 유럽 @ichthyosaur
+        - 키히티수카 | Kyhytysuka | 백악기 전기 남아메리카 @ichthyosaur
+        - 플라티프테리기우스 | Platypterygius | 백악기 후기 유럽 @ichthyosaur
+      + 어룡에 가까운 무리 | Ichthyosaur Relatives | 어룡과 한 갈래이지만 어룡은 아닌 트라이아스기 전기·중기의 파충류 @ichthyoform
+        - 난창고사우루스 | Nanchangosaurus | 트라이아스기 중기 아시아 @ichthyoform
+        - 스클레로코르무스 | Sclerocormus | 트라이아스기 전기 아시아 @ichthyoform
+        - 에레트모리피스 | Eretmorhipis | 트라이아스기 전기 아시아 @ichthyoform
+        - 카르토린쿠스 | Cartorhynchus | 트라이아스기 전기 아시아 @ichthyoform
+        - 파라후페수쿠스 | Parahupehsuchus | 트라이아스기 전기 아시아 @ichthyoform
+        - 후페수쿠스 | Hupehsuchus | 트라이아스기 중기 아시아 @ichthyoform
+    + 모사사우루스류 | Mosasauroids | 백악기 바다에 산 도마뱀 무리, 뱀·도마뱀과 가깝다 @mosasaur
+      + 모사사우루스과 | Mosasauridae | 백악기 후기 바다를 지배한 거대한 바다 도마뱀 @mosasaur
+        + 모사사우루스과 (가~앙) | Mosasauridae 1 | 백악기 후기 바다를 지배한 거대한 바다 도마뱀 가운데 이름이 ‘가’부터 ‘앙’까지인 속(가나다순) @mosasaur
+          - 가비알리미무스 | Gavialimimus | 백악기 후기 모로코 @mosasaur
+          - 고로뇨사우루스 | Goronyosaurus | 백악기 후기 나이지리아·니제르 @mosasaur
+          - 그나토모르티스 | Gnathomortis | 백악기 후기 미국 @mosasaur
+          - 글로비덴스 | Globidens | 백악기 후기 미국·모로코 @mosasaur
+          - 댈러사우루스 | Dallasaurus | 백악기 후기 미국 @mosasaur
+          - 라토플라테카르푸스 | Latoplatecarpus | 백악기 후기 캐나다 @mosasaur
+          - 러셀로사우루스 | Russellosaurus | 백악기 후기 미국 @mosasaur
+          - 로메오사우루스 | Romeosaurus | 백악기 후기 이탈리아 @mosasaur
+          - 메가프테리기우스 | Megapterygius | 백악기 후기 일본 @mosasaur
+          - 모사사우루스 | Mosasaurus | 백악기 후기 네덜란드·벨기에·미국 @mosasaur
+          - 모아나사우루스 | Moanasaurus | 백악기 후기 뉴질랜드 @mosasaur
+          - 바예시요사우루스 | Vallecillosaurus | 백악기 후기 멕시코 @mosasaur
+          - 사라보사우루스 | Sarabosaurus | 백악기 후기 미국 @mosasaur
+          - 셀마사우루스 | Selmasaurus | 백악기 후기 미국 @mosasaur
+          - 아이기알로사우루스 | Aigialosaurus | 백악기 후기 크로아티아 @mosasaur
+          - 앙골라사우루스 | Angolasaurus | 백악기 후기 앙골라 @mosasaur
+        + 모사사우루스과 (야~탈) | Mosasauridae 2 | 백악기 후기 바다를 지배한 거대한 바다 도마뱀 가운데 이름이 ‘야’부터 ‘탈’까지인 속(가나다순) @mosasaur
+          - 야과라사우루스 | Yaguarasaurus | 백악기 후기 콜롬비아 @mosasaur
+          - 에레미아사우루스 | Eremiasaurus | 백악기 후기 모로코 @mosasaur
+          - 에오나타토르 | Eonatator | 백악기 후기 미국·콜롬비아·스웨덴 @mosasaur
+          - 엑테노사우루스 | Ectenosaurus | 백악기 후기 미국 @mosasaur
+          - 요르문간드르 | Jormungandr | 백악기 후기 미국 @mosasaur
+          - 이그다마노사우루스 | Igdamanosaurus | 백악기 후기 니제르 @mosasaur
+          - 카르소사우루스 | Carsosaurus | 백악기 후기 슬로베니아 @mosasaur
+          - 카리노덴스 | Carinodens | 백악기 후기 네덜란드·모로코 @mosasaur
+          - 카이카이필루 | Kaikaifilu | 백악기 후기 남극 @mosasaur
+          - 코멘사우루스 | Komensaurus | 백악기 후기 슬로베니아 @mosasaur
+          - 쿠리소돈 | Kourisodon | 백악기 후기 일본 @mosasaur
+          - 크세노덴스 | Xenodens | 백악기 후기 모로코 @mosasaur
+          - 클리다스테스 | Clidastes | 백악기 후기 미국 @mosasaur
+          - 킨자리아 | Khinjaria | 백악기 후기 모로코 @mosasaur
+          - 타니파사우루스 | Taniwhasaurus | 백악기 후기 뉴질랜드·남극·일본 @mosasaur
+          - 탈라소티탄 | Thalassotitan | 백악기 후기 모로코 @mosasaur
+        + 모사사우루스과 (테~할) | Mosasauridae 3 | 백악기 후기 바다를 지배한 거대한 바다 도마뱀 가운데 이름이 ‘테’부터 ‘할’까지인 속(가나다순) @mosasaur
+          - 테티사우루스 | Tethysaurus | 백악기 후기 모로코 @mosasaur
+          - 틸로사우루스 | Tylosaurus | 백악기 후기 미국 @mosasaur
+          - 판노니아사우루스 | Pannoniasaurus | 백악기 후기 헝가리 @mosasaur
+          - 포스포로사우루스 | Phosphorosaurus | 백악기 후기 벨기에·일본 @mosasaur
+          - 프로그나토돈 | Prognathodon | 백악기 후기 벨기에·미국 @mosasaur
+          - 프리미티부스 | Primitivus | 백악기 후기 이탈리아 @mosasaur
+          - 플라테카르푸스 | Platecarpus | 백악기 후기 미국 @mosasaur
+          - 플레시오틸로사우루스 | Plesiotylosaurus | 백악기 후기 미국 @mosasaur
+          - 플레시오플라테카르푸스 | Plesioplatecarpus | 백악기 후기 미국 @mosasaur
+          - 플로토사우루스 | Plotosaurus | 백악기 후기 미국 @mosasaur
+          - 플루리덴스 | Pluridens | 백악기 후기 니제르·나이지리아·모로코 @mosasaur
+          - 플리오플라테카르푸스 | Plioplatecarpus | 백악기 후기 벨기에·미국·캐나다 @mosasaur
+          - 하시아사우루스 | Haasiasaurus | 백악기 후기 이스라엘 @mosasaur
+          - 할리사우루스 | Halisaurus | 백악기 후기 미국·모로코 @mosasaur
+      + 그 밖의 모사사우루스상과 | Other Mosasauroids | 모사사우루스과에 들지 않는 작은 바다 도마뱀 @mosasauroid
+        - 가가나이아스 | Kaganaias | 백악기 전기 일본 @mosasauroid
+        - 돌리코사우루스 | Dolichosaurus | 백악기 후기 영국 @mosasauroid
+        - 메솔렙토스 | Mesoleptos | 백악기 후기 슬로베니아 @mosasauroid
+        - 아드리오사우루스 | Adriosaurus | 백악기 후기 슬로베니아·크로아티아 @mosasauroid
+        - 아파니조크네무스 | Aphanizocnemus | 백악기 후기 이탈리아 @mosasauroid
+        - 악테오사우루스 | Acteosaurus | 백악기 후기 슬로베니아 @mosasauroid
+        - 에이돌로사우루스 | Eidolosaurus | 백악기 후기 크로아티아 @mosasauroid
+        - 코니아사우루스 | Coniasaurus | 백악기 후기 영국·미국 @mosasauroid
+        - 포르투나타사우루스 | Portunatasaurus | 백악기 후기 크로아티아 @mosasauroid
+        - 폰토사우루스 | Pontosaurus | 백악기 후기 크로아티아·레바논 @mosasauroid
+    + 그 밖의 고대 파충류 | Other Ancient Reptiles | 공룡 시대의 다른 파충류 가운데 이름난 속 @nothosaur
+      + 트라이아스기 바다 파충류 | Triassic Marine Reptiles | 노토사우루스류·판치류처럼 트라이아스기 바다와 물가에 산 파충류 @nothosaur
+        - 노토사우루스 | Nothosaurus | 트라이아스기 중기 독일·이탈리아·중국 @nothosaur
+        - 디노케팔로사우루스 | Dinocephalosaurus | 트라이아스기 중기 중국 @nothosaur
+        - 라리오사우루스 | Lariosaurus | 트라이아스기 중기 이탈리아·스페인 @nothosaur
+        - 케레시오사우루스 | Ceresiosaurus | 트라이아스기 중기 스위스·이탈리아 @nothosaur
+        - 케이초우사우루스 | Keichousaurus | 트라이아스기 중기 중국 @nothosaur
+        - 키아모두스 | Cyamodus | 트라이아스기 중기 독일 @placodont
+        - 타니스트로페우스 | Tanystropheus | 트라이아스기 중기 이탈리아·스위스 @nothosaur
+        - 탈라토사우루스 | Thalattosaurus | 트라이아스기 후기 미국 @nothosaur
+        - 파키플레우로사우루스 | Pachypleurosaurus | 트라이아스기 중기 스위스·이탈리아 @nothosaur
+        - 플라코두스 | Placodus | 트라이아스기 중기 독일 @placodont
+        - 헤노두스 | Henodus | 트라이아스기 후기 독일 @placodont
+      + 초기 지배파충류와 악어 무리 | Early Archosaurs and Crocodile Kin | 공룡과 가까운 초기 지배파충류와 악어 쪽 무리 @croc
+        - 다코사우루스 | Dakosaurus | 쥐라기 후기 독일 @croc
+        - 데스마토수쿠스 | Desmatosuchus | 트라이아스기 후기 미국 @croc
+        - 데이노수쿠스 | Deinosuchus | 백악기 후기 미국 @croc
+        - 루티오돈 | Rutiodon | 트라이아스기 후기 미국 @croc
+        - 메트리오린쿠스 | Metriorhynchus | 쥐라기 중기~후기 영국·프랑스 @croc
+        - 사르코수쿠스 | Sarcosuchus | 백악기 전기 니제르 @croc
+        - 에리트로수쿠스 | Erythrosuchus | 트라이아스기 중기 남아프리카 공화국 @croc
+        - 에우파르케리아 | Euparkeria | 트라이아스기 전기~중기 남아프리카 공화국 @croc
+        - 포스토수쿠스 | Postosuchus | 트라이아스기 후기 미국 @croc
+        - 프로테로수쿠스 | Proterosuchus | 트라이아스기 전기 남아프리카 공화국 @croc
+  # <<< 공룡이 아닌 고대 파충류

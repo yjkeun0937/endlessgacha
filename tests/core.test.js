@@ -227,3 +227,70 @@ test('v0.6: 부모 그룹은 자식 그룹 배치의 가운데에 있고, 자식
     for (const { parent, da } of arcs) if (L.groups[parent].children.length === 1) assert.ok(Math.abs(da) < 1e-6, `${L.id}: 자식 하나인 연결선이 꺾임`);
   }
 });
+
+// v0.8 화면 분할: 칸 여러 개가 의존 관계를 지키며 그룹을 나눠 보여 준다
+function simulateLanes(L, visits, k, visitDeps) {
+  const { need, succ } = visitDeps(L, visits);
+  const taken = new Uint8Array(visits.length);
+  const doneAt = new Array(visits.length).fill(-1);
+  const startAt = new Array(visits.length).fill(-1);
+  const order = [];
+  const busy = Array.from({ length: k }, () => null); // [visit, 끝나는 때]
+  let t = 0;
+  while (order.length < visits.length || busy.some(Boolean)) {
+    for (let l = 0; l < k; l++) {
+      if (busy[l]) continue;
+      let best = -1;
+      for (let i = 0; i < visits.length; i++) if (!taken[i] && need[i] === 0) { best = i; break; }
+      if (best < 0) continue;
+      taken[best] = 1; startAt[best] = t; order.push(best);
+      busy[l] = [best, t + 1 + (best % 3)]; // 그룹마다 걸리는 시간이 다르다
+    }
+    t++;
+    for (let l = 0; l < k; l++) {
+      if (busy[l] && busy[l][1] <= t) { const i = busy[l][0]; doneAt[i] = t; for (const j of succ[i]) need[j]--; busy[l] = null; }
+    }
+    if (t > 100000) throw new Error('멈춤');
+  }
+  return { order, startAt, doneAt };
+}
+
+test('v0.8: 분할 칸 배치와 의존 관계(1칸이면 원래 순서, 여러 칸이면 자손 그룹이 먼저 끝난다)', async () => {
+  const { visitDeps, laneRects } = await import('../js/screens/process.js');
+  assert.equal(laneRects(1, 1600, 900).length, 1);
+  const r2 = laneRects(2, 1600, 900), r4 = laneRects(4, 1600, 900);
+  assert.equal(r2.length, 2); assert.equal(r4.length, 4);
+  for (const rs of [r2, r4]) for (let a = 0; a < rs.length; a++) for (let b = a + 1; b < rs.length; b++) {
+    const A = rs[a], B = rs[b];
+    assert.ok(A.x + A.w <= B.x || B.x + B.w <= A.x || A.y + A.h <= B.y || B.y + B.h <= A.y, '칸이 겹친다');
+  }
+  for (const id of ['livestock', 'dinosaurs', 'world']) {
+    const L = prepareLineage(JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url))));
+    let seed = 11;
+    const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const st = newLinState(L);
+    resolvePull(L, st, rollDraws(L, 400, rng, 0));
+    const { visits } = resolvePull(L, st, rollDraws(L, 400, rng, 0));
+    const one = simulateLanes(L, visits, 1, visitDeps);
+    assert.deepEqual(one.order, visits.map((_, i) => i), `${id}: 1칸 순서`);
+    const under = (a, b) => { for (let x = a; x >= 0; x = L.groups[x].parent) if (x === b) return true; return false; };
+    for (const k of [2, 4]) {
+      const sim = simulateLanes(L, visits, k, visitDeps);
+      for (let j = 0; j < visits.length; j++) for (let i = 0; i < j; i++) {
+        if (under(visits[i].g, visits[j].g)) assert.ok(sim.doneAt[i] <= sim.startAt[j], `${id} ${k}칸: ${i} → ${j}`);
+      }
+    }
+  }
+});
+
+test('v0.8: 공룡 계통의 공룡이 아닌 고대 파충류 그룹', () => {
+  const L = prepareLineage(JSON.parse(readFileSync(new URL('../data/dinosaurs.json', import.meta.url))));
+  for (const g of L.groups) assert.ok(g.cards.length <= 20, g.n);
+  const gi = L.groups.findIndex((g) => g.n === '공룡이 아닌 고대 파충류');
+  assert.ok(gi > 0 && L.groups[gi].parent === 0);
+  const inside = (ci) => { for (let x = L.cards[ci].g; x >= 0; x = L.groups[x].parent) if (x === gi) return true; return false; };
+  const cards = L.cards.filter((c, ci) => c.c < 0 && inside(ci));
+  assert.ok(cards.length >= 500, `${cards.length}장`);
+  for (const c of cards) assert.ok(c.t[0].endsWith('공룡은 아니다.'), c.n);
+  assert.ok(L.book && L.book.length > 20);
+});
