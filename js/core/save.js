@@ -24,6 +24,7 @@ export function newSave(nowMs) {
     procSpeed: 1, // 뽑기 후 처리 배속 (1·2·3), 모든 계통 공통
     procAuto: false, // 뽑기 후 처리 자동 진행(▶) 여부, 모든 계통 공통
     procSplit: 1, // v0.8: 뽑기 후 처리 화면 분할(1·2·4), 모든 계통 공통
+    audio: { bgm: true, bgmVol: 0.7, sfx: true, sfxVol: 1 }, // v0.10: 소리 설정 (음량 0~1)
   };
 }
 
@@ -56,12 +57,15 @@ export function loadSave(storage, nowMs) {
     const s = JSON.parse(raw);
     if (!s || s.v !== SAVE_VERSION) return newSave(nowMs);
     const d = newSave(nowMs);
+    // v0.10 이전 저장: 개발 도구의 효과음 켜기를 소리 설정으로 옮긴다
+    const audio = { ...d.audio, ...(s.audio || (s.dev && s.dev.sound === false ? { sfx: false } : {})) };
     return {
       ...d, ...s,
       tickets: { ...d.tickets, ...s.tickets },
       sort: { pull: { ...d.sort.pull, ...(s.sort || {}).pull }, book: { ...d.sort.book, ...(s.sort || {}).book } },
       dev: { ...d.dev, ...s.dev },
       stats: { ...d.stats, ...s.stats },
+      audio,
     };
   } catch (e) {
     return newSave(nowMs);

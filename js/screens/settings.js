@@ -1,10 +1,13 @@
-// 설정 화면: 설정 항목은 아직 비워 두고, 개발 버전에서는 개발용 설정과 도구를 함께 둔다.
+// 설정 화면: 소리 설정(v0.10)과, 개발 버전에서는 개발용 설정과 도구를 함께 둔다.
 import { h, icons, toast, dialog, n } from '../ui/dom.js';
 import { setCoins, coinNow } from '../core/coins.js';
 import { COIN_MAX, COIN_UNIT, DISCOVERY_RATE } from '../core/rules.js';
 import { rollDraws, resolvePull, newLinState, lineageStats } from '../core/game.js';
 import { SAVE_KEY } from '../core/save.js';
 import { setSoundEnabled, sfxFull } from '../ui/fx.js';
+import { setVolumes } from '../audio/mixer.js';
+import { setBgmEnabled, setBgmOverride, bgmOverride, bgmNow } from '../audio/bgm.js';
+import { BARS } from '../core/music.js';
 
 export function settingsScreen(app, root) {
   const page = h('div', { class: 'page' });
@@ -21,7 +24,7 @@ export function settingsScreen(app, root) {
     const row = (k, ...v) => h('div', { class: 'devrow' }, h('span', { class: 'k' }, k), ...v);
     const btn = (label, fn, cls = '') => h('button', { class: `btn small ${cls}`, onclick: async () => { await fn(); app.persist(); render(); } }, label);
     const coinVal = h('span', { class: 'val num' });
-    const offTick = app.onTick(() => { coinVal.textContent = app.coinWhole(); });
+    const offTick = app.onTick(() => { coinVal.textContent = app.coinWhole(); if (app.now() % 500 < 100) showPos(); });
     coinVal.textContent = app.coinWhole();
     cleanup = offTick;
 
@@ -33,8 +36,30 @@ export function settingsScreen(app, root) {
     const disc = h('select', {}, [[null, '기본 (0.001%)'], [0.01, '1%'], [0.1, '10%'], [0.5, '50%']].map(([v, t]) =>
       h('option', { value: v === null ? '' : v, selected: (sv.dev.discovery ?? null) === v }, t)));
     disc.addEventListener('change', () => { sv.dev.discovery = disc.value === '' ? null : Number(disc.value); app.persist(); });
-    const sound = h('input', { type: 'checkbox', checked: sv.dev.sound });
-    sound.addEventListener('change', () => { sv.dev.sound = sound.checked; setSoundEnabled(sound.checked); app.persist(); if (sound.checked) sfxFull(); });
+    // 소리: 켜기 + 음량 막대(0~100). 막대를 움직이는 동안 바로 반영하고, 놓을 때 저장한다.
+    const au = sv.audio;
+    const volRow = (label, onKey, volKey, apply, preview) => {
+      const on = h('input', { type: 'checkbox', checked: au[onKey] });
+      const pct = h('span', { class: 'val num', style: { minWidth: '64px' } }, `${Math.round(au[volKey] * 100)}%`);
+      const bar = h('input', { type: 'range', min: 0, max: 100, step: 1, value: Math.round(au[volKey] * 100), class: 'vol', disabled: !au[onKey] });
+      bar.addEventListener('input', () => { au[volKey] = Number(bar.value) / 100; pct.textContent = `${bar.value}%`; setVolumes({ [volKey === 'bgmVol' ? 'bgm' : 'sfx']: au[volKey] }); });
+      bar.addEventListener('change', () => { app.persist(); if (preview) preview(); });
+      on.addEventListener('change', () => { au[onKey] = on.checked; bar.disabled = !on.checked; apply(on.checked); app.persist(); if (on.checked && preview) preview(); });
+      return row(label, h('label', { class: 'toggle' }, on, '켜기'), bar, pct);
+    };
+    const bgmRow = volRow('배경음악', 'bgm', 'bgmVol', (x) => setBgmEnabled(x));
+    const sfxRow = volRow('효과음', 'sfx', 'sfxVol', (x) => setSoundEnabled(x), () => sfxFull());
+    // 개발 도구: 곡 골라 듣기
+    const trackSel = h('select', {}, [['', '화면에 따름'], ['title', '1 시작 화면'], ['pull', '2 뽑기 화면'], ['draw', '3 뽑기 연출'], ['book', '4 도감']]
+      .map(([v, t]) => h('option', { value: v, selected: (bgmOverride() || '') === v }, t)));
+    trackSel.addEventListener('change', () => { setBgmOverride(trackSel.value || null); });
+    const trackPos = h('span', { class: 'num', style: { color: '#6A6A66' } });
+    const NAMES = { title: '1 시작', pull: '2 뽑기', draw: '3 연출', book: '4 도감' };
+    const showPos = () => {
+      const p = bgmNow();
+      trackPos.textContent = !sv.audio.bgm ? '배경음악 꺼짐' : p ? `지금: ${NAMES[p.track]} · ${p.bar + 1}/${BARS}마디 · ${p.pass + 1}번째 반복` : '화면을 한 번 누르면 시작합니다';
+    };
+    showPos();
     const procView = h('select', {}, [['tree', '계통수 안 (v0.3)'], ['panel', '카드 패널 (v0.2)']].map(([v, t]) => h('option', { value: v, selected: (sv.dev.procView || 'tree') === v }, t)));
     procView.addEventListener('change', () => { sv.dev.procView = procView.value; app.persist(); });
     const bigTest = h('input', { type: 'checkbox', checked: !!sv.dev.bigTest });
@@ -61,7 +86,9 @@ export function settingsScreen(app, root) {
 
     page.append(
       h('h2', {}, '설정'),
-      h('p', { style: { color: '#6A6A66' } }, '설정 항목은 아직 없습니다.'),
+      h('h3', {}, '소리'),
+      bgmRow,
+      sfxRow,
       h('div', { class: 'devbox' },
         h('h2', { style: { marginTop: '14px' } }, '개발용 설정과 도구'),
         h('p', { style: { color: '#8A6A2A', marginTop: 0 } }, '개발 버전에서만 보입니다. 1.0부터는 숨깁니다.'),
@@ -85,7 +112,8 @@ export function settingsScreen(app, root) {
         h('h3', {}, '화면'),
         row('카드 그림 색 수', pal, h('span', { style: { color: '#6A6A66' } }, '계통 단위 한 장의 공용 팔레트 (16·32·256색 비교)')),
         row('작은 카드의 영문명', h('label', { class: 'toggle' }, hideEn, '카드 폭 70px 이하에서 숨기기')),
-        row('효과음 (시험)', h('label', { class: 'toggle' }, sound, '게이지가 차는 소리와 가득 찼을 때 소리')),
+        h('h3', {}, '배경음악'),
+        row('곡 골라 듣기', trackSel, trackPos),
         h('h3', {}, '계통과 저장'),
         row('대형 시험 계통 (약 4,000장)', h('label', { class: 'toggle' }, bigTest, '켜면 계통 목록에 추가 (다시 불러옴)')),
         row('계통', btn('모든 계통 열기', () => { app.order.forEach((id) => { if (!sv.opened.includes(id)) sv.opened.push(id); }); toast(app, '모든 계통을 열었습니다'); }),

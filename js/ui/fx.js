@@ -1,5 +1,7 @@
 // 시각 효과(입자 터짐)와 시험용 효과음
 // 효과음은 파일 없이 Web Audio로 합성한다. 브라우저 정책상 첫 터치·클릭 뒤부터 소리가 난다.
+import { audioCtx, sfxOut, isUnlocked, duck } from '../audio/mixer.js';
+export { primeAudio } from '../audio/mixer.js';
 
 // ------------------------------------------------------------ 입자
 // layer: 위치 기준이 되는 요소(무대 좌표와 같은 화면 요소). x, y: 무대 좌표
@@ -50,25 +52,14 @@ export function bigBurst(layer, x, y, colors, z = 19) {
 }
 
 // ------------------------------------------------------------ 효과음
-let ctx = null;
+// v0.10부터 소리 문맥은 배경음악과 함께 js/audio/mixer.js가 맡는다. 효과음은 sfx 출력(음량 설정)으로 나간다.
+
 let enabled = true;
 export function setSoundEnabled(on) { enabled = on; }
 
 function audio() {
-  if (!enabled) return null;
-  if (!ctx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    ctx = new AC();
-  }
-  if (ctx.state === 'suspended') ctx.resume();
-  return ctx;
-}
-
-// 첫 사용자 입력 때 오디오를 깨워 둔다 (모바일 브라우저 정책)
-export function primeAudio() {
-  const wake = () => { if (enabled) audio(); window.removeEventListener('pointerdown', wake); };
-  window.addEventListener('pointerdown', wake);
+  if (!enabled || !isUnlocked()) return null;
+  return audioCtx();
 }
 
 // 게이지가 차오르는 소리: ms 동안 음이 올라가며 짧은 틱이 이어진다
@@ -87,7 +78,7 @@ export function sfxFill(ms) {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.06, t + 0.004);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
-    o.connect(g).connect(a.destination);
+    o.connect(g).connect(sfxOut());
     o.start(t);
     o.stop(t + 0.05);
   }
@@ -106,7 +97,7 @@ export function sfxFull() {
     g.gain.setValueAtTime(0.0001, t0 + dt);
     g.gain.exponentialRampToValueAtTime(0.16, t0 + dt + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.45);
-    o.connect(g).connect(a.destination);
+    o.connect(g).connect(sfxOut());
     o.start(t0 + dt);
     o.stop(t0 + dt + 0.5);
   });
@@ -117,6 +108,7 @@ export function sfxTada() {
   const a = audio();
   if (!a) return;
   const t0 = a.currentTime + 0.02;
+  duck(0.35, 1.0);
   const note = (f, at, len, vol, type = 'triangle') => {
     const o = a.createOscillator();
     const g = a.createGain();
@@ -126,7 +118,7 @@ export function sfxTada() {
     g.gain.exponentialRampToValueAtTime(vol, t0 + at + 0.015);
     g.gain.setValueAtTime(vol, t0 + at + len * 0.35);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
-    o.connect(g).connect(a.destination);
+    o.connect(g).connect(sfxOut());
     o.start(t0 + at);
     o.stop(t0 + at + len + 0.05);
   };

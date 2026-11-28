@@ -1,4 +1,4 @@
-// 무한뽑기 v0.1 시작점
+// 무한뽑기 시작점
 import { VERSION, COIN_MAX } from './core/rules.js';
 import { coinNow, formatPrecise, formatWhole, formatMax, msToNextTick } from './core/coins.js';
 import { prepareLineage } from './core/game.js';
@@ -7,6 +7,8 @@ import { loadSave, writeSave, linStateFrom, linStateTo } from './core/save.js';
 import { setupStage } from './ui/stage.js';
 import { h } from './ui/dom.js';
 import { primeAudio, setSoundEnabled } from './ui/fx.js';
+import { setVolumes } from './audio/mixer.js';
+import { initBgm, bgmForScreen } from './audio/bgm.js';
 import { startScreen } from './screens/start.js';
 import { pullScreen } from './screens/pull.js';
 import { resultScreen } from './screens/result.js';
@@ -65,6 +67,7 @@ app.go = (name, params = {}) => {
   const scr = h('div', { class: 'screen' });
   app.stage.querySelectorAll('.screen').forEach((x) => x.remove());
   app.stage.append(scr);
+  bgmForScreen(name);
   current = SCREENS[name](app, scr, params) || {};
   current.name = name;
 };
@@ -73,7 +76,10 @@ app.go = (name, params = {}) => {
 async function boot() {
   app.view = setupStage(app, document.getElementById('viewport'), app.stage);
   app.save = loadSave(localStorage, app.now());
-  setSoundEnabled(app.save.dev.sound);
+  const au = app.save.audio;
+  setSoundEnabled(au.sfx);
+  setVolumes({ bgm: au.bgmVol, sfx: au.sfxVol });
+  initBgm(au.bgm);
   primeAudio();
   const idx = await (await fetch('data/lineages.json', { cache: 'no-cache' })).json();
   const all = await Promise.all(idx.lineages.map(async (m) => (await fetch(`data/${m.id}.json`)).json()));
