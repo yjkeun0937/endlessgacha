@@ -2,6 +2,7 @@
 // 화면을 누르면 결과 요약 박스, 다시 누르면 뽑기 후 처리 화면.
 import { h, icons, cardEl, stars, openOverlay, n } from '../ui/dom.js';
 import { STAR_COLORS } from '../core/rules.js';
+import { particlesAt } from '../ui/fx.js';
 
 const LAYOUT = { 1: [1, 1], 10: [2, 5], 100: [5, 20], 200: [10, 20], 500: [20, 25] };
 
@@ -38,7 +39,8 @@ export function resultScreen(app, root, { id, res, snapshot }) {
     const x = ox + (i % cols) * (cw + gap), y = oy + Math.floor(i / cols) * (ch + gap);
     const silver = ci < 0;
     const star = silver ? 0 : L.cards[ci].s;
-    const back = h('div', { class: 'face back', style: { background: silver ? 'linear-gradient(135deg,#E9EDF2,#AEB6C2)' : STAR_COLORS[star].line } });
+    // 뒷면은 모두 같다 (뒤집혀야 성급·발견을 알 수 있다)
+    const back = h('div', { class: 'face back' });
     let front;
     if (silver) {
       front = h('div', { class: 'face front' }, h('div', { class: 'aura' }), icons.silver(Math.min(cw * 0.5, 90)));
@@ -49,6 +51,7 @@ export function resultScreen(app, root, { id, res, snapshot }) {
     }
     const fly = h('div', { class: `fly${silver ? ' silver' : ''}`, style: { left: `${x}px`, top: `${y}px`, width: `${cw}px`, height: `${ch}px` } },
       h('div', { class: 'inner' }, back, front));
+    fly.dataset.star = silver ? 'silver' : String(star);
     field.append(fly);
     flies.push(fly);
     // 화면 아래 가운데에서 뿌려지듯 날아온다
@@ -62,10 +65,21 @@ export function resultScreen(app, root, { id, res, snapshot }) {
   });
 
   let phase = 'flying';
+  // 뒤집히는 순간 3성(과 은색 티켓) 카드 둘레에 반짝이가 터진다
+  const sparkle = (f) => {
+    const s = f.dataset.star;
+    if (s !== '3' && s !== 'silver') return;
+    const big = k <= 10;
+    const colors = s === '3' ? ['#F5B800', '#FFE07A', '#FFF6C8', '#FFFFFF'] : ['#C9D2DE', '#FFFFFF', '#9FB0C6'];
+    particlesAt(field, f, 0.5, 0.5, { colors, count: big ? 34 : 14, spread: big ? 170 : 60, size: big ? 12 : 7, ms: 800, z: 5 });
+  };
   const flipAll = () => {
-    flies.forEach((f, i) => setTimeout(() => f.classList.add('flipped'), k > 50 ? 0 : i * 40));
+    flies.forEach((f, i) => setTimeout(() => {
+      f.classList.add('flipped');
+      setTimeout(() => sparkle(f), 250); // 카드가 반쯤 돌아 앞면이 보이기 시작할 때
+    }, k > 50 ? 0 : i * 40));
     phase = 'shown';
-    note.textContent = '화면을 누르면 결과 요약';
+    note.textContent = '화면을 누르면 다음으로';
   };
   const flipTimer = setTimeout(flipAll, staggerTotal + 650);
 
@@ -87,7 +101,7 @@ export function resultScreen(app, root, { id, res, snapshot }) {
     dragScroll(app, three);
     if (!s.three.length) three.append(h('div', { style: { color: '#888', fontSize: '20px', alignSelf: 'center' } }, '이번 뽑기에는 3성 카드가 없습니다.'));
     for (const t of s.three) {
-      const it = h('div', { class: 'it' }, cardEl(app, L, t.ci, 3, { size: 120, variant: 'small' }),
+      const it = h('div', { class: 'it' }, cardEl(app, L, t.ci, 3, { size: 120, variant: 'small', hideNatal: true }),
         h('div', { class: 'cnt num' }, t.cnt > 1 ? `×${t.cnt}` : ''));
       if (t.isNew) it.append(h('div', { class: 'tag', style: { color: STAR_COLORS[3].line } }, 'NEW'));
       three.append(it);

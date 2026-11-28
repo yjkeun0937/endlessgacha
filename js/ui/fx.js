@@ -111,3 +111,27 @@ export function sfxFull() {
     o.stop(t0 + dt + 0.5);
   });
 }
+
+// 끝 요약: "짜잔~" (짧은 두 음 + 화음이 길게 울린다)
+export function sfxTada() {
+  const a = audio();
+  if (!a) return;
+  const t0 = a.currentTime + 0.02;
+  const note = (f, at, len, vol, type = 'triangle') => {
+    const o = a.createOscillator();
+    const g = a.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f, t0 + at);
+    g.gain.setValueAtTime(0.0001, t0 + at);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + at + 0.015);
+    g.gain.setValueAtTime(vol, t0 + at + len * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
+    o.connect(g).connect(a.destination);
+    o.start(t0 + at);
+    o.stop(t0 + at + len + 0.05);
+  };
+  // 짜(G5 짧게) 잔~(C6 화음 길게)
+  note(783.99, 0, 0.16, 0.12);
+  [1046.5, 1318.5, 1568.0].forEach((f, i) => note(f, 0.17, 1.1, i ? 0.07 : 0.11));
+  note(523.25, 0.17, 1.1, 0.06, 'sine');
+}

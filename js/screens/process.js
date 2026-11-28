@@ -3,18 +3,18 @@
 //   다음 노드의 내용은 옮겨 가기 전에 미리 만들어 두고, 도착하면 이전 노드의 내용은 바로 지운다.
 //   그래서 한때 카드가 들어 있는 노드는 많아야 둘이다(계통 크기와 무관).
 // 개발 도구에서 v0.2의 패널 방식(노드로 간 뒤 카드 화면이 뜸)으로 바꿔 비교할 수 있다.
-import { h, icons, cardEl, avgStars, openOverlay, messageBox, n } from '../ui/dom.js';
+import { h, icons, cardEl, avgStars, openOverlay, messageBox, n, coinLabel } from '../ui/dom.js';
 import { STAR_COLORS, NEED } from '../core/rules.js';
 import { shardSegments, lineageStats } from '../core/game.js';
 import { renderTree, radialLayout } from '../ui/tree.js';
 import { buildWorld, makeCamera } from '../ui/world.js';
 import { groupContent, barEl, CONTENT_CARD_W } from '../ui/groupview.js';
-import { particlesAt, bigBurst, sfxFill, sfxFull } from '../ui/fx.js';
+import { particlesAt, bigBurst, sfxFill, sfxFull, sfxTada } from '../ui/fx.js';
 
 export { groupCols, slotFor } from '../ui/groupview.js';
 
 // 연출 시간 (기획서 '연출 시간' 표, 잠정). [▶▶▶]는 모두 3분의 1
-const T = { move: 600, isNew: 300, fill: 1000, bt: 800, conn: 1000, msg: 1500, pause: 400 };
+const T = { move: 600, isNew: 300, fill: 1000, bt: 800, conn: 1000, msg: 1500, pause: 400, five: 500, maxOnly: 1000 };
 const MSG_TEXT = { first: '첫 카드 획득!', complete: '그룹 컴플리트!', all5: '모든 카드 5성!' };
 
 export function gridCardWidth(app) {
@@ -42,8 +42,12 @@ export function processScreen(app, root, { id, res, snapshot }) {
     pgDiaNum.textContent = n(disp.dia);
     pgDia.classList.remove('pop'); void pgDia.offsetWidth; pgDia.classList.add('pop');
   }
-  // 진행: ⏸(처음) = 그룹마다 눌러야 다음으로, ▶ = 자동 진행. 배속 x1·x2·x3은 다음 뽑기에도 유지
-  let mode = 'manual'; // manual | auto
+  // 왼쪽 아래: 지금 골드코인 (시작 화면처럼 소수점 둘째 자리까지, 실시간으로 오른다)
+  const coin = coinLabel(app, { precise: true, size: 26 });
+  const coinBox = h('div', { class: 'proc-coin' }, coin.el);
+  coinBox.addEventListener('pointerup', (e) => e.stopPropagation());
+  // 진행: ⏸ = 그룹마다 눌러야 다음으로, ▶ = 자동 진행. 둘 다 배속(x1·x2·x3)과 함께 저장되어 모든 계통에서 이어진다
+  let mode = app.save.procAuto ? 'auto' : 'manual'; // manual | auto
   let speed = [1, 2, 3].includes(app.save.procSpeed) ? app.save.procSpeed : 1;
   const bSkip = h('button', { class: 'btn', onclick: (e) => { e.stopPropagation(); skip(); } }, 'SKIP');
   const bPlay = h('button', { class: 'btn play', title: '자동 진행 켜기/끄기', onclick: (e) => { e.stopPropagation(); setMode(mode === 'auto' ? 'manual' : 'auto'); } });
@@ -51,8 +55,9 @@ export function processScreen(app, root, { id, res, snapshot }) {
   const ctrl = h('div', { class: 'ctrl' }, bSkip, bPlay, h('span', { class: 'ctrl-sep' }), ...bSpeed);
   for (const b of [bSkip, bPlay, ...bSpeed]) b.addEventListener('pointerup', (e) => e.stopPropagation());
 
-  function setMode(m) {
+  function setMode(m, save = true) {
     mode = m;
+    if (save) { app.save.procAuto = m === 'auto'; app.persist(); }
     bPlay.innerHTML = '';
     bPlay.append(m === 'auto' ? icons.play(22) : icons.pause(22));
     bPlay.setAttribute('aria-label', m === 'auto' ? '자동 진행 중' : '눌러서 진행');
@@ -65,7 +70,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
     app.persist();
     bSpeed.forEach((b, i) => b.classList.toggle('on', i + 1 === x));
   }
-  setMode('manual');
+  setMode(mode, false);
   setSpeed(speed);
   const f = () => 1 / speed;
 
@@ -96,7 +101,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
     const view = h('div', { class: 'wview' });
     world = buildWorld(L, disp);
     view.append(world.el);
-    root.append(view, progress, ctrl);
+    root.append(view, progress, ctrl, coinBox);
     cam = makeCamera(view, world.el, { onChange: (c) => world.updateFlip(c.rot, false) });
     cam.set(cam.fitBoundsTarget(world.layout.bounds, 0, 0.96));
   } else {
@@ -106,7 +111,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
     const camera = h('div', { class: 'camera', style: { width: `${D}px`, height: `${D}px` } }, tree.svg);
     panelBox = h('div', {});
     panel = h('div', { class: 'gpanel' }, panelBox);
-    root.append(camera, panel, progress, ctrl);
+    root.append(camera, panel, progress, ctrl, coinBox);
     k0 = Math.min(W, H - 40) / D;
     setPanelCam = (x, y, k, ms) => {
       camera.style.transition = ms ? `transform ${ms}ms ease-in-out` : 'none';
@@ -164,7 +169,15 @@ export function processScreen(app, root, { id, res, snapshot }) {
     if (burstFx && !hurry) bigBurst(root, W / 2, H / 2, ['#F5B800', '#FFE07A', '#FF9F1C', '#FFFFFF']);
     setTimeout(() => m.remove(), T.msg * f() + 50);
   }
-  const maxTag = (dia) => h('div', { class: 'maxtag' }, 'MAX', dia ? icons.gem(16) : null, dia ? `+${n(dia)}` : null);
+  const maxTag = (dia, blink = false) => h('div', { class: 'maxtag' }, 'MAX',
+    dia ? h('span', { class: `mt-dia${blink ? ' blink' : ''}` }, icons.gem(16), `+${n(dia)}`) : null);
+
+  // 돌파로 5성이 되면: '돌파!' 0.5초 뒤 같은 자리에 '5성 달성!' (효과와 함께)
+  async function fiveStar(cis) {
+    if (!cis.length) return;
+    await wait(T.five);
+    for (const ci of cis) { tag(ci, '5성 달성!', 5); if (!hurry) burst(ci, 5); }
+  }
 
   // ---- 그룹 하나의 연출
   async function animateVisit(v) {
@@ -185,6 +198,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
     // 연결 카드 돌파
     if (ups.length) {
       for (const c of ups) { disp.stars[c.ci] = c.s1; replaceCard(c.ci, c.s1); burst(c.ci, c.s1); tag(c.ci, '돌파!', c.s1); }
+      await fiveStar(ups.filter((c) => c.s1 >= 5).map((c) => c.ci));
       await wait(T.bt);
     }
     // 중복: 조각 막대가 차오르고, 가득 차면 돌파
@@ -194,7 +208,10 @@ export function processScreen(app, root, { id, res, snapshot }) {
         const sh = c.isNew ? 0 : c.sh0;
         return { c, segs: shardSegments(s, sh, c.gain) };
       });
-      for (const p of plans) if (!p.segs.length) { setStatus(p.c.ci, [maxTag(p.c.dia)]); addDia(p.c); }
+      // 바뀐 카드가 모두 이미 MAX면 다이아 증가만 보이므로, 깜빡이며 잠시(1배속 1초) 머문다
+      const maxOnly = !news.length && !ups.length && plans.every((p) => !p.segs.length);
+      for (const p of plans) if (!p.segs.length) { setStatus(p.c.ci, [maxTag(p.c.dia, maxOnly)]); addDia(p.c); }
+      if (maxOnly) await wait(T.maxOnly);
       const stages = Math.max(0, ...plans.map((p) => p.segs.length));
       const fillMs = T.fill / Math.max(1, stages);
       for (let j = 0; j < stages; j++) {
@@ -216,6 +233,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
         await wait(fillMs);
         if (anyBt) {
           if (!hurry) sfxFull();
+          const fives = [];
           for (const p of plans) {
             const seg = p.segs[j];
             if (!seg || !seg.breakthrough) continue;
@@ -225,15 +243,16 @@ export function processScreen(app, root, { id, res, snapshot }) {
             replaceCard(p.c.ci, ns);
             burst(p.c.ci, ns);
             tag(p.c.ci, '돌파!', ns);
-            if (ns >= 5) { setStatus(p.c.ci, [maxTag(p.c.dia)]); addDia(p.c); }
+            if (ns >= 5) { setStatus(p.c.ci, [maxTag(p.c.dia)]); addDia(p.c); fives.push(p.c.ci); }
           }
+          await fiveStar(fives);
           await wait(T.bt);
         }
       }
     }
     finishVisit(v);
     for (const m of v.msgs) {
-      bigMsg(MSG_TEXT[m], m === 'complete');
+      bigMsg(MSG_TEXT[m], m === 'complete' || m === 'first');
       await wait(T.msg);
     }
   }
@@ -248,7 +267,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
       replaceCard(c.ci, c.s1);
       if (!slot.el.querySelector('.tag')) {
         if (c.isNew) tag(c.ci, 'NEW', c.s1, false);
-        else if (c.s1 > c.s0) tag(c.ci, '돌파!', c.s1, false);
+        else if (c.s1 > c.s0) tag(c.ci, c.s1 >= 5 ? '5성 달성!' : '돌파!', c.s1, false);
       }
       if (!c.conn) {
         if (c.s1 >= 5) setStatus(c.ci, [maxTag(c.dia)]);
@@ -350,6 +369,7 @@ export function processScreen(app, root, { id, res, snapshot }) {
         r.silver ? row('은색 티켓', h('span', { style: { display: 'inline-flex', gap: '8px', alignItems: 'center' } }, icons.silver(22), `+${n(r.silver)}`)) : null),
       h('div', { class: 'hint' }, '누르면 뽑기 화면으로 돌아갑니다'));
     endOv = openOverlay(app, d, { tapToClose: true, onClose: () => back() });
+    sfxTada();
   }
   function back() {
     if (dead) return;
@@ -360,5 +380,5 @@ export function processScreen(app, root, { id, res, snapshot }) {
   }
 
   if (!visits.length) finish(); else (treeMode ? runTree() : runPanel());
-  return { destroy: () => { dead = true; flush(); if (cam) cam.stop(); } };
+  return { destroy: () => { dead = true; flush(); if (cam) cam.stop(); coin.off(); } };
 }

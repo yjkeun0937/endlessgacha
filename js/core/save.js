@@ -21,7 +21,8 @@ export function newSave(nowMs) {
     selected: START_LINEAGE,
     dev: { discovery: null, palette: 256, hideSmallEn: false, sound: true, procView: 'tree', bigTest: false },
     stats: { pulls: 0 },
-    procSpeed: 1, // 뽑기 후 처리 배속 (1·2·3)
+    procSpeed: 1, // 뽑기 후 처리 배속 (1·2·3), 모든 계통 공통
+    procAuto: false, // 뽑기 후 처리 자동 진행(▶) 여부, 모든 계통 공통
   };
 }
 

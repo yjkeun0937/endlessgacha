@@ -183,6 +183,11 @@ button { font-family: inherit; color: inherit; }
 .bar i.new { background: var(--bar-new); }
 .bartext { font-size: 14px; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .maxtag { font-size: 15px; font-weight: 800; color: #F07800; display: flex; gap: 6px; align-items: center; }
+.maxtag .mt-dia { display: inline-flex; gap: 4px; align-items: center; }
+.maxtag .mt-dia.blink { animation: diablink .5s ease-in-out infinite; }
+@keyframes diablink { 50% { opacity: .15; } }
+.proc-coin { position: absolute; left: 24px; bottom: 18px; z-index: 10; font-size: 22px; font-weight: 700; padding: 6px 14px; border-radius: 14px; background: rgba(255,255,255,.88); }
+.proc-coin .coinbox { display: inline-flex; align-items: center; gap: 8px; }
 .tag { position: absolute; top: -28px; right: -6px; font-weight: 900; font-size: 16px; line-height: 1.2; padding: 1px 7px; border-radius: 8px; background: #fff; border: 2.5px solid currentColor; z-index: 3; animation: tagin .3s ease-out; }
 @keyframes tagin { from { transform: translateY(8px) scale(.6); opacity: 0; } }
 .burst { position: absolute; left: 50%; top: 40%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%,-50%); z-index: 0; pointer-events: none; animation: burst .8s ease-out forwards; }
@@ -195,7 +200,7 @@ button { font-family: inherit; color: inherit; }
 .fly .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s ease-in-out; }
 .fly.flipped .inner { transform: rotateY(180deg); }
 .fly .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
-.fly .back { border-radius: 10%/7%; border: 2px solid rgba(0,0,0,.15); background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 6px, transparent 6px 12px); }
+.fly .back { border-radius: 10%/7%; border: 2px solid rgba(0,0,0,.15); background-color: #4A5A8C; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 6px, transparent 6px 12px); }
 .fly .front { transform: rotateY(180deg); }
 .fly .front .card { transform-origin: 0 0; position: absolute; left: 0; top: 0; }
 .fly.silver .front { border-radius: 12%; }

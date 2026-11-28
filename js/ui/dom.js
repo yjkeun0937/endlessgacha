@@ -106,10 +106,15 @@ export function cardEl(app, L, ci, star, opts = {}) {
   const nmSize = variant === 'mini' ? null : len > 14 ? '0.92em' : len > 10 ? '1.08em' : null;
   el.append(h('div', { class: 'nm', style: nmSize ? { fontSize: nmSize } : null }, c.n), h('div', { class: 'en' }, c.e));
   el.append(spriteEl(app, L, ci));
-  if (variant !== 'mini') {
+  // 작은 카드는 아래 칸에 태생 성급만 보이므로, hideNatal이면 칸째 뺀다
+  if (variant !== 'mini' && !(opts.hideNatal && variant === 'small' && !isConn)) {
     const tb = h('div', { class: 'tb' });
     if (isConn) tb.append(h('b', {}, '연결 카드'), h('span', {}, L.groups[c.c].n));
-    else tb.append(h('b', {}, '태생', stars(c.s, { size: width * 0.085, count: c.s, gap: 1 })), h('span', {}, c.i || ''), h('span', {}, L.groups[c.g].n));
+    else {
+      // hideNatal: 위쪽 성급이 곧 태생 성급인 곳(뽑기 결과 요약)에서는 겹치는 태생 표시를 뺀다
+      if (!opts.hideNatal) tb.append(h('b', {}, '태생', stars(c.s, { size: width * 0.085, count: c.s, gap: 1 })));
+      tb.append(h('span', {}, c.i || ''), h('span', {}, L.groups[c.g].n));
+    }
     el.append(tb);
     if (variant === 'full') el.append(h('div', { class: 'cr' }, '그림 임시 · 글 자동 생성'));
   }
